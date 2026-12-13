@@ -336,18 +336,6 @@ const Projects: React.FC<ProjectsProps> = ({ onOpenAll, onSelectProject }) => {
                             alt="See all" 
                             className="absolute inset-0 w-full h-full object-cover blur-md scale-110 opacity-50" 
                         />
-                    ) : (PROJECTS[7] as any).youtubeId ? (
-                        <img 
-                            src={`https://img.youtube.com/vi/${(PROJECTS[7] as any).youtubeId}/maxresdefault.jpg`} 
-                            alt="See all" 
-                            className="absolute inset-0 w-full h-full object-cover blur-md scale-110 opacity-50" 
-                            onError={(e) => {
-                                const target = e.target as HTMLImageElement;
-                                if (target.src.includes('maxresdefault')) {
-                                    target.src = target.src.replace('maxresdefault', 'hqdefault');
-                                }
-                            }}
-                        />
                     ) : null
                  )}
                  

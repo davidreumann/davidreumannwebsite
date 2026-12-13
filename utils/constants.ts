@@ -1,23 +1,12 @@
-// INSTRUCTIONS FOR IMAGES:
-// 1. Upload your images to the Google Drive folder.
-// 2. Right-click each image -> "Share" -> "Copy link".
-// 3. IMPORTANT: Set access to "Anyone with the link".
-// 4. Extract the ID from the link (the text between /d/ and /view).
-//    Example: https://drive.google.com/file/d/123abcXYZ/view -> ID is "123abcXYZ"
-// 5. Paste the ID after "id=" in the URLs below.
+// MEDIEN: Alle Bilder liegen auf https://fotos.davidreumann.com/… und alle Videos auf
+// https://videos.davidreumann.com/… (Cloudflare R2). Dateinamen kleingeschrieben, ohne Leerzeichen.
+// Ausnahme: Die Poserboi-Musikvideos („blaue stunde v11“, „intoxicated“) laufen bewusst über YouTube.
 
 export const ASSETS = {
   // Brand Logo (Unified)
   mainLogo: "https://fotos.davidreumann.com/ASSETS/davidreumanntypo.png",
   mobileMainLogo: "https://fotos.davidreumann.com/ASSETS/davidreumanntypo.png",
 
-  // Retro Tech Items
-  camcorder: "https://lh3.googleusercontent.com/pw/AP1GczPZqZZa6Mix9mp4R8ZKzWcOAyGszYYOmXFWkqZFVaztKw-12-U0lhk6tRIWqpB-tDZEiWYOxZxxJ8ssgwrOj_ljFIpprhtYVL_DNpmaCfxN1lrsTBFz2fm3mnF_H-LSFzQWLl-BZ7SctqKVej1uDezn=w2090-h1478-s-no-gm?authuser=0", 
-  tv: "https://lh3.googleusercontent.com/pw/AP1GczMONl19vhPc0JDLdyhAVUQh3Rwb0SBbZJGZX0P8uYg58WekWxW0v0AWdLHym2cn_K8ynij7yVYqEVt2QDtQUKXWEfYdAiDw-IxXOzmiZ6Sjb3tNT28ifVnoB86mcsiwcy-5cw3pGbVyC1Gu_Fo5iviU=w2090-h1478-s-no-gm?authuser=0", 
-  flipCam: "https://lh3.googleusercontent.com/pw/AP1GczPdl1RNmO-pOqSMj24KbpwQT66WGUgXn16GuCf_bqKtnSK5psaBk_Srjk8AOjllgoRqMO80OuWygoX_0kerUX5ZxQuqmBP7zHbk-3CK5NMl6FvHyYFHjwfyIDgUqxI0cqG6PgQ2mDTpTok7E6LEsL_Y=w2090-h1478-s-no-gm?authuser=0", 
-  flipPhone: "https://lh3.googleusercontent.com/pw/AP1GczOoBj2eQJ84A-fhRLIb_L33pH7LA0xkkYnNZ8KYrE_JHpcTSohMU_8KOCLUaIKeCe8QmpjPW2ifWq86G5N-ZNkjVrFLwWLTotW0oUDeb5FKiwbIRG06zvTf5C8mp5fn5JvmkryxMsduMSxwkUGJXYRB=w2090-h1478-s-no-gm?authuser=0", 
-  mp3: "https://lh3.googleusercontent.com/pw/AP1GczOaEzJDuVHeAzMF54sbKzU59-_VDUC_5zsLd9jQBOhWdGVR-VAUscN9OqA9-DOYyiBTRBfaZmHqDc9KTv1PRfXfvlgxnEV1Miv5_wqZiXxEvBAgPATXdtCztIGkVSE-FW9k0F-xg6i3hPxE92Zfguqt=w2090-h1478-s-no-gm?authuser=0", 
-  
   // Hero Collage (New)
   heroCollage: "https://fotos.davidreumann.com/ASSETS/devicestransparent.png",
   heroCollageBackground: "https://fotos.davidreumann.com/ASSETS/devicesscreen.gif",
@@ -26,8 +15,6 @@ export const ASSETS = {
   // TV Device (New)
   tvDevice: "https://fotos.davidreumann.com/ASSETS/cutouttv.png",
   
-  // Calibration Overlay (Updated Link)
-  calibration: "https://lh3.googleusercontent.com/pw/AP1GczMn6EQtvOWa1H1RsFsIK6h_Hmj71ABDKAbE8fZYQEjKxSaJ1x8Unrl8OJTyGp-LWIk_73tN0iNdyRFVSfBCDPGRKbuTqxTNtld0Vuzq9sc3DuO5PPRym3LtrzaN0g-Sn8Hext5P3w0mReMWawiCGpZ8=w2090-h1478-s-no-gm?authuser=0",
 
   // Play Icon
   playIcon: "https://fotos.davidreumann.com/ASSETS/iconshowreel.gif",
@@ -40,10 +27,6 @@ export const ASSETS = {
 
   // Software Skills
   softwareSkills: "https://fotos.davidreumann.com/ASSETS/softwareskills.png",
-
-  // Info Overlay
-  infoOverlayDesktop: "https://lh3.googleusercontent.com/pw/AP1GczMkF0ijuVAuFj-uldPzPGnPiLkiZvK2Ld0hFftLETGv6kRa_4Vv6DbY_MvDyx5JzOsteIlRi1wqh0HIUueD0vRjE-xImTXuILMNKgvq6iw3XehALzYmO90L32JU1bbScClGtTRB15Ht5EYPV1JZWD2O=w3415-h478-s-no-gm?authuser=0",
-  infoOverlayMobile: "https://lh3.googleusercontent.com/pw/AP1GczM6lPyFhT86H7IRwnjrAmKuSNkIjmPbrXkFLYadduVZjGhHb6Ygtq4P1hS6DG2IPxljXsqllwwqetiS3oA3iPaflxdBPuvxPHtr2an10Hm0fNojpsaOq6cm9NYrIH33h_3qR3wuQ7h5cMMo3fUYMSvZ=w2561-h1067-s-no-gm?authuser=0",
 };
 
 // Video/Image Overlay Configuration
@@ -51,7 +34,6 @@ export const ASSETS = {
 export const HERO_VIDEOS = [
     {
         id: 'mp3',
-        src: 'https://lh3.googleusercontent.com/pw/AP1GczOckJmsMWQvYI7Jwp5ZeHsboPPA7W8uYxRtdrNFgyOw1CcLMbWSWyxDGTy7clIymJ5fBcSaDOXrjFiJUqhQhIqA5X9jR1ku2rUvqCovhdELQ2x5uUT8IYf5e-oUFNZo6tLmdz91W3trJdPQeF0w80H8=w1920-h1080-s-no-gm?authuser=0', 
         top: 23.5,
         left: 4.1,
         width: 13.8,
@@ -60,7 +42,6 @@ export const HERO_VIDEOS = [
     },
     {
         id: 'flip-phone',
-        src: 'https://lh3.googleusercontent.com/pw/AP1GczO4QKsg0ABMm0IY6ZkKbuJtFgKTjMad_NZrq-Ph90XSM88wXMjClFHtLNekdk6gzIzAP8MGVdkmcVVqPXHgMn0r2xMmIx8xLhEWsC49hhVAshLT8f14zBI8CjYUyF27ieJxAKRvw0cmLX74qRKOkWso=w1440-h1080-s-no-gm?authuser=0',
         top: 55.0,
         left: 4.0,
         width: 22.1,
@@ -69,7 +50,6 @@ export const HERO_VIDEOS = [
     },
     {
         id: 'tv',
-        src: 'https://lh3.googleusercontent.com/pw/AP1GczNwAxWoo9qRUlF7mw5bsRwRAGAyYpEG0W_mj2NdOUHnlXuY7nxF4N0RI-C4FNZO9tzOw-errJLMZC5X77P0nyCxiuyIqpaBH1q20MK6wZRLZ2kkUd3zBcYGnm7iyEHmPl_hCcQRnDHbuV64zc3iuVIw=w1440-h1080-s-no-gm?authuser=0',
         top: 60.0,
         left: 39.0,
         width: 23.3,
@@ -79,7 +59,6 @@ export const HERO_VIDEOS = [
     },
     {
         id: 'camcorder',
-        src: 'https://lh3.googleusercontent.com/pw/AP1GczOtoAPGQxQYXxbNNIB_ehQAv0hbf6dM6Ly3dYwgqlwsAkOGyKC_1SPjS1_LI4qySAG_Mwv6AiDTg-NuQLwryQDg-ng2c1hQqx4GzPTzkmtTVy8LcRFRsclcNhlbI0PuCNdAkBmPQlffEMFjxyLDZ2_E=w1620-h1080-s-no-gm?authuser=0',
         top: 29.0,
         left: 77.0,
         width: 12.7,
@@ -88,7 +67,6 @@ export const HERO_VIDEOS = [
     },
     {
         id: 'digicam',
-        src: 'https://lh3.googleusercontent.com/pw/AP1GczMo5oBFmB-eLgoSmsq6dtfcwFZww1MRl4tL1SJwIpTDQ7-sMwBkYRrzYomZCtYHh4nCPm2dxXBWHpZ9OaFPC664_lV3KzzRJqEsLgIKU0OXi1gGCH3rppzyZwnU1odIKstCH6wFDPEKWFZZA1z5b6xO=w1620-h1080-s-no-gm?authuser=0',
         top: 51.0,
         left: 75.0,
         width: 20.7,
@@ -284,7 +262,7 @@ export const PROJECTS = [
     artist: "doyobe",
     year: "2025",
     videoUrl: "https://videos.davidreumann.com/DanceAndDriveDoyobe.mp4",
-    thumbnail: "https://lh3.googleusercontent.com/pw/AP1GczNsGn9OW74wGzb7QkUcYS20MDSWE1_E3U0S5SQZ1I6oGbtE8n6Q7Q-MLQ7sAbC_q4H5JhzeRhuHSyT6xhmuyMobTBlw4qVc4w8Azy2oMBB0nKy8mdWIJCQtCvqllbmdgq_tbyWuhuWGjDjtQ41YccYt=w1920-h1080-s-no-gm?authuser=1",
+    thumbnail: "https://fotos.davidreumann.com/THUMBNAILS/DANCEANDDRIVE.jpg",
     description: "a dance focused event by Doyobe in corperation with Hans-Peter-Porsche Traumwerk."
   }
 ];

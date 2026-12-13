@@ -199,13 +199,6 @@ const Hero: React.FC<HeroProps> = ({ onOpenAll }) => {
             aspectRatio: `${IMAGE_WIDTH} / ${IMAGE_HEIGHT}`,
         }}
       >
-          {/* Debug Overlay: Toggle with Shift + D */}
-          {showDebug && (
-              <div className="absolute inset-0 z-50 pointer-events-none opacity-80 border-4 border-red-500">
-                  <img src={ASSETS.calibration} alt="Alignment Calibration" className="w-full h-full object-contain" />
-              </div>
-          )}
-
           {/* Wrapper for Preview (z-10, under TV) */}
           <div 
             className={`absolute bottom-[5%] left-[49%] -translate-x-1/2 ${TV_CONTAINER_SHIFT} z-10 w-[21.1%] aspect-[3/2] origin-bottom transition-transform duration-500
