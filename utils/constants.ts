@@ -24,7 +24,7 @@ export const ASSETS = {
   mobileDevices: "https://fotos.davidreumann.com/ASSETS/devicesscreen.gif",
 
   // TV Device (New)
-  tvDevice: "https://lh3.googleusercontent.com/pw/AP1GczO_e4k54wmwRYS6kR7ho_5gNaj0gAOF_j1PNAO5OXjaDBfv7FvS3CxgPuMPeLGA1qLtAN-oBqSSAWsC54rzdZJxyxf33ev1BCwelYYG3UzHl7-VcfW54SwzS8t5tqtMYRli2TeOMdhcfIsJoPy9GbsY=w2334-h1478-s-no-gm?authuser=0",
+  tvDevice: "https://fotos.davidreumann.com/ASSETS/cutouttv.png",
   
   // Calibration Overlay (Updated Link)
   calibration: "https://lh3.googleusercontent.com/pw/AP1GczMn6EQtvOWa1H1RsFsIK6h_Hmj71ABDKAbE8fZYQEjKxSaJ1x8Unrl8OJTyGp-LWIk_73tN0iNdyRFVSfBCDPGRKbuTqxTNtld0Vuzq9sc3DuO5PPRym3LtrzaN0g-Sn8Hext5P3w0mReMWawiCGpZ8=w2090-h1478-s-no-gm?authuser=0",
