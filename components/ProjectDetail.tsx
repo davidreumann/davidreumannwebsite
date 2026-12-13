@@ -7,23 +7,27 @@ interface ProjectDetailProps {
   onBack: () => void;
 }
 
+// Jedes Bild wird in seinem echten Seitenverhältnis angezeigt (3:2, 4:3, 5:4 …) – keine schwarzen Balken.
+// Querformat: volle Spaltenbreite, Höhe ergibt sich aus dem Format. Hochformat: schmaler, zentriert.
 const ResponsiveGalleryImage: React.FC<{ src: string; alt: string }> = ({ src, alt }) => {
-  const [isPortrait, setIsPortrait] = useState(false);
+  const [ratio, setRatio] = useState<number | null>(null); // Breite / Höhe
+  const isPortrait = ratio !== null && ratio < 1;
 
   return (
     <div 
-      className={`w-full rounded-2xl overflow-hidden bg-black border border-[#262626] shadow-2xl transition-all duration-300 ${isPortrait ? 'aspect-[2/3] max-w-md mx-auto' : 'aspect-[3/2]'}`}
+      className={`w-full rounded-2xl overflow-hidden bg-black border border-[#262626] shadow-2xl transition-all duration-300 ${isPortrait ? 'max-w-md mx-auto' : ''}`}
+      style={{ aspectRatio: ratio ? `${ratio}` : '3 / 2' }}
     >
       <img 
         src={src} 
         alt={alt} 
         onLoad={(e) => {
           const img = e.currentTarget;
-          if (img.naturalHeight > img.naturalWidth) {
-            setIsPortrait(true);
+          if (img.naturalWidth && img.naturalHeight) {
+            setRatio(img.naturalWidth / img.naturalHeight);
           }
         }}
-        className="w-full h-full object-contain block"
+        className="w-full h-full object-cover block"
         loading="lazy"
       />
     </div>
@@ -144,7 +148,10 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
         </div>
 
         {/* Editorial Photo Gallery with auto-detected landscape/portrait aspect ratio and staggered vertical offsets */}
-        <div className="w-full max-w-full grid grid-cols-1 md:grid-cols-2 gap-y-6 md:gap-y-16 gap-x-12 md:gap-x-16 mb-20 z-20 px-6 md:px-16">
+        {/* Pepe Culture Club (9) & Gasthof Sonnenheim (11): Fotos fast randlos, vertikaler Abstand ~2/3 */}
+        <div className={`grid grid-cols-1 md:grid-cols-2 gap-x-12 md:gap-x-16 mb-20 z-20 ${(project.id === 9 || project.id === 11)
+            ? 'w-[calc(100%+20px)] md:w-[calc(100%+40px)] max-w-none px-0 gap-y-4 md:gap-y-[43px]'
+            : 'w-full max-w-full gap-y-6 md:gap-y-16 px-6 md:px-16'}`}>
             {project.images.map((imgUrl, idx) => {
                 const staggerClass = idx % 2 === 1 ? 'md:translate-y-24' : '';
 
