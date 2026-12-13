@@ -1,0 +1,24 @@
+# Projekt-Notizen: davidreumann.com (Website v2)
+
+## Gekoppelte Gruppen – immer gemeinsam behandeln
+Wenn eine dieser Gruppen verschoben oder skaliert wird, passiert das für alle Elemente der Gruppe
+gleichmäßig und mit demselben Ankerpunkt.
+
+- **TV Container** = Showreel-Video (Vorschau), Showreel-Icon, TV-Cutout (cutouttv.png), DVD-Icon
+- **Devices** = Devices-PNG + Devices-Screen (liegen exakt aufeinander)
+
+Umsetzung: `components/Hero.tsx`, Konstanten `TV_CONTAINER_SHIFT`, `DEVICES_SHIFT`,
+`HERO_SECTION_MOBILE_HEIGHT` ganz oben in der Datei.
+
+## Bisherige Anpassungen
+- Mobil (Hochformat): TV Container 15 % der Bildschirmhöhe nach oben, Devices 3 % nach oben,
+  Ende der Start-Sektion wandert um denselben Betrag wie der TV Container mit. Devices und
+  TV Container dürfen nah beieinander sein, aber nicht überlappen.
+
+## Medien
+- Fotos/Grafiken: https://fotos.davidreumann.com/…  (Cloudflare R2)
+- Videos: https://videos.davidreumann.com/…  (Cloudflare R2)
+- Dateinamen kleingeschrieben, ohne Leerzeichen.
+
+## Vorschau
+`npm run dev` → http://localhost:3000 (am Handy: Network-Adresse aus dem Terminal)

@@ -6,6 +6,18 @@ interface HeroProps {
   onOpenAll: () => void;
 }
 
+// ------------------------------------------------------------------
+// GEKOPPELTE GRUPPEN (immer gemeinsam verschieben/skalieren!)
+// "TV Container" = Showreel-Video (Vorschau), Showreel-Icon, TV-Cutout, DVD-Icon
+// "Devices"      = Devices-PNG + Devices-Screen (liegen exakt aufeinander)
+// Verschiebungen nur über diese Konstanten, damit alles synchron bleibt.
+// Mobile (Hochformat): Szene ist um 2.093 skaliert -> Werte werden durch 2.093 geteilt,
+// damit die Angabe in % der sichtbaren Bildschirmhöhe (svh) stimmt.
+// ------------------------------------------------------------------
+const TV_CONTAINER_SHIFT = 'max-md:portrait:translate-y-[calc(-15svh/2.093)]'; // TV Container mobil 15 % höher
+const DEVICES_SHIFT = 'max-md:portrait:translate-y-[calc(-33%_-_3svh/2.093)]';  // Devices mobil 3 % höher (zusätzlich zu -33 %)
+const HERO_SECTION_MOBILE_HEIGHT = 'max-md:portrait:h-[calc(175vw_-_15svh)]'; // Ende der Start-Sektion wandert mit dem TV Container
+
 const Hero: React.FC<HeroProps> = ({ onOpenAll }) => {
   const [hoveredVideo, setHoveredVideo] = useState<string | null>(null);
   const [showDebug, setShowDebug] = useState(false);
@@ -175,7 +187,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenAll }) => {
   };
 
   return (
-    <section className="relative w-full h-[175vw] md:h-screen md:portrait:h-[85vh] pattern-dark overflow-hidden flex items-center justify-center">
+    <section className={`relative w-full h-[175vw] ${HERO_SECTION_MOBILE_HEIGHT} md:h-screen md:portrait:h-[85vh] pattern-dark overflow-hidden flex items-center justify-center`}>
       <div className="lens-distortion-overlay"></div>
       
       {/* Full Screen Video Modal */}
@@ -217,7 +229,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenAll }) => {
 
           {/* Wrapper for Preview (z-10, under TV) */}
           <div 
-            className={`absolute bottom-[5%] left-[49%] -translate-x-1/2 z-10 w-[21.1%] aspect-[3/2] origin-bottom transition-transform duration-500
+            className={`absolute bottom-[5%] left-[49%] -translate-x-1/2 ${TV_CONTAINER_SHIFT} z-10 w-[21.1%] aspect-[3/2] origin-bottom transition-transform duration-500
                 ${isPreviewActive ? 'scale-[1.54]' : 'scale-[1.44]'}
             `}
           >
@@ -292,7 +304,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenAll }) => {
           {/* Independent of Preview Scaling, but same base position */}
           {(!isPreviewActive || isMobile) && (
              <div 
-                className="absolute bottom-[5%] left-[49%] -translate-x-1/2 z-20 w-[21.1%] aspect-[3/2] pointer-events-none overflow-hidden scale-[1.44] origin-bottom"
+                className={`absolute bottom-[5%] left-[49%] -translate-x-1/2 ${TV_CONTAINER_SHIFT} z-20 w-[21.1%] aspect-[3/2] pointer-events-none overflow-hidden scale-[1.44] origin-bottom`}
              >
                  <div 
                     ref={logoRef}
@@ -310,7 +322,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenAll }) => {
 
           {/* Wrapper for Play Icon (z-50, above TV) - Synced with Preview Wrapper */}
           <div 
-            className={`absolute bottom-[5%] left-[49%] -translate-x-1/2 z-50 w-[21.1%] aspect-[3/2] origin-bottom transition-transform duration-500 pointer-events-none
+            className={`absolute bottom-[5%] left-[49%] -translate-x-1/2 ${TV_CONTAINER_SHIFT} z-50 w-[21.1%] aspect-[3/2] origin-bottom transition-transform duration-500 pointer-events-none
                 ${isPreviewActive ? 'scale-[1.54]' : 'scale-[1.44]'}
             `}
           >
@@ -337,7 +349,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenAll }) => {
           </div>
 
           {/* 1. Background Collage Image (Middle Layer) - Moved up on mobile */}
-          <div className="absolute inset-0 z-20 pointer-events-none max-md:-translate-y-[33%]">
+          <div className={`absolute inset-0 z-20 pointer-events-none max-md:-translate-y-[33%] ${DEVICES_SHIFT}`}>
             <img 
               src={ASSETS.heroCollageBackground} 
               alt="Retro Tech Collage Background" 
@@ -353,7 +365,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenAll }) => {
           </div>
 
           {/* TV Device Overlay - Anchored to bottom - z-30 (Above Collage, Unaffected) */}
-          <div className="absolute inset-0 z-30 pointer-events-none">
+          <div className={`absolute inset-0 z-30 pointer-events-none ${TV_CONTAINER_SHIFT}`}>
             <img 
               src={ASSETS.tvDevice} 
               alt="TV Device" 
