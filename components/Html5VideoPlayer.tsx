@@ -11,10 +11,12 @@ interface Html5VideoPlayerProps {
   poster?: string;
   isActive: boolean;
   onPlay: () => void;
+  /** Optionaler Text im Liquid-Glass-Button statt nur Play-Icon, z. B. "Trailer" */
+  label?: string;
 }
 
 export const Html5VideoPlayer = forwardRef<VideoPlayerHandle, Html5VideoPlayerProps>(
-  ({ src, title, poster, isActive, onPlay }, ref) => {
+  ({ src, title, poster, isActive, onPlay, label }, ref) => {
     const videoRef = useRef<HTMLVideoElement>(null);
     const [isPlaying, setIsPlaying] = useState(false);
 
@@ -76,9 +78,16 @@ export const Html5VideoPlayer = forwardRef<VideoPlayerHandle, Html5VideoPlayerPr
         {/* Mini play button visible only when NOT playing */}
         {!isPlaying && (
           <div className="absolute inset-0 flex items-center justify-center bg-black/30 transition-opacity">
-            <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/30 shadow-2xl hover:scale-110 transition-transform">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" className="ml-1"><path d="M8 5v14l11-7z"/></svg>
-            </div>
+            {label ? (
+              <div className="h-16 md:h-20 px-7 md:px-9 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center gap-3 text-white border border-white/30 shadow-2xl hover:scale-110 transition-transform">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span className="font-heading uppercase text-3xl md:text-4xl leading-none tracking-tight pt-[0.08em]">{label}</span>
+              </div>
+            ) : (
+              <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/30 shadow-2xl hover:scale-110 transition-transform">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" className="ml-1"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            )}
           </div>
         )}
       </div>

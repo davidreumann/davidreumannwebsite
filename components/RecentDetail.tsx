@@ -50,10 +50,10 @@ const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
       <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch mb-12 min-h-[1050px] max-md:min-h-0 lg:min-h-0">
           
           {/* Left Side: Header + Buttons Right Next To It, Description, Trailer */}
-          <div className="lg:col-span-7 flex flex-col justify-between relative z-20 pr-0 lg:pr-4 pl-6 sm:pl-8 lg:pl-0">
-              <div className="mb-6">
+          <div className="lg:col-span-7 flex flex-col justify-between relative z-20 pr-0 lg:pr-4 pl-6 sm:pl-8 max-md:pl-0 lg:pl-0">
+              <div className="mb-6 max-md:flex max-md:flex-col">
                   {/* Title & Buttons in a Flex Row (Watch Full Movie on the right side next to title) */}
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4 max-md:contents">
                       <div>
                           <span className="font-special font-light text-sm uppercase tracking-widest text-dr-red block mb-1">
                               {RECENT_PROJECT.subtitle}
@@ -67,7 +67,7 @@ const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
                       </div>
 
                       {/* Watch Full Movie button scaled up 1.5x */}
-                      <div className="flex flex-wrap items-center gap-3 shrink-0">
+                      <div className="flex flex-wrap items-center gap-3 shrink-0 max-md:order-3">
                           <a
                               href={RECENT_PROJECT.fullMovieUrl}
                               target="_blank"
@@ -81,7 +81,7 @@ const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
                   </div>
 
                   {/* Description below */}
-                  <p className="font-special font-light text-base md:text-lg leading-relaxed text-white/80 mb-3">
+                  <p className="font-special font-light text-base md:text-lg leading-relaxed text-white/80 mb-3 max-md:order-2 max-md:mt-4 max-md:mb-5">
                       {RECENT_PROJECT.description}
                   </p>
               </div>
@@ -91,6 +91,7 @@ const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
                   <Html5VideoPlayer 
                     src={RECENT_PROJECT.trailerVideoUrl}
                     title="Auf den letzten Blick - Trailer"
+                    label="Trailer"
                     poster={RECENT_PROJECT.thumbnail}
                     isActive={true}
                     onPlay={() => {}}
@@ -103,7 +104,7 @@ const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
           <div className="lg:col-span-5 flex justify-center lg:justify-end items-center relative z-10 py-6 lg:py-0">
               <div 
                   onClick={() => setShowPosterModal(true)}
-                  className="w-[52.5%] max-w-[165px] lg:max-w-[280px] max-md:w-[92vw] max-md:max-w-none relative rounded-2xl overflow-hidden bg-black shadow-[0_20px_50px_rgba(0,0,0,0.8)] border border-[#333333] aspect-[1/1.414] flex items-center justify-center transform origin-right scale-100 lg:scale-[1.3] my-2 lg:my-0 translate-x-[5%] max-md:translate-x-0 lg:translate-x-0 cursor-pointer hover:opacity-95 transition-opacity"
+                  className="w-[52.5%] max-w-[165px] lg:max-w-[280px] max-md:w-[73.6vw] max-md:max-w-none relative rounded-2xl overflow-hidden bg-black shadow-[0_20px_50px_rgba(0,0,0,0.8)] border border-[#333333] aspect-[1/1.414] flex items-center justify-center transform origin-right scale-100 lg:scale-[1.95] my-2 lg:my-0 translate-x-[5%] max-md:translate-x-0 lg:translate-x-0 cursor-pointer hover:opacity-95 transition-opacity"
               >
                   <img 
                       src={RECENT_PROJECT.poster} 
