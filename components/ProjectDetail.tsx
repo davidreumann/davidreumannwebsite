@@ -42,7 +42,7 @@ const ProjectHeader: React.FC<{ project: typeof PROJECTS[0]; onBack: () => void 
   <div className="w-full max-w-[97vw] flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6 relative z-30 px-2">
       <button 
           onClick={onBack}
-          className="font-heading text-xl md:text-2xl text-white hover:text-gray-400 uppercase flex items-center gap-2"
+          className="font-heading text-xl max-md:text-2xl md:text-2xl text-white hover:text-gray-400 uppercase flex items-center gap-2"
       >
           ← Back
       </button>
@@ -145,10 +145,11 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
 
         {/* Video Player (if available) */}
         {project.videoUrl && (
-            <div className="w-full max-w-6xl lg:max-w-7xl aspect-video mx-auto mb-12">
+            <div className="w-full max-md:w-screen max-md:max-w-none max-md:mx-[calc(50%-50vw)] max-w-6xl lg:max-w-7xl aspect-video mx-auto mb-12">
                 <Html5VideoPlayer 
                   src={(project as any).videoUrl} 
                   title={project.title} 
+                  flushMobile
                   isActive={true}
                   onPlay={() => {}}
                   ref={el => { videoRefs.current[0] = el; }}
@@ -187,7 +188,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
         <div className="w-full max-w-[97vw] flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6 relative z-30 px-2">
             <button 
                 onClick={onBack}
-                className="font-heading text-xl md:text-2xl text-white hover:text-gray-400 uppercase flex items-center gap-2"
+                className="font-heading text-xl max-md:text-2xl md:text-2xl text-white hover:text-gray-400 uppercase flex items-center gap-2"
             >
                 ← Back
             </button>
@@ -305,7 +306,34 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
       {/* Media Container (Video or Gallery) */}
       <div className="w-full mb-16 md:mb-20 relative flex flex-col md:flex-row gap-4 items-center justify-center max-w-6xl">
           {(project as any).reels ? (
-              <div className="w-full h-full flex flex-col md:flex-row gap-8 items-center justify-center py-6">
+              <>
+              {/* Mobil: Mini-Katalog (3 Standbilder) + immer nur das ausgewählte Reel, randlos */}
+              <div className="md:hidden w-screen flex flex-col items-center gap-4">
+                  <div className="flex gap-3 justify-center px-4">
+                      {((project as any).reels as string[]).map((reelUrl, idx) => (
+                          <button
+                              key={idx}
+                              onClick={() => setActiveReelIndex(idx)}
+                              aria-label={`Reel ${idx + 1} anzeigen`}
+                              className={`w-[64px] aspect-[9/16] rounded-lg overflow-hidden bg-black border-2 transition-all ${activeReelIndex === idx ? 'border-white opacity-100 scale-105' : 'border-[#333333] opacity-50'}`}
+                          >
+                              <video src={`${reelUrl}#t=0.5`} muted playsInline preload="metadata" className="w-full h-full object-cover pointer-events-none" />
+                          </button>
+                      ))}
+                  </div>
+                  <div className="w-screen aspect-[9/16] bg-black">
+                      <Html5VideoPlayer
+                        key={activeReelIndex}
+                        src={(project as any).reels[activeReelIndex]}
+                        title={`Reel ${activeReelIndex + 1}`}
+                        flushMobile
+                        isActive={true}
+                        onPlay={() => {}}
+                      />
+                  </div>
+              </div>
+
+              <div className="hidden w-full h-full md:flex flex-col md:flex-row gap-8 items-center justify-center py-6">
                   {((project as any).reels).map((reelUrl: string, idx: number) => {
                       const isCenter = activeReelIndex === idx;
                       // Order array to render side reels then center reel, or map normally with proper z-index/order
@@ -341,11 +369,13 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
                       );
                   })}
               </div>
+              </>
           ) : (project as any).videoUrl ? (
-              <div className="w-full max-w-6xl lg:max-w-7xl aspect-video mx-auto my-6">
+              <div className="w-full max-md:w-screen max-md:max-w-none max-md:mx-[calc(50%-50vw)] max-w-6xl lg:max-w-7xl aspect-video mx-auto my-6">
                   <Html5VideoPlayer 
                     src={(project as any).videoUrl} 
                     title={project.title} 
+                    flushMobile
                     isActive={true}
                     onPlay={() => {}}
                     ref={el => { videoRefs.current[0] = el; }}

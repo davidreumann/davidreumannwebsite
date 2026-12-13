@@ -12,6 +12,7 @@ const RecentWork: React.FC<RecentWorkProps> = ({ onReadMore }) => {
   // Seiten fast an den Bildschirmrand reichen. Layout ist auf BASE_WIDTH ausgelegt
   // und wird per CSS-zoom vergrößert/verkleinert – alle Elemente behalten ihre Verhältnisse.
   const BASE_WIDTH = 1152;   // Breite, für die das Box-Layout gestaltet ist
+  const DESKTOP_BOX_SCALE = 0.85; // ganze Box als Einheit auf 85 % (um die Mitte)
   const EDGE_MARGIN = 24;    // Abstand der Box zum Bildschirmrand (pro Seite, in px)
   const POSTER_EDGE_GAP = 12.8; // Desktop: Abstand Poster-links zur Box = Poster-unten zur Box; gleicher Abstand rechts von Behind the Scenes
   const CONTENT_SHIFT = 32;  // Desktop: Poster/Text rücken um diesen Wert nach rechts, Behind the Scenes nach links, Box wird je Seite so viel schmaler (Basis-px)
@@ -19,7 +20,7 @@ const RecentWork: React.FC<RecentWorkProps> = ({ onReadMore }) => {
   useEffect(() => {
     const update = () => {
       const w = document.documentElement.clientWidth; // ohne Scrollbalken
-      setDesktopZoom(window.innerWidth >= 1024 ? (w - 2 * EDGE_MARGIN) / BASE_WIDTH : null);
+      setDesktopZoom(window.innerWidth >= 1024 ? DESKTOP_BOX_SCALE * (w - 2 * EDGE_MARGIN) / BASE_WIDTH : null);
     };
     update();
     // reagiert auch, wenn der Scrollbalken erst nach dem Laden erscheint
@@ -47,10 +48,10 @@ const RecentWork: React.FC<RecentWorkProps> = ({ onReadMore }) => {
         </div>
 
         {/* Mobile: Side-by-side row. Laptop (lg): 3 Spalten – Poster | Text (flexibel) | Behind the Scenes */}
-        <div className="flex flex-row max-md:gap-3 lg:grid lg:grid-cols-[244px_minmax(0,1fr)_244px] gap-4 sm:gap-6 md:gap-8 items-center lg:items-stretch">
+        <div className="flex flex-row max-md:gap-3 max-md:items-stretch lg:grid lg:grid-cols-[244px_minmax(0,1fr)_244px] gap-4 sm:gap-6 md:gap-8 items-center lg:items-stretch">
           
           {/* 1. Poster Cover (A4 aspect ratio, object-cover, scale 1.4x from left-middle, 10% shift right, no border box wrapper) */}
-          <div className="w-24 sm:w-32 max-md:w-[min(216px,57.6vw)] lg:col-span-1 shrink-0 flex flex-col items-center justify-center overflow-visible">
+          <div className="w-24 sm:w-32 max-md:w-[min(172.8px,46.08vw)] lg:col-span-1 shrink-0 flex flex-col items-center justify-center overflow-visible">
               <div className="w-full aspect-[1/1.414] overflow-visible cursor-pointer flex items-center justify-center" onClick={onReadMore}>
                   <img 
                       src={RECENT_PROJECT.poster} 
@@ -61,8 +62,9 @@ const RecentWork: React.FC<RecentWorkProps> = ({ onReadMore }) => {
           </div>
 
           {/* 2. Middle: Info, Buttons & Read More */}
-          <div className="flex-1 lg:col-span-1 flex flex-col justify-center py-1 min-w-0">
-              <div>
+          <div className="flex-1 lg:col-span-1 flex flex-col justify-center py-1 max-md:py-0 min-w-0">
+              {/* mobil: volle Posterhöhe -> Watch Trailer oben bündig, Read More unten bündig, Full Movie mittig */}
+              <div className="max-md:flex-1 max-md:flex max-md:flex-col">
                   <span className="max-md:hidden font-special font-light text-xs sm:text-sm lg:text-[13px] lg:-translate-y-2 uppercase tracking-widest text-dr-red block mb-1">
                       {RECENT_PROJECT.subtitle}
                   </span>
@@ -71,13 +73,13 @@ const RecentWork: React.FC<RecentWorkProps> = ({ onReadMore }) => {
                   </h3>
                   
                   {/* Buttons Row */}
-                  <div className="flex flex-wrap max-md:flex-col max-md:items-stretch gap-2 sm:gap-4 mb-4 max-md:mb-0">
+                  <div className="flex flex-wrap max-md:flex-col max-md:items-stretch max-md:flex-1 max-md:justify-between gap-2 sm:gap-4 mb-4 max-md:mb-0">
                       {/* Watch Trailer Button */}
                       <button
                           onClick={() => setIsPlayingTrailer(true)}
-                          className="py-1.5 px-3 max-md:px-1.5 max-md:py-3.5 max-md:min-h-[64px] max-md:justify-center max-md:text-[12px] max-md:tracking-normal max-md:leading-tight max-md:rounded-2xl sm:py-2.5 sm:px-5 bg-[#1f1f1f] hover:bg-white hover:text-black text-white text-[10px] sm:text-xs uppercase tracking-wider font-special rounded-xl transition-all flex max-md:flex-col max-md:gap-0.5 md:gap-0 items-center gap-1.5 sm:gap-2 border border-[#333333]"
+                          className="py-1.5 px-3 max-md:px-1.5 max-md:py-3.5 max-md:min-h-[64px] max-md:justify-center max-md:text-[18px] max-md:tracking-normal max-md:leading-tight max-md:rounded-2xl sm:py-2.5 sm:px-5 bg-[#1f1f1f] hover:bg-white hover:text-black text-white text-[10px] sm:text-xs uppercase tracking-wider font-special rounded-xl transition-all flex max-md:flex-col max-md:gap-0.5 md:gap-0 items-center gap-1.5 sm:gap-2 border border-[#333333]"
                       >
-                          <span className="flex items-center gap-1.5 sm:gap-2"><svg className="max-md:w-[14px] max-md:h-[14px]" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Watch</span></span>
+                          <span className="flex items-center gap-1.5 sm:gap-2"><svg className="max-md:w-[18px] max-md:h-[18px]" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Watch</span></span>
                           <span className="md:pl-[0.3em]">Trailer</span>
                       </button>
 
@@ -86,19 +88,19 @@ const RecentWork: React.FC<RecentWorkProps> = ({ onReadMore }) => {
                           href={RECENT_PROJECT.fullMovieUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="py-1.5 px-3 max-md:px-1.5 max-md:py-3.5 max-md:min-h-[64px] max-md:justify-center max-md:text-[12px] max-md:tracking-normal max-md:leading-tight max-md:rounded-2xl sm:py-2.5 sm:px-6 bg-dr-red hover:bg-dr-red text-white text-[10px] sm:text-xs uppercase tracking-wider font-special rounded-xl transition-all flex max-md:flex-col max-md:gap-0.5 md:gap-0 items-center gap-1.5 sm:gap-2 shadow-lg hover:opacity-95"
+                          className="py-1.5 px-3 max-md:px-1.5 max-md:py-3.5 max-md:min-h-[64px] max-md:justify-center max-md:text-[18px] max-md:tracking-normal max-md:leading-tight max-md:rounded-2xl sm:py-2.5 sm:px-6 bg-dr-red hover:bg-dr-red text-white text-[10px] sm:text-xs uppercase tracking-wider font-special rounded-xl transition-all flex max-md:flex-col max-md:gap-0.5 md:gap-0 items-center gap-1.5 sm:gap-2 shadow-lg hover:opacity-95"
                       >
                           <span className="whitespace-nowrap">Watch Full</span>
-                          <span className="flex items-center gap-1.5 sm:gap-2 md:pl-[0.3em]"><span>Movie</span><svg className="max-md:w-[13px] max-md:h-[13px]" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span>
+                          <span className="flex items-center gap-1.5 sm:gap-2 md:pl-[0.3em]"><span>Movie</span><svg className="max-md:w-[16px] max-md:h-[16px]" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span>
                       </a>
 
                       {/* Read More – nur mobil, rechts neben dem Poster, gleiche Optik, etwas hellere Füllung */}
                       <button
                           onClick={onReadMore}
-                          className="md:hidden px-1.5 py-3.5 min-h-[64px] justify-center bg-[#2a2a2a] hover:bg-white hover:text-black text-white text-[12px] uppercase tracking-normal leading-tight font-special rounded-2xl transition-all flex flex-col gap-0.5 items-center border border-[#3a3a3a]"
+                          className="md:hidden px-1.5 py-3.5 min-h-[64px] justify-center bg-[#2a2a2a] hover:bg-white hover:text-black text-white text-[18px] uppercase tracking-normal leading-tight font-special rounded-2xl transition-all flex flex-col gap-0.5 items-center border border-[#3a3a3a]"
                       >
                           <span>Read</span>
-                          <span className="flex items-center gap-1.5"><span>More</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></span>
+                          <span className="flex items-center gap-1.5"><span>More</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></span>
                       </button>
                   </div>
 

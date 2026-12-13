@@ -41,6 +41,13 @@ Oben `ProjectHeader` (Art + Titel, Rare-Humans-Stil), dann alle Medien (Videos/F
 - Film-Detailseite mobil: Abstände Full Movie→Trailer→Poster→Behind the Scenes je 24 px, Poster 66,24vw.
 - Rare Humans Desktop: Video-Assets-Button größer, zentriert über dem mittleren Bild unter dem Titel.
 
+## Stand 13.12. abends
+- Mobil: Filmprojekt-Box Poster 172,8 px (46,08vw), Buttons 18 px Schrift; Watch Trailer oben bündig, Read More unten
+  bündig mit dem Poster, Full Movie mittig. Portrait 1,2x. Back-Button 24 px.
+- Mobil: Projekt-Videos randlos (w-screen), Reel-Projekte (Keshia/Willst du das, Korbinianswallfahrt): Mini-Katalog
+  mit 3 Standbildern, Reel 2 vorausgewählt, nur ausgewähltes Reel groß.
+- Desktop: Filmprojekt-Box als Ganzes 0,85x (DESKTOP_BOX_SCALE).
+
 ## Medien
 - Fotos/Grafiken: https://fotos.davidreumann.com/…  (Cloudflare R2)
 - Videos: https://videos.davidreumann.com/…  (Cloudflare R2)

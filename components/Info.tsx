@@ -218,7 +218,7 @@ const Info: React.FC = () => {
         <div className="w-full max-w-6xl relative flex flex-col px-4 md:px-6 max-md:gap-2 max-md:mt-0 max-md:w-full md:mt-24 md:items-start md:ml-[10%] items-center">
             
             {/* Portrait Image */}
-            <div ref={portraitRef} className="relative w-[75%] sm:w-[55%] max-w-sm md:max-w-none md:w-[39%] lg:w-[32.5vw] shrink-0 mx-auto md:mx-0">
+            <div ref={portraitRef} className="relative w-[75%] sm:w-[55%] max-md:w-[90%] sm:max-md:w-[66%] max-w-sm max-md:max-w-[460px] md:max-w-none md:w-[39%] lg:w-[32.5vw] shrink-0 mx-auto md:mx-0">
 
                 <img 
                     src={ASSETS.portrait} 

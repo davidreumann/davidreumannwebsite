@@ -13,10 +13,12 @@ interface Html5VideoPlayerProps {
   onPlay: () => void;
   /** Optionaler Text im Liquid-Glass-Button statt nur Play-Icon, z. B. "Trailer" */
   label?: string;
+  /** mobil randlos (keine Rundung/Seitenrahmen), wenn das Video bis an den Bildschirmrand geht */
+  flushMobile?: boolean;
 }
 
 export const Html5VideoPlayer = forwardRef<VideoPlayerHandle, Html5VideoPlayerProps>(
-  ({ src, title, poster, isActive, onPlay, label }, ref) => {
+  ({ src, title, poster, isActive, onPlay, label, flushMobile }, ref) => {
     const videoRef = useRef<HTMLVideoElement>(null);
     const [isPlaying, setIsPlaying] = useState(false);
 
@@ -60,7 +62,7 @@ export const Html5VideoPlayer = forwardRef<VideoPlayerHandle, Html5VideoPlayerPr
 
     return (
       <div 
-        className="w-full h-full relative bg-black rounded-xl overflow-hidden shadow-[20px_20px_60px_rgba(0,0,0,0.6)] border border-[#333333] group cursor-pointer flex items-center justify-center"
+        className={`w-full h-full relative bg-black rounded-xl overflow-hidden shadow-[20px_20px_60px_rgba(0,0,0,0.6)] border border-[#333333] group cursor-pointer flex items-center justify-center ${flushMobile ? 'max-md:rounded-none max-md:border-x-0' : ''}`}
         onClick={togglePlay}
       >
         <video
