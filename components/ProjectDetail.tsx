@@ -34,6 +34,56 @@ const ResponsiveGalleryImage: React.FC<{ src: string; alt: string }> = ({ src, a
   );
 };
 
+// ------------------------------------------------------------------
+// Einheitlicher Projekt-Aufbau (Vorbild: Rare Humans):
+//   ganz oben Überschrift (Art + Titel), dann alle Medien, ganz unten die Project-Details-Box.
+// ------------------------------------------------------------------
+const ProjectHeader: React.FC<{ project: typeof PROJECTS[0]; onBack: () => void }> = ({ project, onBack }) => (
+  <div className="w-full max-w-[97vw] flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6 relative z-30 px-2">
+      <button 
+          onClick={onBack}
+          className="font-heading text-xl md:text-2xl text-white hover:text-gray-400 uppercase flex items-center gap-2"
+      >
+          ← Back
+      </button>
+      <div className="flex flex-col min-w-0">
+          <span className="font-special font-light text-xs md:text-sm uppercase tracking-widest text-dr-red mb-1">
+              {project.subtitle}
+          </span>
+          <h1 className="font-heading text-3xl md:text-5xl text-white uppercase tracking-tight">
+              {project.title}
+          </h1>
+      </div>
+      {/* Platzhalter in Breite des Back-Buttons, damit der Titel mittig steht */}
+      <span aria-hidden="true" className="hidden md:flex invisible font-heading text-xl md:text-2xl uppercase items-center gap-2">← Back</span>
+  </div>
+);
+
+const ProjectDetailsBox: React.FC<{ project: typeof PROJECTS[0] }> = ({ project }) => {
+  const meta = [project.subtitle, (project as any).artist, (project as any).year].filter(Boolean) as string[];
+  return (
+    <div className="w-full max-w-4xl bg-[#141414] border border-[#262626] rounded-3xl p-8 md:p-12 shadow-2xl z-20 text-center flex flex-col items-center">
+        <span className="font-special font-light text-xs uppercase tracking-widest text-dr-red mb-2">
+            Project Details
+        </span>
+        <h2 className="font-heading text-2xl md:text-4xl text-white uppercase tracking-tight mb-4">
+            {project.title}
+        </h2>
+        <div className="flex flex-wrap gap-x-4 gap-y-1 font-special font-light text-sm md:text-base text-gray-400 lowercase mb-6 justify-center">
+            {meta.map((m, i) => (
+                <React.Fragment key={i}>
+                    {i > 0 && <span>•</span>}
+                    <span>{m}</span>
+                </React.Fragment>
+            ))}
+        </div>
+        <p className="font-special font-light text-base md:text-lg leading-relaxed text-white/80 max-w-2xl">
+            {project.description}
+        </p>
+    </div>
+  );
+};
+
 const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [viewMode, setViewMode] = useState<'video' | 'photo'>('video');
@@ -91,15 +141,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
     return (
       <div className="min-h-screen pattern-dark pt-24 pb-20 px-4 md:px-8 flex flex-col items-center animate-fadeIn relative">
         
-        {/* Navigation */}
-        <div className="w-full max-w-6xl flex justify-between items-center mb-8">
-            <button 
-                onClick={onBack}
-                className="font-heading text-xl md:text-2xl text-white hover:text-gray-400 uppercase flex items-center gap-2"
-            >
-                ← Back
-            </button>
-        </div>
+        <ProjectHeader project={project} onBack={onBack} />
 
         {/* Video Player (if available) */}
         {project.videoUrl && (
@@ -113,39 +155,6 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
                 />
             </div>
         )}
-
-        {/* Project Details / Description */}
-        <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-            <div className="md:col-span-2">
-                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-3">
-                    <h1 className="font-heading text-4xl md:text-6xl lg:text-7xl text-white uppercase tracking-tight">
-                        {project.title}
-                    </h1>
-                </div>
-                <div className="flex gap-4 font-special font-light text-xl md:text-2xl lowercase text-gray-400 items-center">
-                    <span>{project.subtitle}</span>
-                    {project.artist && (
-                        <>
-                            <span className="text-[#666666]">•</span>
-                            <span>{project.artist}</span>
-                        </>
-                    )}
-                    {project.year && (
-                        <>
-                            <span className="text-[#666666]">•</span>
-                            <span>{project.year}</span>
-                        </>
-                    )}
-                </div>
-            </div>
-
-            <div className="md:col-span-1 border-l border-[#333333] pl-6 pt-2">
-                <h3 className="font-special font-light text-2xl text-white uppercase mb-2">About</h3>
-                <p className="font-special font-light text-lg leading-relaxed text-white/80">
-                    {project.description}
-                </p>
-            </div>
-        </div>
 
         {/* Editorial Photo Gallery with auto-detected landscape/portrait aspect ratio and staggered vertical offsets */}
         {/* Pepe Culture Club (9) & Gasthof Sonnenheim (11): Fotos fast randlos, vertikaler Abstand ~2/3 */}
@@ -162,6 +171,8 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
                 );
             })}
         </div>
+
+        <ProjectDetailsBox project={project} />
 
       </div>
     );
@@ -279,25 +290,8 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
             })}
         </div>
 
-        {/* Bottom Section: Rare Humans Schuhkampagne Text & Details */}
-        <div className="w-full max-w-4xl bg-[#141414] border border-[#262626] rounded-3xl p-8 md:p-12 shadow-2xl z-20 text-center flex flex-col items-center">
-            <span className="font-special font-light text-xs uppercase tracking-widest text-dr-red mb-2">
-                Project Details
-            </span>
-            <h2 className="font-heading text-2xl md:text-4xl text-white uppercase tracking-tight mb-4">
-                {project.title}
-            </h2>
-            <div className="flex gap-4 font-special font-light text-sm md:text-base text-gray-400 lowercase mb-6 justify-center">
-                <span>{project.subtitle}</span>
-                <span>•</span>
-                <span>{project.artist}</span>
-                <span>•</span>
-                <span>{project.year}</span>
-            </div>
-            <p className="font-special font-light text-base md:text-lg leading-relaxed text-white/80 max-w-2xl">
-                {project.description}
-            </p>
-        </div>
+        {/* Bottom Section: Project Details */}
+        <ProjectDetailsBox project={project} />
 
       </div>
     );
@@ -306,18 +300,10 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
   return (
     <div className="min-h-screen pattern-dark pt-24 pb-12 px-4 md:px-8 flex flex-col items-center animate-fadeIn">
       
-      {/* Navigation */}
-      <div className="w-full max-w-6xl flex justify-between items-center mb-8">
-          <button 
-              onClick={onBack}
-              className="font-heading text-xl md:text-2xl text-white hover:text-gray-400 uppercase flex items-center gap-2"
-          >
-              ← Back
-          </button>
-      </div>
+      <ProjectHeader project={project} onBack={onBack} />
 
       {/* Media Container (Video or Gallery) */}
-      <div className="w-full mb-8 relative flex flex-col md:flex-row gap-4 items-center justify-center max-w-6xl">
+      <div className="w-full mb-16 md:mb-20 relative flex flex-col md:flex-row gap-4 items-center justify-center max-w-6xl">
           {(project as any).reels ? (
               <div className="w-full h-full flex flex-col md:flex-row gap-8 items-center justify-center py-6">
                   {((project as any).reels).map((reelUrl: string, idx: number) => {
@@ -414,37 +400,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
       </div>
 
       {/* Project Details */}
-      <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="md:col-span-2">
-              <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-3">
-                  <h1 className="font-heading text-4xl md:text-6xl lg:text-7xl text-white uppercase tracking-tight fragmented-headline-color">
-                      {project.title}
-                  </h1>
-              </div>
-              <div className="flex gap-4 font-special font-light text-xl md:text-2xl lowercase text-gray-400 items-center">
-                  <span>{project.subtitle}</span>
-                  {project.artist && (
-                      <>
-                          <span className="text-[#666666]">•</span>
-                          <span>{project.artist}</span>
-                      </>
-                  )}
-                  {project.year && (
-                      <>
-                          <span className="text-[#666666]">•</span>
-                          <span>{project.year}</span>
-                      </>
-                  )}
-              </div>
-          </div>
-
-          <div className="md:col-span-1 border-l border-[#333333] pl-6 pt-2">
-              <h3 className="font-special font-light text-2xl text-white uppercase mb-2">About</h3>
-              <p className="font-special font-light text-lg leading-relaxed text-white/80">
-                  {project.description}
-              </p>
-          </div>
-      </div>
+      <ProjectDetailsBox project={project} />
 
     </div>
   );

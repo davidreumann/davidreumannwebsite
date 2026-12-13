@@ -26,6 +26,18 @@ Umsetzung: `components/Hero.tsx`, Konstanten `TV_CONTAINER_SHIFT`, `DEVICES_SHIF
 - Filmprojekt-Box Desktop (ab 1024 px): ganze Box per zoom proportional skaliert, 24 px Abstand
   zum Bildschirmrand, Layout auf 1152 px Basisbreite (`components/RecentWork.tsx`).
 
+## Projekt-Seiten (alle Projekte gleich aufgebaut)
+Oben `ProjectHeader` (Art + Titel, Rare-Humans-Stil), dann alle Medien (Videos/Fotos), ganz unten
+`ProjectDetailsBox` (Project Details). Beides in `components/ProjectDetail.tsx`.
+
+## Weitere Anpassungen (13.12.)
+- Filmprojekt-Box mobil: Watch-Buttons 12 px Schrift, Text füllt Breite, min. 64 px hoch; Read More 2x.
+- Filmprojekt-Box Desktop: Box-Ränder links/rechts = Abstand Poster unten (POSTER_EDGE_GAP), Poster fix.
+- Film-Detailseite: Trailer mit Liquid-Glass-Label „Trailer“ (Html5VideoPlayer `label`); mobil Reihenfolge
+  Titel/Rolle → Beschreibung → Watch Full Movie → Trailer, Poster 73,6vw; Desktop Poster scale 1.95.
+- Info: Portrait 1,3x (Desktop).
+- Rare Humans Desktop: Video-Assets-Button größer, zentriert über dem mittleren Bild unter dem Titel.
+
 ## Medien
 - Fotos/Grafiken: https://fotos.davidreumann.com/…  (Cloudflare R2)
 - Videos: https://videos.davidreumann.com/…  (Cloudflare R2)
