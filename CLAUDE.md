@@ -50,6 +50,10 @@ Oben `ProjectHeader` (Art + Titel, Rare-Humans-Stil), dann alle Medien (Videos/F
 - Desktop: Projektvideos (Querformat) fast randlos, mittig, Breite = min(Bildschirm − 48 px, so dass Titel + Video
   auf den ersten Bildschirm passen) – `useDesktopVideoWidth` in ProjectDetail.tsx; Header kompakter (md:pt-8, md:mb-4).
 
+- Desktop-Reels: großes Reel 0,9x (lg 40,5 % / md 45 %), Container mit fester Höhe (aspect) -> beim Wechsel springt nichts.
+- Mobil Projektseiten: Back 16 px unter der Navigation, 16 px bis zur Art-Zeile; Titel→Video→Project Details je 20 px;
+  Project-Details-Box kompakter; Reels 90vw (nicht randlos).
+
 ## Medien
 - Fotos/Grafiken: https://fotos.davidreumann.com/…  (Cloudflare R2)
 - Videos: https://videos.davidreumann.com/…  (Cloudflare R2)

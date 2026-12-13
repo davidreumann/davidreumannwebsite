@@ -39,7 +39,7 @@ const ResponsiveGalleryImage: React.FC<{ src: string; alt: string }> = ({ src, a
 //   ganz oben Überschrift (Art + Titel), dann alle Medien, ganz unten die Project-Details-Box.
 // ------------------------------------------------------------------
 const ProjectHeader: React.FC<{ project: typeof PROJECTS[0]; onBack: () => void }> = ({ project, onBack }) => (
-  <div className="w-full max-w-[97vw] flex flex-col md:flex-row justify-between items-start md:items-center mb-12 md:mb-4 gap-6 relative z-30 px-2">
+  <div className="w-full max-w-[97vw] flex flex-col md:flex-row justify-between items-start md:items-center mb-12 max-md:mb-5 md:mb-4 gap-6 max-md:gap-4 relative z-30 px-2">
       <button 
           onClick={onBack}
           className="font-heading text-xl max-md:text-2xl md:text-2xl text-white hover:text-gray-400 uppercase flex items-center gap-2"
@@ -62,14 +62,14 @@ const ProjectHeader: React.FC<{ project: typeof PROJECTS[0]; onBack: () => void 
 const ProjectDetailsBox: React.FC<{ project: typeof PROJECTS[0] }> = ({ project }) => {
   const meta = [project.subtitle, (project as any).artist, (project as any).year].filter(Boolean) as string[];
   return (
-    <div className="w-full max-w-4xl bg-[#141414] border border-[#262626] rounded-3xl p-8 md:p-12 shadow-2xl z-20 text-center flex flex-col items-center">
-        <span className="font-special font-light text-xs uppercase tracking-widest text-dr-red mb-2">
+    <div className="w-full max-w-4xl bg-[#141414] border border-[#262626] rounded-3xl p-8 max-md:p-6 md:p-12 shadow-2xl z-20 text-center flex flex-col items-center">
+        <span className="font-special font-light text-xs uppercase tracking-widest text-dr-red mb-2 max-md:mb-1">
             Project Details
         </span>
-        <h2 className="font-heading text-2xl md:text-4xl text-white uppercase tracking-tight mb-4">
+        <h2 className="font-heading text-2xl md:text-4xl text-white uppercase tracking-tight mb-4 max-md:mb-2">
             {project.title}
         </h2>
-        <div className="flex flex-wrap gap-x-4 gap-y-1 font-special font-light text-sm md:text-base text-gray-400 lowercase mb-6 justify-center">
+        <div className="flex flex-wrap gap-x-4 gap-y-1 font-special font-light text-sm md:text-base text-gray-400 lowercase mb-6 max-md:mb-3 justify-center">
             {meta.map((m, i) => (
                 <React.Fragment key={i}>
                     {i > 0 && <span>•</span>}
@@ -160,7 +160,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
   // Special layout for Melancholiewerke (id: 3), Pepe Culture Club (id: 9) and Gasthof Sonnenheim (id: 11) with optional video on top, description below, and responsive 3:2/2:3 editorial gallery underneath
   if ((project.id === 3 || project.id === 9 || project.id === 11) && project.images && project.images.length > 0) {
     return (
-      <div className="min-h-screen pattern-dark pt-24 md:pt-8 pb-20 px-4 md:px-8 flex flex-col items-center animate-fadeIn relative">
+      <div className="min-h-screen pattern-dark pt-24 max-md:pt-4 md:pt-8 pb-20 px-4 md:px-8 flex flex-col items-center animate-fadeIn relative">
         
         <ProjectHeader project={project} onBack={onBack} />
 
@@ -203,10 +203,10 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
   // Special layout for Rare Humans Shoe Campaign (id: 14) with editorial staggered grid, object-cover, row order 1 to 18
   if (project.id === 14 && project.images && project.images.length > 0) {
     return (
-      <div className="min-h-screen pattern-dark pt-24 pb-20 px-2 md:px-8 flex flex-col items-center animate-fadeIn relative">
+      <div className="min-h-screen pattern-dark pt-24 max-md:pt-4 pb-20 px-2 md:px-8 flex flex-col items-center animate-fadeIn relative">
         
         {/* Top Header & Navigation & Video Asset Box top right */}
-        <div className="w-full max-w-[97vw] flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6 relative z-30 px-2">
+        <div className="w-full max-w-[97vw] flex flex-col md:flex-row justify-between items-start md:items-center mb-12 max-md:mb-6 gap-6 max-md:gap-4 relative z-30 px-2">
             <button 
                 onClick={onBack}
                 className="font-heading text-xl max-md:text-2xl md:text-2xl text-white hover:text-gray-400 uppercase flex items-center gap-2"
@@ -320,12 +320,12 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
   }
 
   return (
-    <div className="min-h-screen pattern-dark pt-24 md:pt-8 pb-12 px-4 md:px-8 flex flex-col items-center animate-fadeIn">
+    <div className="min-h-screen pattern-dark pt-24 max-md:pt-4 md:pt-8 pb-12 px-4 md:px-8 flex flex-col items-center animate-fadeIn">
       
       <ProjectHeader project={project} onBack={onBack} />
 
       {/* Media Container (Video or Gallery) */}
-      <div className="w-full mb-16 md:mb-20 relative flex flex-col md:flex-row gap-4 items-center justify-center max-w-6xl">
+      <div className="w-full mb-16 max-md:mb-5 md:mb-20 relative flex flex-col md:flex-row gap-4 items-center justify-center max-w-6xl">
           {(project as any).reels ? (
               <>
               {/* Mobil: Mini-Katalog (3 Standbilder) + immer nur das ausgewählte Reel, randlos */}
@@ -342,26 +342,26 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
                           </button>
                       ))}
                   </div>
-                  <div className="w-screen aspect-[9/16] bg-black">
+                  <div className="w-[90vw] aspect-[9/16] bg-black rounded-xl overflow-hidden">
                       <Html5VideoPlayer
                         key={activeReelIndex}
                         src={(project as any).reels[activeReelIndex]}
                         title={`Reel ${activeReelIndex + 1}`}
-                        flushMobile
                         isActive={true}
                         onPlay={() => {}}
                       />
                   </div>
               </div>
 
-              <div className="hidden w-full h-full md:flex flex-col md:flex-row gap-8 items-center justify-center py-6">
+              {/* Desktop: feste Höhe (= Höhe des großen Reels inkl. scale-105), damit beim Wechsel nichts nach oben/unten springt */}
+              <div className="hidden w-full md:flex flex-col md:flex-row gap-8 items-center justify-center md:aspect-[1/0.84] lg:aspect-[1/0.756]">
                   {((project as any).reels).map((reelUrl: string, idx: number) => {
                       const isCenter = activeReelIndex === idx;
                       // Order array to render side reels then center reel, or map normally with proper z-index/order
                       return (
                           <div 
                             key={idx}
-                            className={`relative rounded-xl overflow-hidden shadow-[20px_20px_60px_rgba(0,0,0,0.6)] transition-all duration-700 ease-in-out bg-black aspect-[9/16] ${isCenter ? 'w-[90%] md:w-[50%] lg:w-[45%] h-auto cursor-default z-20 scale-105 order-2' : idx < activeReelIndex ? 'w-[60%] md:w-[28%] lg:w-[24%] h-auto cursor-pointer group opacity-60 hover:opacity-100 z-10 order-1' : 'w-[60%] md:w-[28%] lg:w-[24%] h-auto cursor-pointer group opacity-60 hover:opacity-100 z-10 order-3'}`}
+                            className={`relative rounded-xl overflow-hidden shadow-[20px_20px_60px_rgba(0,0,0,0.6)] transition-all duration-700 ease-in-out bg-black aspect-[9/16] ${isCenter ? 'w-[90%] md:w-[45%] lg:w-[40.5%] h-auto cursor-default z-20 scale-105 order-2' : idx < activeReelIndex ? 'w-[60%] md:w-[28%] lg:w-[24%] h-auto cursor-pointer group opacity-60 hover:opacity-100 z-10 order-1' : 'w-[60%] md:w-[28%] lg:w-[24%] h-auto cursor-pointer group opacity-60 hover:opacity-100 z-10 order-3'}`}
                             onClick={() => {
                                 if (activeReelIndex !== idx) {
                                     // Pause previous video
@@ -392,7 +392,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
               </div>
               </>
           ) : (project as any).videoUrl ? (
-              <div style={desktopVideoWidth ? { width: desktopVideoWidth, maxWidth: 'none', marginLeft: 0, marginRight: 0 } : undefined} className="shrink-0 w-full max-md:w-screen max-md:max-w-none max-md:mx-[calc(50%-50vw)] max-w-6xl lg:max-w-7xl aspect-video mx-auto my-6 md:mt-0">
+              <div style={desktopVideoWidth ? { width: desktopVideoWidth, maxWidth: 'none', marginLeft: 0, marginRight: 0 } : undefined} className="shrink-0 w-full max-md:w-screen max-md:max-w-none max-md:mx-[calc(50%-50vw)] max-w-6xl lg:max-w-7xl aspect-video mx-auto my-6 max-md:my-0 md:mt-0">
                   <Html5VideoPlayer 
                     src={(project as any).videoUrl} 
                     title={project.title} 
