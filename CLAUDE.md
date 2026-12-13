@@ -68,6 +68,14 @@ Oben `ProjectHeader` (Art + Titel, Rare-Humans-Stil), dann alle Medien (Videos/F
   available worldwide, still here? let's create art), Q&A (vorerst EN), sonstige Buttons, Rubriken (selected work, info).
 - Neue Projekte: deutsche Texte in PROJECT_DE (nach Projekt-ID) ergänzen.
 
+## Navigation
+- Links neben dem Namen: „contact“ (mailto:info@davidreumann.com) – Desktop als Text, mobil als Mail-Symbol.
+
+## Offen / nächste Schritte (Stand 14.12.)
+- Ladezeit: devicesscreen.gif (3,1 MB) als MP4-Loop, cutouttv.png (4961×3141) verkleinern.
+- Kontakt an weiteren Stellen (z. B. unter Project Details).
+- Cloudflare Web Analytics (cookielos) einbinden + Satz in Datenschutzerklärung.
+
 ## SEO
 - index.html: Title, Meta-Description, Canonical, Open Graph, JSON-LD (Person), Favicon (fotos…/ASSETS/favicon.png).
 - Hero: unsichtbare H1 (sr-only) mit Videograf/Fotograf/Filmmaker/Creative Director aus München.
