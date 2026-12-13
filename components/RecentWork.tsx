@@ -1,0 +1,136 @@
+import React, { useState } from 'react';
+import { RECENT_PROJECT } from '../utils/constants';
+
+interface RecentWorkProps {
+  onReadMore: () => void;
+}
+
+const RecentWork: React.FC<RecentWorkProps> = ({ onReadMore }) => {
+  const [isPlayingTrailer, setIsPlayingTrailer] = useState(false);
+
+  return (
+    <section id="recent" className="w-full py-6 md:py-10 px-4 md:px-16 border-t border-[#222222] relative">
+      
+      {/* Main Container */}
+      <div className="w-full max-w-7xl mx-auto bg-[#141414]/80 backdrop-blur-md border border-[#262626] rounded-3xl p-4 sm:p-6 md:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.8)] relative">
+        
+        {/* Mobile: Side-by-side row. Laptop (lg): 3-column grid */}
+        <div className="flex flex-row lg:grid lg:grid-cols-12 gap-4 sm:gap-6 md:gap-8 items-center lg:items-stretch">
+          
+          {/* 1. Poster Cover (A4 aspect ratio, object-cover, scale 1.4x from left-middle, 10% shift right, no border box wrapper) */}
+          <div className="w-24 sm:w-32 lg:col-span-3 shrink-0 flex flex-col items-center justify-center overflow-visible">
+              <div className="w-full aspect-[1/1.414] overflow-visible cursor-pointer flex items-center justify-center" onClick={onReadMore}>
+                  <img 
+                      src={RECENT_PROJECT.poster} 
+                      alt={RECENT_PROJECT.title} 
+                      className="w-full h-full object-cover bg-black origin-left scale-[1.4] translate-x-[10%] rounded-xl sm:rounded-2xl shadow-xl"
+                  />
+              </div>
+          </div>
+
+          {/* 2. Middle: Info, Buttons & Read More */}
+          <div className="flex-1 lg:col-span-6 flex flex-col justify-center py-1 min-w-0">
+              <div>
+                  <span className="font-special font-light text-xs sm:text-sm uppercase tracking-widest text-dr-red block mb-1">
+                      {RECENT_PROJECT.subtitle}
+                  </span>
+                  <h3 className="font-heading text-xl sm:text-3xl md:text-5xl text-white uppercase tracking-tight mb-3 sm:mb-4 leading-tight">
+                      {RECENT_PROJECT.title}
+                  </h3>
+                  
+                  {/* Buttons Row */}
+                  <div className="flex flex-wrap gap-2 sm:gap-4 mb-4">
+                      {/* Watch Trailer Button */}
+                      <button
+                          onClick={() => setIsPlayingTrailer(true)}
+                          className="py-1.5 px-3 sm:py-2.5 sm:px-5 bg-[#1f1f1f] hover:bg-white hover:text-black text-white text-[10px] sm:text-xs uppercase tracking-wider font-special rounded-xl transition-all flex items-center gap-1.5 sm:gap-2 border border-[#333333]"
+                      >
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                          <span>Watch Trailer</span>
+                      </button>
+
+                      {/* Watch Full Movie Button */}
+                      <a
+                          href={RECENT_PROJECT.fullMovieUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="py-1.5 px-3 sm:py-2.5 sm:px-6 bg-dr-red hover:bg-dr-red text-white text-[10px] sm:text-xs uppercase tracking-wider font-special rounded-xl transition-all flex items-center gap-1.5 sm:gap-2 shadow-lg hover:opacity-95"
+                      >
+                          <span>Watch Full Movie</span>
+                          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                      </a>
+                  </div>
+
+                  {/* Read More Button moved up here in the middle column */}
+                  <div className="hidden lg:flex items-center">
+                      <button
+                          onClick={onReadMore}
+                          className="py-1.5 px-3 sm:py-2.5 sm:px-5 bg-[#1f1f1f] hover:bg-white hover:text-black text-white text-[10px] sm:text-xs uppercase tracking-wider font-special rounded-xl transition-all border border-[#333333] flex items-center gap-1.5 sm:gap-2"
+                      >
+                          <span>Read More</span>
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                      </button>
+                  </div>
+              </div>
+          </div>
+
+          {/* 3. Right: Smaller Behind the Scenes space (lg:col-span-3) */}
+          <div className="hidden lg:flex lg:col-span-3 flex-col justify-between bg-[#161616]/90 border border-[#262626] rounded-2xl p-5">
+              <div>
+                  <h4 className="font-special font-light text-base text-white uppercase mb-1.5 flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-dr-red animate-pulse"></span>
+                      Behind the Scenes
+                  </h4>
+                  <p className="font-special font-light text-xs text-white/60 leading-relaxed mb-3">
+                      {RECENT_PROJECT.behindTheScenesText}
+                  </p>
+              </div>
+              <div className="w-full aspect-video rounded-xl bg-[#222222] border border-[#333333] flex items-center justify-center overflow-hidden relative group cursor-pointer" onClick={onReadMore}>
+                  <span className="font-special font-light text-[10px] text-white/40 tracking-wider uppercase group-hover:text-white transition-colors">
+                      Explore Gallery & BTS →
+                  </span>
+              </div>
+          </div>
+
+        </div>
+
+        {/* Read More Button for Mobile */}
+        <div className="w-full flex lg:hidden justify-center mt-3 pt-3 border-t border-[#222222]">
+            <button
+                onClick={onReadMore}
+                className="py-1.5 px-3 bg-[#1f1f1f] hover:bg-white hover:text-black text-white text-[10px] uppercase tracking-wider font-special rounded-xl transition-all border border-[#333333] flex items-center gap-1.5"
+            >
+                <span>Read More</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+
+      </div>
+
+      {/* Trailer Modal Overlay */}
+      {isPlayingTrailer && (
+          <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 md:p-8 animate-fadeIn">
+              <div className="relative w-full max-w-5xl aspect-video bg-black rounded-2xl overflow-hidden border border-[#333333] shadow-2xl">
+                  <button 
+                      onClick={() => setIsPlayingTrailer(false)}
+                      className="absolute top-4 right-4 z-20 w-10 h-10 bg-black/70 hover:bg-dr-red text-white rounded-full flex items-center justify-center transition-colors text-xl font-heading"
+                  >
+                      ✕
+                  </button>
+                  <iframe 
+                      src={`https://www.youtube.com/embed/${RECENT_PROJECT.trailerYoutubeId}?autoplay=1&controls=1&modestbranding=1&rel=0`} 
+                      title="Auf den letzten Blick - Trailer"
+                      frameBorder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="w-full h-full"
+                  ></iframe>
+              </div>
+          </div>
+      )}
+
+    </section>
+  );
+};
+
+export default RecentWork;

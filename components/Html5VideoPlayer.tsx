@@ -1,0 +1,89 @@
+import React, { useRef, useState, useEffect, useImperativeHandle, forwardRef } from 'react';
+
+export interface VideoPlayerHandle {
+  pause: () => void;
+  play: () => void;
+}
+
+interface Html5VideoPlayerProps {
+  src: string;
+  title?: string;
+  poster?: string;
+  isActive: boolean;
+  onPlay: () => void;
+}
+
+export const Html5VideoPlayer = forwardRef<VideoPlayerHandle, Html5VideoPlayerProps>(
+  ({ src, title, poster, isActive, onPlay }, ref) => {
+    const videoRef = useRef<HTMLVideoElement>(null);
+    const [isPlaying, setIsPlaying] = useState(false);
+
+    useImperativeHandle(ref, () => ({
+      pause: () => {
+        if (videoRef.current) {
+          videoRef.current.pause();
+          setIsPlaying(false);
+        }
+      },
+      play: () => {
+        if (videoRef.current) {
+          videoRef.current.play().then(() => {
+            setIsPlaying(true);
+          }).catch(err => console.log("Autoplay error:", err));
+        }
+      }
+    }));
+
+    // Pause when no longer active
+    useEffect(() => {
+      if (!isActive && videoRef.current) {
+        videoRef.current.pause();
+        setIsPlaying(false);
+      }
+    }, [isActive]);
+
+    const togglePlay = (e: React.MouseEvent) => {
+      e.stopPropagation();
+      if (!videoRef.current) return;
+      if (isPlaying) {
+        videoRef.current.pause();
+        setIsPlaying(false);
+      } else {
+        onPlay();
+        videoRef.current.play().then(() => {
+          setIsPlaying(true);
+        }).catch(err => console.log("Autoplay error:", err));
+      }
+    };
+
+    return (
+      <div 
+        className="w-full h-full relative bg-black rounded-xl overflow-hidden shadow-[20px_20px_60px_rgba(0,0,0,0.6)] border border-[#333333] group cursor-pointer flex items-center justify-center"
+        onClick={togglePlay}
+      >
+        <video
+          ref={videoRef}
+          src={src}
+          poster={poster}
+          controls={isPlaying}
+          playsInline
+          onPlay={() => setIsPlaying(true)}
+          onPause={() => setIsPlaying(false)}
+          onEnded={() => setIsPlaying(false)}
+          className="w-full h-full object-cover"
+        />
+
+        {/* Mini play button visible only when NOT playing */}
+        {!isPlaying && (
+          <div className="absolute inset-0 flex items-center justify-center bg-black/30 transition-opacity">
+            <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/30 shadow-2xl hover:scale-110 transition-transform">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" className="ml-1"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+);
+
+Html5VideoPlayer.displayName = 'Html5VideoPlayer';

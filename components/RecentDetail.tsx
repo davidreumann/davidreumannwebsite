@@ -1,0 +1,149 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { RECENT_PROJECT } from '../utils/constants';
+import { Html5VideoPlayer, VideoPlayerHandle } from './Html5VideoPlayer';
+
+interface RecentDetailProps {
+  onBack: () => void;
+}
+
+const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
+  const videoRef = useRef<VideoPlayerHandle>(null);
+  const [showPosterModal, setShowPosterModal] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  return (
+    <div className="min-h-screen pattern-dark pt-24 pb-16 px-4 md:px-12 flex flex-col items-center animate-fadeIn relative">
+      
+      {/* Poster Modal Overlay */}
+      {showPosterModal && (
+          <div 
+              onClick={() => setShowPosterModal(false)}
+              className="fixed inset-0 z-[200] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer animate-fadeIn"
+          >
+              <div 
+                  onClick={() => setShowPosterModal(false)}
+                  className="relative max-w-xl w-[85%] md:w-auto max-h-[90vh] aspect-[1/1.414] overflow-hidden rounded-2xl shadow-2xl border border-[#333333] cursor-pointer flex items-center justify-center bg-black"
+              >
+                  <img 
+                      src={RECENT_PROJECT.poster} 
+                      alt={RECENT_PROJECT.title} 
+                      className="w-full h-full object-contain"
+                  />
+              </div>
+          </div>
+      )}
+
+      {/* Navigation */}
+      <div className="w-full max-w-6xl flex justify-between items-center mb-8">
+          <button 
+              onClick={onBack}
+              className="font-heading text-xl md:text-2xl text-white hover:text-gray-400 uppercase flex items-center gap-2"
+          >
+              ← Back
+          </button>
+      </div>
+
+      {/* Hero Media Section */}
+      <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch mb-12 min-h-[1050px] lg:min-h-0">
+          
+          {/* Left Side: Header + Buttons Right Next To It, Description, Trailer */}
+          <div className="lg:col-span-7 flex flex-col justify-between relative z-20 pr-0 lg:pr-4 pl-6 sm:pl-8 lg:pl-0">
+              <div className="mb-6">
+                  {/* Title & Buttons in a Flex Row (Watch Full Movie on the right side next to title) */}
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                      <div>
+                          <span className="font-special font-light text-sm uppercase tracking-widest text-dr-red block mb-1">
+                              {RECENT_PROJECT.subtitle}
+                          </span>
+                          <h1 className="font-heading text-4xl md:text-5xl text-white uppercase tracking-tight">
+                              {RECENT_PROJECT.title}
+                          </h1>
+                          <div className="font-special font-light text-sm md:text-base text-white/70 lowercase mt-1">
+                              Role: Director / Screenwriter / DOP / Editor
+                          </div>
+                      </div>
+
+                      {/* Watch Full Movie button scaled up 1.5x */}
+                      <div className="flex flex-wrap items-center gap-3 shrink-0">
+                          <a
+                              href={RECENT_PROJECT.fullMovieUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="py-4 px-8 md:py-5 md:px-10 bg-dr-red hover:bg-dr-red text-white text-base md:text-lg uppercase tracking-wider font-special rounded-2xl transition-all flex items-center gap-3 shadow-xl hover:opacity-95"
+                          >
+                              <span>Watch Full Movie</span>
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                          </a>
+                      </div>
+                  </div>
+
+                  {/* Description below */}
+                  <p className="font-special font-light text-base md:text-lg leading-relaxed text-white/80 mb-3">
+                      {RECENT_PROJECT.description}
+                  </p>
+              </div>
+
+              {/* Trailer Video Player Preview */}
+              <div className="w-full aspect-video rounded-xl overflow-hidden bg-black border border-[#333333] relative shadow-2xl">
+                  <Html5VideoPlayer 
+                    src={RECENT_PROJECT.trailerVideoUrl}
+                    title="Auf den letzten Blick - Trailer"
+                    poster={RECENT_PROJECT.thumbnail}
+                    isActive={true}
+                    onPlay={() => {}}
+                    ref={videoRef}
+                  />
+              </div>
+          </div>
+
+          {/* Right Side: Poster scaled up 1.3x on desktop, sized and shifted per annotations on mobile */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end items-center relative z-10 py-6 lg:py-0">
+              <div 
+                  onClick={() => setShowPosterModal(true)}
+                  className="w-[52.5%] max-w-[165px] lg:max-w-[280px] relative rounded-2xl overflow-hidden bg-black shadow-[0_20px_50px_rgba(0,0,0,0.8)] border border-[#333333] aspect-[1/1.414] flex items-center justify-center transform origin-right scale-100 lg:scale-[1.3] my-2 lg:my-0 translate-x-[5%] lg:translate-x-0 cursor-pointer hover:opacity-95 transition-opacity"
+              >
+                  <img 
+                      src={RECENT_PROJECT.poster} 
+                      alt={RECENT_PROJECT.title} 
+                      className="w-full h-full object-cover"
+                  />
+              </div>
+          </div>
+
+      </div>
+
+      {/* Behind The Scenes & Additional Materials Section */}
+      <div className="w-full max-w-6xl bg-[#161616] border border-[#262626] rounded-2xl p-8 md:p-12 shadow-2xl">
+          <h3 className="font-heading text-2xl md:text-3xl text-white uppercase mb-4">
+              Behind The Scenes & Materials
+          </h3>
+          <p className="font-special font-light text-base md:text-lg text-white/70 leading-relaxed mb-6">
+              {RECENT_PROJECT.behindTheScenesText}
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="aspect-video bg-[#222222] rounded-xl border border-[#333333] flex items-center justify-center p-4 text-center">
+                  <span className="font-special font-light text-sm text-white/40 uppercase tracking-widest">
+                      Production Stills Coming Soon
+                  </span>
+              </div>
+              <div className="aspect-video bg-[#222222] rounded-xl border border-[#333333] flex items-center justify-center p-4 text-center">
+                  <span className="font-special font-light text-sm text-white/40 uppercase tracking-widest">
+                      Set Diaries Coming Soon
+                  </span>
+              </div>
+              <div className="aspect-video bg-[#222222] rounded-xl border border-[#333333] flex items-center justify-center p-4 text-center">
+                  <span className="font-special font-light text-sm text-white/40 uppercase tracking-widest">
+                      Director's Notes Coming Soon
+                  </span>
+              </div>
+          </div>
+      </div>
+
+    </div>
+  );
+};
+
+export default RecentDetail;

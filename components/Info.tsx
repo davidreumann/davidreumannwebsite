@@ -1,0 +1,288 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { ASSETS } from '../utils/constants';
+
+// Simple Icon Components
+const MailIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+);
+const InstaIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+);
+const LinkedinIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+);
+
+const Info: React.FC = () => {
+  const [isMobile, setIsMobile] = useState(false);
+  const [activeQA, setActiveQA] = useState(0);
+  const [showQAList, setShowQAList] = useState(false);
+  const portraitRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const overlayRef = useRef<HTMLImageElement>(null);
+  const [showOverlay, setShowOverlay] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShowOverlay(true);
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    if (portraitRef.current) {
+      observer.observe(portraitRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  // Dynamic positioning for Desktop/Landscape Overlay
+  useEffect(() => {
+    const updatePosition = () => {
+        if (!portraitRef.current || !overlayRef.current || !sectionRef.current) return;
+        
+        // Check if overlay is visible (desktop/landscape only)
+        const style = window.getComputedStyle(overlayRef.current);
+        if (style.display === 'none') return;
+
+        const sectionRect = sectionRef.current.getBoundingClientRect();
+        const portraitRect = portraitRef.current.getBoundingClientRect();
+        const overlayHeight = overlayRef.current.offsetHeight;
+        const portraitHeight = portraitRect.height;
+
+        // Calculate top relative to section
+        // We want Overlay Bottom = Portrait Top - (Portrait Height * 0.05) (Gap of 5%)
+        // Overlay Top = Portrait Top - (Portrait Height * 0.05) - Overlay Height
+        
+        const relativePortraitTop = portraitRect.top - sectionRect.top;
+        const targetTop = relativePortraitTop - (portraitHeight * 0.05) - overlayHeight;
+
+        overlayRef.current.style.top = `${targetTop}px`;
+    };
+
+    // Observers
+    const resizeObserver = new ResizeObserver(updatePosition);
+    if (portraitRef.current) resizeObserver.observe(portraitRef.current);
+    if (overlayRef.current) resizeObserver.observe(overlayRef.current);
+    if (sectionRef.current) resizeObserver.observe(sectionRef.current);
+    
+    window.addEventListener('resize', updatePosition);
+    
+    // Initial call
+    const timeout = setTimeout(updatePosition, 100);
+
+    return () => {
+        resizeObserver.disconnect();
+        window.removeEventListener('resize', updatePosition);
+        clearTimeout(timeout);
+    };
+  }, []);
+
+  const qaData = [
+    {
+      question: "who i am",
+      answer: <>
+        My name is David — i'm a videographer, photographer, and creative director based near Munich.<br/>
+        I picked up my first camera in 2021, since then I have been telling stories through moving images.<br/>
+        I work with people who care about how their story looks, feels and comes across.<br/>
+        I want to work on a wide variety of creative projects and create art that leaves the viewer wanting more
+        <div className="w-full h-px bg-[#333333] mt-4"></div>
+      </>
+    },
+    {
+      question: "what i do",
+      answer: <>
+        I support you from concept to final delivery.<br/>
+        Creative direction, cinematography, editing, effects and color grading all aligned to your visual identity and message.
+        <br/><br/>
+        With multiple years of experience and a name to make for myself in the industry, i have the know how and the motivation to turn your idea into a movie.
+      </>
+    },
+    {
+      question: "how i do it",
+      answer: <>
+        my services include:
+        <br/><br/>
+        <ul className="list-none pl-0 space-y-1">
+            <li>- event coverage & aftermovies</li>
+            <li>- imagefilms & social media content</li>
+            <li>- portrait, product and event photography</li>
+            <li>- music videos</li>
+            <li>- shortfilm and documentary projects</li>
+        </ul>
+        <br/>
+        I’m not limited to one niche.<br/>
+        I’m interested in strong ideas, regardless of format.<br/>
+        Contact me for further information.
+      </>
+    }
+  ];
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+
+
+  return (
+    <section ref={sectionRef} id="info" className="w-full pattern-dark border-t border-[#333333] overflow-hidden flex flex-col relative items-center">
+        <div className="lens-distortion-overlay"></div>
+        
+        {/* Info Header */}
+        <div className="w-full text-center pt-8 pb-2 z-30 relative">
+            <h2 className="font-heading text-5xl md:text-6xl text-gray-400 uppercase tracking-tight glitch-hover fragmented-headline-color">
+                INF<sup className="text-2xl md:text-3xl text-gray-400">0</sup><span className="text-white">.</span>
+            </h2>
+        </div>
+
+        <div className="w-full flex max-md:flex-col max-md:items-center max-md:gap-8 max-md:px-4 md:block items-center relative">
+        {/* Q&A Section */}
+        <div 
+            className="w-full max-w-3xl md:max-w-none px-0 md:px-6 mb-4 z-[60] animate-fadeIn max-md:mt-0 max-md:w-full md:absolute md:right-[10%] md:top-[10%] md:w-[40vw] lg:w-[35vw] group/qa md:-translate-y-[3%]"
+            onMouseMove={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                e.currentTarget.style.setProperty('--mouse-x', `${x}px`);
+                e.currentTarget.style.setProperty('--mouse-y', `${y}px`);
+            }}
+        >
+            <div className="bg-[#222222]/80 backdrop-blur border border-[#333333] rounded-xl md:rounded-2xl p-3 sm:p-5 md:p-8 shadow-md font-sans text-left relative overflow-hidden md:overflow-visible h-fit">
+                {/* Spotlight Effect Layer */}
+                <div 
+                    className="absolute inset-0 pointer-events-none opacity-0 group-hover/qa:opacity-100 transition-opacity duration-300"
+                    style={{
+                        background: `radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.06), transparent 40%)`
+                    }}
+                />
+                
+                <div className="flex items-center gap-2 md:gap-3 mb-2 md:mb-4 relative z-10">
+                    <div className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-[#333333] flex items-center justify-center">
+                        <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 md:w-4 md:h-4 fill-[#D53454]">
+                            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                        </svg>
+                    </div>
+                    <span className="text-[#D53454] text-xs md:text-sm tracking-wide">Q&A</span>
+                </div>
+                
+                <h4 className="text-white text-base md:text-2xl mb-2 md:mb-3 hover:underline cursor-pointer font-normal transition-all">
+                    {qaData[activeQA].question}
+                </h4>
+                
+                <div className="min-h-[60px] md:min-h-[80px]">
+                    <div className="text-white/70 text-xs sm:text-sm md:text-lg leading-relaxed animate-fadeIn">
+                        {qaData[activeQA].answer}
+                    </div>
+                </div>
+
+                <div className="mt-4 md:mt-6 pt-3 md:pt-4 border-t border-[#333333] flex flex-col gap-4 relative">
+                    <div className="flex justify-end items-center text-[10px] md:text-xs text-white/50">
+                        <div 
+                            className="flex items-center gap-2 cursor-pointer hover:text-white transition-colors group px-1 md:px-2 py-1"
+                            onClick={() => setShowQAList(!showQAList)}
+                        >
+                            <span className={`font-light text-xs md:text-base uppercase tracking-wider ${showQAList ? 'text-white' : 'text-white/50'}`}>People also ask</span>
+                            <svg viewBox="0 0 24 24" className={`w-3.5 h-3.5 md:w-4 md:h-4 fill-current transition-transform duration-300 ${showQAList ? 'rotate-180' : ''}`}>
+                                <path d="M7 10l5 5 5-5z"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    {/* Expandable Question List */}
+                    {showQAList && (
+                        <div className="flex flex-col gap-2 animate-slideDown md:absolute md:top-full md:left-0 md:w-full md:bg-[#1A1A1A] md:border md:border-[#333333] md:rounded-b-lg md:p-4 md:shadow-md md:z-50 bg-[#1A1A1A] p-2 rounded-lg border border-[#333333]">
+                            {qaData.map((item, idx) => (
+                                <div 
+                                    key={idx}
+                                    onClick={() => {
+                                        setActiveQA(idx);
+                                        setShowQAList(false);
+                                    }}
+                                    className={`p-2 md:p-3 rounded-lg cursor-pointer transition-all border ${idx === activeQA ? 'bg-[#333333] border-white text-white' : 'bg-transparent border-[#333333] text-white/50 hover:bg-[#333333]'}`}
+                                >
+                                    <p className="text-xs md:text-base text-left">{item.question}</p>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </div>
+            </div>
+        </div>
+
+        {/* Portrait Container */}
+        <div className="w-full max-w-6xl relative flex flex-col px-4 md:px-6 max-md:gap-2 max-md:mt-4 max-md:w-full md:mt-24 md:items-start md:ml-[10%] items-center">
+            
+            {/* Portrait Image */}
+            <div ref={portraitRef} className="relative w-[75%] sm:w-[55%] max-w-sm md:w-[30%] lg:w-[25vw] shrink-0 mx-auto md:mx-0">
+
+                <img 
+                    src={ASSETS.portrait} 
+                    alt="David Reumann" 
+                    className="w-full h-auto object-contain origin-center"
+                />
+
+                {/* Software Skills */}
+                <div className="w-full flex justify-center md:justify-start mt-6 md:mt-8">
+                    <img 
+                        src={ASSETS.softwareSkills} 
+                        alt="Software Skills" 
+                        className="w-[75%] max-w-[150px] md:max-w-[225px] h-auto object-contain opacity-90 transition-all duration-300 origin-center mx-auto md:mx-0"
+                    />
+                </div>
+            </div>
+        </div>
+
+        </div>
+
+        {/* Centered Info Text */}
+        <div className="w-full flex flex-col items-center text-center px-6 pb-4 z-20 mt-16 md:mt-0 relative">
+            
+            {/* Location & Availability */}
+            <div className="mb-8 md:mb-10 flex flex-col items-center gap-2">
+                <p className="font-special font-light text-white/60 text-xl md:text-2xl uppercase tracking-[0.2em] md:tracking-[0.25em] fragmented-headline">
+                    BASED IN MUNICH
+                </p>
+                <p className="font-special font-light text-white/60 text-xl md:text-2xl uppercase tracking-[0.2em] md:tracking-[0.25em] fragmented-headline">
+                    AVAILABLE WORLDWIDE
+                </p>
+            </div>
+
+            {/* Let's get in contact */}
+            <div className="mb-12 flex flex-col items-center translate-y-[6vh]">
+                <p className="font-special font-light text-[#D53454] text-base md:text-xl lowercase tracking-wide opacity-90">
+                    still here?
+                </p>
+                <a href="mailto:info@davidreumann.com" className="font-special font-bold text-[#D53454] text-xl md:text-3xl lowercase tracking-wide opacity-100 mt-2 hover:opacity-80 transition-opacity">
+                    let's create <span className="underline decoration-2 underline-offset-4">art</span>!
+                </a>
+            </div>
+
+            {/* Icons */}
+            <div className="flex justify-center gap-6 md:gap-8 w-full mb-8 mt-12 md:mt-20">
+                <a href="mailto:info@davidreumann.com" aria-label="Email" className="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center border border-white/30 rounded-[50%] hover:scale-[1.05] hover:border-white transition-all duration-300 text-white bg-transparent">
+                    <MailIcon />
+                </a>
+                <a href="https://www.instagram.com/reumannn/" target="_blank" rel="noreferrer" aria-label="Instagram" className="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center border border-white/30 rounded-[50%] hover:scale-[1.05] hover:border-white transition-all duration-300 text-white bg-transparent">
+                    <InstaIcon />
+                </a>
+                <a href="https://www.linkedin.com/in/david-reumann-16a55436a?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center border border-white/30 rounded-[50%] hover:scale-[1.05] hover:border-white transition-all duration-300 text-white bg-transparent">
+                    <LinkedinIcon />
+                </a>
+            </div>
+            
+            {/* Email Text */}
+            <a href="mailto:info@davidreumann.com" className="font-special font-light text-xl md:text-3xl text-white hover:opacity-60 transition-opacity lowercase bg-transparent px-2">
+                info@davidreumann.com
+            </a>
+
+        </div>
+    </section>
+  );
+};
+
+export default Info;
