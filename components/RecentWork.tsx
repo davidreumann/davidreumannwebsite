@@ -13,6 +13,7 @@ const RecentWork: React.FC<RecentWorkProps> = ({ onReadMore }) => {
   // und wird per CSS-zoom vergrößert/verkleinert – alle Elemente behalten ihre Verhältnisse.
   const BASE_WIDTH = 1152;   // Breite, für die das Box-Layout gestaltet ist
   const EDGE_MARGIN = 24;    // Abstand der Box zum Bildschirmrand (pro Seite, in px)
+  const POSTER_EDGE_GAP = 12.8; // Desktop: Abstand Poster-links zur Box = Poster-unten zur Box; gleicher Abstand rechts von Behind the Scenes
   const CONTENT_SHIFT = 32;  // Desktop: Poster/Text rücken um diesen Wert nach rechts, Behind the Scenes nach links, Box wird je Seite so viel schmaler (Basis-px)
   const [desktopZoom, setDesktopZoom] = useState<number | null>(null);
   useEffect(() => {
@@ -32,7 +33,8 @@ const RecentWork: React.FC<RecentWorkProps> = ({ onReadMore }) => {
     <section id="recent" className="w-full py-6 md:py-10 px-4 md:px-16 lg:px-0 border-t border-[#222222] relative">
       
       {/* Main Container */}
-      <div style={desktopZoom ? { zoom: desktopZoom, width: BASE_WIDTH - 2 * CONTENT_SHIFT, maxWidth: 'none' } : undefined} className="w-full max-w-7xl mx-auto bg-[#141414]/80 backdrop-blur-md border border-[#262626] rounded-3xl p-4 sm:p-6 md:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.8)] relative">
+      <div style={desktopZoom ? { zoom: desktopZoom, width: BASE_WIDTH - 2 * CONTENT_SHIFT, margin: '0 auto' } : undefined}>
+      <div style={desktopZoom ? { width: 'auto', maxWidth: 'none', marginLeft: 40, marginRight: 40 + (40 - POSTER_EDGE_GAP), paddingLeft: 0, paddingRight: POSTER_EDGE_GAP } : undefined} className="w-full max-w-7xl mx-auto bg-[#141414]/80 backdrop-blur-md border border-[#262626] rounded-3xl p-4 sm:p-6 md:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.8)] relative">
         
         {/* Mobile: Überschrift mittig über Poster + Buttons */}
         <div className="md:hidden text-center mb-3">
@@ -135,6 +137,7 @@ const RecentWork: React.FC<RecentWorkProps> = ({ onReadMore }) => {
             </button>
         </div>
 
+      </div>
       </div>
 
       {/* Trailer Modal Overlay */}
