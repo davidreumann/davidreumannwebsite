@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { RECENT_PROJECT } from '../utils/constants';
 
 interface RecentWorkProps {
@@ -8,11 +8,30 @@ interface RecentWorkProps {
 const RecentWork: React.FC<RecentWorkProps> = ({ onReadMore }) => {
   const [isPlayingTrailer, setIsPlayingTrailer] = useState(false);
 
+  // Desktop (ab lg / 1024 px): Box wird als Ganzes proportional skaliert, sodass ihre
+  // Seiten fast an den Bildschirmrand reichen. Layout ist auf BASE_WIDTH ausgelegt
+  // und wird per CSS-zoom vergrößert/verkleinert – alle Elemente behalten ihre Verhältnisse.
+  const BASE_WIDTH = 1152;   // Breite, für die das Box-Layout gestaltet ist
+  const EDGE_MARGIN = 24;    // Abstand der Box zum Bildschirmrand (pro Seite, in px)
+  const [desktopZoom, setDesktopZoom] = useState<number | null>(null);
+  useEffect(() => {
+    const update = () => {
+      const w = document.documentElement.clientWidth; // ohne Scrollbalken
+      setDesktopZoom(window.innerWidth >= 1024 ? (w - 2 * EDGE_MARGIN) / BASE_WIDTH : null);
+    };
+    update();
+    // reagiert auch, wenn der Scrollbalken erst nach dem Laden erscheint
+    const ro = new ResizeObserver(update);
+    ro.observe(document.documentElement);
+    window.addEventListener('resize', update);
+    return () => { ro.disconnect(); window.removeEventListener('resize', update); };
+  }, []);
+
   return (
-    <section id="recent" className="w-full py-6 md:py-10 px-4 md:px-16 border-t border-[#222222] relative">
+    <section id="recent" className="w-full py-6 md:py-10 px-4 md:px-16 lg:px-0 border-t border-[#222222] relative">
       
       {/* Main Container */}
-      <div className="w-full max-w-7xl mx-auto bg-[#141414]/80 backdrop-blur-md border border-[#262626] rounded-3xl p-4 sm:p-6 md:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.8)] relative">
+      <div style={desktopZoom ? { zoom: desktopZoom, width: BASE_WIDTH, maxWidth: 'none' } : undefined} className="w-full max-w-7xl mx-auto bg-[#141414]/80 backdrop-blur-md border border-[#262626] rounded-3xl p-4 sm:p-6 md:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.8)] relative">
         
         {/* Mobile: Side-by-side row. Laptop (lg): 3-column grid */}
         <div className="flex flex-row lg:grid lg:grid-cols-12 gap-4 sm:gap-6 md:gap-8 items-center lg:items-stretch">

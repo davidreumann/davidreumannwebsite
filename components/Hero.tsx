@@ -14,9 +14,9 @@ interface HeroProps {
 // Mobile (Hochformat): Szene ist um 2.093 skaliert -> Werte werden durch 2.093 geteilt,
 // damit die Angabe in % der sichtbaren Bildschirmhöhe (svh) stimmt.
 // ------------------------------------------------------------------
-const TV_CONTAINER_SHIFT = 'max-md:portrait:translate-y-[calc(-15svh/2.093)]'; // TV Container mobil 15 % höher
+const TV_CONTAINER_SHIFT = 'max-md:portrait:translate-y-[calc((30px_-_15svh)/2.093)]'; // TV Container mobil 15 % höher
 const DEVICES_SHIFT = 'max-md:portrait:translate-y-[calc(-33%_-_3svh/2.093)]';  // Devices mobil 3 % höher (zusätzlich zu -33 %)
-const HERO_SECTION_MOBILE_HEIGHT = 'max-md:portrait:h-[calc(175vw_-_15svh)]'; // Ende der Start-Sektion wandert mit dem TV Container
+const HERO_SECTION_MOBILE_HEIGHT = 'max-md:portrait:h-[calc(175vw_-_15svh_+_35px)]'; // Ende der Start-Sektion wandert mit dem TV Container
 
 const Hero: React.FC<HeroProps> = ({ onOpenAll }) => {
   const [hoveredVideo, setHoveredVideo] = useState<string | null>(null);

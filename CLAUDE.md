@@ -14,6 +14,10 @@ Umsetzung: `components/Hero.tsx`, Konstanten `TV_CONTAINER_SHIFT`, `DEVICES_SHIF
 - Mobil (Hochformat): TV Container 15 % der Bildschirmhöhe nach oben, Devices 3 % nach oben,
   Ende der Start-Sektion wandert um denselben Betrag wie der TV Container mit. Devices und
   TV Container dürfen nah beieinander sein, aber nicht überlappen.
+- Danach: TV Container mobil 30 px wieder runter (netto 15 % − 30 px), Sektionsende 35 px runter.
+- Read More (Film „Auf den letzten Blick“), mobil: Poster 92 % der Bildschirmbreite, unter dem Trailer.
+- Filmprojekt-Box Desktop (ab 1024 px): ganze Box per zoom proportional skaliert, 24 px Abstand
+  zum Bildschirmrand, Layout auf 1152 px Basisbreite (`components/RecentWork.tsx`).
 
 ## Medien
 - Fotos/Grafiken: https://fotos.davidreumann.com/…  (Cloudflare R2)
