@@ -47,6 +47,8 @@ Oben `ProjectHeader` (Art + Titel, Rare-Humans-Stil), dann alle Medien (Videos/F
 - Mobil: Projekt-Videos randlos (w-screen), Reel-Projekte (Keshia/Willst du das, Korbinianswallfahrt): Mini-Katalog
   mit 3 Standbildern, Reel 2 vorausgewählt, nur ausgewähltes Reel groß.
 - Desktop: Filmprojekt-Box als Ganzes 0,85x (DESKTOP_BOX_SCALE).
+- Desktop: Projektvideos (Querformat) fast randlos, mittig, Breite = min(Bildschirm − 48 px, so dass Titel + Video
+  auf den ersten Bildschirm passen) – `useDesktopVideoWidth` in ProjectDetail.tsx; Header kompakter (md:pt-8, md:mb-4).
 
 ## Medien
 - Fotos/Grafiken: https://fotos.davidreumann.com/…  (Cloudflare R2)

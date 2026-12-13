@@ -39,7 +39,7 @@ const ResponsiveGalleryImage: React.FC<{ src: string; alt: string }> = ({ src, a
 //   ganz oben Überschrift (Art + Titel), dann alle Medien, ganz unten die Project-Details-Box.
 // ------------------------------------------------------------------
 const ProjectHeader: React.FC<{ project: typeof PROJECTS[0]; onBack: () => void }> = ({ project, onBack }) => (
-  <div className="w-full max-w-[97vw] flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6 relative z-30 px-2">
+  <div className="w-full max-w-[97vw] flex flex-col md:flex-row justify-between items-start md:items-center mb-12 md:mb-4 gap-6 relative z-30 px-2">
       <button 
           onClick={onBack}
           className="font-heading text-xl max-md:text-2xl md:text-2xl text-white hover:text-gray-400 uppercase flex items-center gap-2"
@@ -84,7 +84,28 @@ const ProjectDetailsBox: React.FC<{ project: typeof PROJECTS[0] }> = ({ project 
   );
 };
 
+// Desktop (ab 768 px): Projektvideo fast randlos (24 px Rand), aber so begrenzt, dass Titel + Video
+// zusammen auf den ersten Bildschirm passen. Liefert die Breite in px oder undefined (mobil).
+const VIDEO_EDGE = 24;          // Rand links/rechts
+const VIDEO_TOP_SPACE = 173;    // Platz über dem Video (Navigation + Back/Titel) + 16 px unten
+const useDesktopVideoWidth = () => {
+  const calc = () => {
+    if (typeof window === 'undefined' || window.innerWidth < 768) return undefined;
+    const cw = document.documentElement.clientWidth;
+    return Math.round(Math.min(cw - 2 * VIDEO_EDGE, (window.innerHeight - VIDEO_TOP_SPACE) * 16 / 9));
+  };
+  const [w, setW] = useState<number | undefined>(calc);
+  useEffect(() => {
+    const update = () => setW(calc());
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+  return w;
+};
+
 const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
+  const desktopVideoWidth = useDesktopVideoWidth();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [viewMode, setViewMode] = useState<'video' | 'photo'>('video');
   // Default active reel is index 1 (the middle one)
@@ -139,13 +160,13 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
   // Special layout for Melancholiewerke (id: 3), Pepe Culture Club (id: 9) and Gasthof Sonnenheim (id: 11) with optional video on top, description below, and responsive 3:2/2:3 editorial gallery underneath
   if ((project.id === 3 || project.id === 9 || project.id === 11) && project.images && project.images.length > 0) {
     return (
-      <div className="min-h-screen pattern-dark pt-24 pb-20 px-4 md:px-8 flex flex-col items-center animate-fadeIn relative">
+      <div className="min-h-screen pattern-dark pt-24 md:pt-8 pb-20 px-4 md:px-8 flex flex-col items-center animate-fadeIn relative">
         
         <ProjectHeader project={project} onBack={onBack} />
 
         {/* Video Player (if available) */}
         {project.videoUrl && (
-            <div className="w-full max-md:w-screen max-md:max-w-none max-md:mx-[calc(50%-50vw)] max-w-6xl lg:max-w-7xl aspect-video mx-auto mb-12">
+            <div style={desktopVideoWidth ? { width: desktopVideoWidth, maxWidth: 'none', marginLeft: 0, marginRight: 0 } : undefined} className="shrink-0 w-full max-md:w-screen max-md:max-w-none max-md:mx-[calc(50%-50vw)] max-w-6xl lg:max-w-7xl aspect-video mx-auto mb-12">
                 <Html5VideoPlayer 
                   src={(project as any).videoUrl} 
                   title={project.title} 
@@ -299,7 +320,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
   }
 
   return (
-    <div className="min-h-screen pattern-dark pt-24 pb-12 px-4 md:px-8 flex flex-col items-center animate-fadeIn">
+    <div className="min-h-screen pattern-dark pt-24 md:pt-8 pb-12 px-4 md:px-8 flex flex-col items-center animate-fadeIn">
       
       <ProjectHeader project={project} onBack={onBack} />
 
@@ -371,7 +392,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
               </div>
               </>
           ) : (project as any).videoUrl ? (
-              <div className="w-full max-md:w-screen max-md:max-w-none max-md:mx-[calc(50%-50vw)] max-w-6xl lg:max-w-7xl aspect-video mx-auto my-6">
+              <div style={desktopVideoWidth ? { width: desktopVideoWidth, maxWidth: 'none', marginLeft: 0, marginRight: 0 } : undefined} className="shrink-0 w-full max-md:w-screen max-md:max-w-none max-md:mx-[calc(50%-50vw)] max-w-6xl lg:max-w-7xl aspect-video mx-auto my-6 md:mt-0">
                   <Html5VideoPlayer 
                     src={(project as any).videoUrl} 
                     title={project.title} 
