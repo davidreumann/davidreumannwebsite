@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from 'react';
-import YouTube, { YouTubePlayer } from 'react-youtube';
 import { ASSETS, HERO_VIDEOS } from '../utils/constants';
 
 interface HeroProps {
@@ -14,6 +13,7 @@ interface HeroProps {
 // Mobile (Hochformat): Szene ist um 2.093 skaliert -> Werte werden durch 2.093 geteilt,
 // damit die Angabe in % der sichtbaren Bildschirmhöhe (svh) stimmt.
 // ------------------------------------------------------------------
+const SHOWREEL_URL = 'https://videos.davidreumann.com/SHOWREEL.mp4'; // Showreel (R2) – Vorschau im Fernseher + Vollbild
 const TV_CONTAINER_SHIFT = 'max-md:portrait:translate-y-[calc((30px_-_15svh)/2.093)]'; // TV Container mobil 15 % höher
 const DEVICES_SHIFT = 'max-md:portrait:translate-y-[calc(-33%_-_3svh/2.093)]';  // Devices mobil 3 % höher (zusätzlich zu -33 %)
 const HERO_SECTION_MOBILE_HEIGHT = 'max-md:portrait:h-[calc(175vw_-_15svh_+_35px)]'; // Ende der Start-Sektion wandert mit dem TV Container
@@ -25,7 +25,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenAll }) => {
   const [hoveredIcon, setHoveredIcon] = useState(false);
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' ? window.innerWidth < 768 : false);
   const [isVideoReady, setIsVideoReady] = useState(false);
-  const playerRefs = useRef<{ [key: string]: YouTubePlayer }>({});
+  const previewVideoRef = useRef<HTMLVideoElement>(null);
 
   // Bouncing Logo State
   // Using percentages for position (0-100) to ensure scaling consistency
@@ -137,38 +137,16 @@ const Hero: React.FC<HeroProps> = ({ onOpenAll }) => {
   }, [hoveredIcon, logoVel]);
 
 
-  // Handle video playback on hover
+  // Showreel-Vorschau: mobil immer abspielen, Desktop nur bei Hover über dem Showreel-Icon
   useEffect(() => {
-    Object.keys(playerRefs.current).forEach((id) => {
-      const player = playerRefs.current[id];
-      // Check if player exists and has the necessary methods
-      if (player && typeof player.playVideo === 'function' && typeof player.pauseVideo === 'function') {
-        try {
-            if (isMobile && id === 'preview-video') {
-                player.playVideo();
-            } else if (hoveredVideo === id) {
-                player.playVideo();
-            } else {
-                player.pauseVideo();
-            }
-        } catch (error) {
-            console.warn(`Error controlling video player ${id}:`, error);
-        }
-      }
-    });
-  }, [hoveredVideo, isMobile]);
-
-  const onPlayerReady = (id: string, event: { target: YouTubePlayer }) => {
-    try {
-        playerRefs.current[id] = event.target;
-        event.target.mute(); // Mute by default for autoplay policy
-        if (id === 'preview-video') {
-            setIsVideoReady(true);
-        }
-    } catch (error) {
-        console.warn(`Error initializing player ${id}:`, error);
+    const v = previewVideoRef.current;
+    if (!v) return;
+    if (isMobile || hoveredVideo === 'preview-video') {
+      v.play().catch(() => {});
+    } else {
+      v.pause();
     }
-  };
+  }, [hoveredVideo, isMobile]);
 
   // Preview is hovered ONLY if the icon is hovered (per user request)
   // Or if we want the scale effect to happen on icon hover
@@ -200,12 +178,13 @@ const Hero: React.FC<HeroProps> = ({ onOpenAll }) => {
                   CLOSE [X]
               </button>
               <div className="w-full max-w-7xl aspect-video bg-black shadow-2xl relative">
-                 <iframe
-                    src={`https://www.youtube.com/embed/ZdygQuP153s?autoplay=1&controls=1&modestbranding=1&rel=0&showinfo=0`}
-                    title="Full Screen Video"
-                    className="absolute inset-0 w-full h-full"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
+                 <video
+                    src={SHOWREEL_URL}
+                    title="Showreel"
+                    className="absolute inset-0 w-full h-full bg-black"
+                    controls
+                    autoPlay
+                    playsInline
                  />
               </div>
           </div>
@@ -241,51 +220,18 @@ const Hero: React.FC<HeroProps> = ({ onOpenAll }) => {
                 `}
               >
                   <div className="w-full h-full relative pointer-events-none">
-                     {/* YouTube Player */}
-                     {isMobile ? (
-                        <iframe
-                            src={`https://www.youtube.com/embed/ZdygQuP153s?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&loop=1&playlist=ZdygQuP153s&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3`}
-                            title="Preview Video"
-                            className="absolute inset-0 w-full h-full object-cover scale-150 grayscale"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            onLoad={() => setIsVideoReady(true)}
-                            style={{ pointerEvents: 'none' }}
-                        />
-                     ) : (
-                        <YouTube
-                            videoId="ZdygQuP153s"
-                            opts={{
-                                width: '100%',
-                                height: '100%',
-                                playerVars: {
-                                    autoplay: 0,
-                                    controls: 0,
-                                    disablekb: 1,
-                                    fs: 0,
-                                    iv_load_policy: 3,
-                                    modestbranding: 1,
-                                    rel: 0,
-                                    showinfo: 0,
-                                    loop: 1,
-                                    playlist: 'ZdygQuP153s',
-                                    mute: 1
-                                },
-                            }}
-                            onReady={(e) => onPlayerReady('preview-video', e)}
-                            className="absolute inset-0 w-full h-full object-cover scale-150 grayscale"
-                        />
-                     )}
-                     
-                     {/* Thumbnail Overlay - Hides "More Videos" UI when not hovering */}
-                     <div 
-                        className={`absolute inset-0 z-20 bg-black transition-opacity duration-300 ${(isPreviewActive || isMobile) ? 'opacity-0 delay-500' : 'opacity-100 delay-0'}`}
-                     >
-                        <img 
-                            src={`https://img.youtube.com/vi/ZdygQuP153s/maxresdefault.jpg`} 
-                            alt="Video Thumbnail" 
-                            className="w-full h-full object-cover scale-150 opacity-80 grayscale"
-                        />
-                     </div>
+                     {/* Showreel-Vorschau (R2), stumm in Schleife */}
+                     <video
+                        ref={previewVideoRef}
+                        src={SHOWREEL_URL}
+                        muted
+                        loop
+                        playsInline
+                        autoPlay={isMobile}
+                        preload="auto"
+                        onLoadedData={() => setIsVideoReady(true)}
+                        className="absolute inset-0 w-full h-full object-cover scale-150 grayscale pointer-events-none"
+                     />
 
                      {/* TV Turn On / Loading Overlay */}
                      {(!isVideoReady && isMobile) && (
