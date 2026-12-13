@@ -73,9 +73,9 @@ const RecentWork: React.FC<RecentWorkProps> = ({ onReadMore }) => {
                       {/* Watch Trailer Button */}
                       <button
                           onClick={() => setIsPlayingTrailer(true)}
-                          className="py-1.5 px-3 max-md:px-2 max-md:py-2 sm:py-2.5 sm:px-5 bg-[#1f1f1f] hover:bg-white hover:text-black text-white text-[10px] sm:text-xs uppercase tracking-wider font-special rounded-xl transition-all flex max-md:flex-col max-md:gap-0.5 md:gap-0 items-center gap-1.5 sm:gap-2 border border-[#333333]"
+                          className="py-1.5 px-3 max-md:px-1.5 max-md:py-3.5 max-md:min-h-[64px] max-md:justify-center max-md:text-[12px] max-md:tracking-normal max-md:leading-tight max-md:rounded-2xl sm:py-2.5 sm:px-5 bg-[#1f1f1f] hover:bg-white hover:text-black text-white text-[10px] sm:text-xs uppercase tracking-wider font-special rounded-xl transition-all flex max-md:flex-col max-md:gap-0.5 md:gap-0 items-center gap-1.5 sm:gap-2 border border-[#333333]"
                       >
-                          <span className="flex items-center gap-1.5 sm:gap-2"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Watch</span></span>
+                          <span className="flex items-center gap-1.5 sm:gap-2"><svg className="max-md:w-[14px] max-md:h-[14px]" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Watch</span></span>
                           <span className="md:pl-[0.3em]">Trailer</span>
                       </button>
 
@@ -84,10 +84,10 @@ const RecentWork: React.FC<RecentWorkProps> = ({ onReadMore }) => {
                           href={RECENT_PROJECT.fullMovieUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="py-1.5 px-3 max-md:px-2 max-md:py-2 sm:py-2.5 sm:px-6 bg-dr-red hover:bg-dr-red text-white text-[10px] sm:text-xs uppercase tracking-wider font-special rounded-xl transition-all flex max-md:flex-col max-md:gap-0.5 md:gap-0 items-center gap-1.5 sm:gap-2 shadow-lg hover:opacity-95"
+                          className="py-1.5 px-3 max-md:px-1.5 max-md:py-3.5 max-md:min-h-[64px] max-md:justify-center max-md:text-[12px] max-md:tracking-normal max-md:leading-tight max-md:rounded-2xl sm:py-2.5 sm:px-6 bg-dr-red hover:bg-dr-red text-white text-[10px] sm:text-xs uppercase tracking-wider font-special rounded-xl transition-all flex max-md:flex-col max-md:gap-0.5 md:gap-0 items-center gap-1.5 sm:gap-2 shadow-lg hover:opacity-95"
                       >
                           <span className="whitespace-nowrap">Watch Full</span>
-                          <span className="flex items-center gap-1.5 sm:gap-2 md:pl-[0.3em]"><span>Movie</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span>
+                          <span className="flex items-center gap-1.5 sm:gap-2 md:pl-[0.3em]"><span>Movie</span><svg className="max-md:w-[13px] max-md:h-[13px]" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span>
                       </a>
                   </div>
 
@@ -128,10 +128,10 @@ const RecentWork: React.FC<RecentWorkProps> = ({ onReadMore }) => {
         <div className="w-full flex lg:hidden justify-center mt-3 pt-3 max-md:mt-2 border-t border-[#222222]">
             <button
                 onClick={onReadMore}
-                className="py-1.5 px-3 bg-[#1f1f1f] hover:bg-white hover:text-black text-white text-[10px] uppercase tracking-wider font-special rounded-xl transition-all border border-[#333333] flex items-center gap-1.5"
+                className="py-1.5 px-3 max-md:py-3 max-md:px-6 max-md:text-[20px] max-md:rounded-3xl max-md:gap-3 bg-[#1f1f1f] hover:bg-white hover:text-black text-white text-[10px] uppercase tracking-wider font-special rounded-xl transition-all border border-[#333333] flex items-center gap-1.5"
             >
                 <span>Read More</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                <svg className="max-md:w-6 max-md:h-6" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
             </button>
         </div>
 
