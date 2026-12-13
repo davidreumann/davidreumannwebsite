@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { PROJECTS, ASSETS } from '../utils/constants';
+import { useLang } from '../utils/i18n';
 
 interface ProjectsProps {
   onOpenAll: () => void;
@@ -7,6 +8,7 @@ interface ProjectsProps {
 }
 
 const Projects: React.FC<ProjectsProps> = ({ onOpenAll, onSelectProject }) => {
+  const { t, localizeProject } = useLang();
   const scrollRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   
@@ -296,7 +298,7 @@ const Projects: React.FC<ProjectsProps> = ({ onOpenAll, onSelectProject }) => {
                       onClick={(e) => e.stopPropagation()}
                       className="w-full mb-3 py-2.5 px-4 bg-[#1f1f1f] group-hover:bg-dr-red hover:bg-dr-red text-white/90 group-hover:text-white hover:text-white text-xs uppercase tracking-wider font-special rounded-xl transition-all flex items-center justify-center gap-2 border border-[#333333] group-hover:border-dr-red hover:border-dr-red shadow-md pointer-events-auto relative z-20 hover:scale-[1.02]"
                   >
-                      <span>Watch Full Movie</span>
+                      <span>{t('watchFullMovie')}</span>
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                   </a>
               )}
@@ -307,7 +309,7 @@ const Projects: React.FC<ProjectsProps> = ({ onOpenAll, onSelectProject }) => {
                     {project.title}
                 </h3>
                 <div className="font-special font-light text-sm md:text-base leading-tight mt-2">
-                    <div className="text-white/70 lowercase">{project.subtitle}</div>
+                    <div className="text-white/70 lowercase">{localizeProject(project).subtitle}</div>
                     {project.artist && <div className="text-white/40 lowercase">{project.artist}</div>}
                 </div>
               </div>

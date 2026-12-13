@@ -400,6 +400,9 @@ const Hero: React.FC<HeroProps> = ({ onOpenAll }) => {
       </div>
 
 
+      {/* SEO: unsichtbare Hauptüberschrift für Suchmaschinen & Screenreader (optisch keine Änderung) */}
+      <h1 className="sr-only">David Reumann – Videograf, Fotograf, Filmmaker &amp; Creative Director aus München</h1>
+
       {/* --- Typography Groups (Absolute Overlay on top of Scene) --- */}
       
       {/* 1. Logo - z-40 (Above TV) */}

@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { PROJECTS } from '../utils/constants';
 import { Html5VideoPlayer, VideoPlayerHandle } from './Html5VideoPlayer';
+import { useLang } from '../utils/i18n';
 
 interface ProjectDetailProps {
   project: typeof PROJECTS[0];
@@ -38,13 +39,15 @@ const ResponsiveGalleryImage: React.FC<{ src: string; alt: string }> = ({ src, a
 // Einheitlicher Projekt-Aufbau (Vorbild: Rare Humans):
 //   ganz oben Überschrift (Art + Titel), dann alle Medien, ganz unten die Project-Details-Box.
 // ------------------------------------------------------------------
-const ProjectHeader: React.FC<{ project: typeof PROJECTS[0]; onBack: () => void }> = ({ project, onBack }) => (
+const ProjectHeader: React.FC<{ project: typeof PROJECTS[0]; onBack: () => void }> = ({ project, onBack }) => {
+  const { t } = useLang();
+  return (
   <div className="w-full max-w-[97vw] flex flex-col md:flex-row justify-between items-start md:items-center mb-12 max-md:mb-5 md:mb-4 gap-6 max-md:gap-4 relative z-30 px-2">
       <button 
           onClick={onBack}
           className="font-heading text-xl max-md:text-[36px] max-md:py-2 max-md:pr-4 max-md:leading-none md:text-2xl text-white hover:text-gray-400 uppercase flex items-center gap-2"
       >
-          ← Back
+          ← {t('back')}
       </button>
       <div className="flex flex-col min-w-0">
           <span className="font-special font-light text-xs md:text-sm uppercase tracking-widest text-dr-red mb-1">
@@ -55,16 +58,18 @@ const ProjectHeader: React.FC<{ project: typeof PROJECTS[0]; onBack: () => void 
           </h1>
       </div>
       {/* Platzhalter in Breite des Back-Buttons, damit der Titel mittig steht */}
-      <span aria-hidden="true" className="hidden md:flex invisible font-heading text-xl md:text-2xl uppercase items-center gap-2">← Back</span>
+      <span aria-hidden="true" className="hidden md:flex invisible font-heading text-xl md:text-2xl uppercase items-center gap-2">← {t('back')}</span>
   </div>
 );
+};
 
 const ProjectDetailsBox: React.FC<{ project: typeof PROJECTS[0] }> = ({ project }) => {
+  const { t } = useLang();
   const meta = [project.subtitle, (project as any).artist, (project as any).year].filter(Boolean) as string[];
   return (
     <div className="w-full max-w-4xl bg-[#141414] border border-[#262626] rounded-3xl p-8 max-md:p-6 md:p-12 shadow-2xl z-20 text-center flex flex-col items-center">
         <span className="font-special font-light text-xs uppercase tracking-widest text-dr-red mb-2 max-md:mb-1">
-            Project Details
+            {t('projectDetails')}
         </span>
         <h2 className="font-heading text-2xl md:text-4xl text-white uppercase tracking-tight mb-4 max-md:mb-2">
             {project.title}
@@ -105,7 +110,9 @@ const useDesktopVideoWidth = () => {
   return w;
 };
 
-const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
+const ProjectDetail: React.FC<ProjectDetailProps> = ({ project: rawProject, onBack }) => {
+  const { t, localizeProject } = useLang();
+  const project = localizeProject(rawProject);
   const desktopVideoWidth = useDesktopVideoWidth();
   const isSingleLandscapeVideo = !!(project as any).videoUrl && !(project as any).reels && !(project.images && project.images.length > 0);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -213,7 +220,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
                 onClick={onBack}
                 className="font-heading text-xl max-md:text-[36px] max-md:py-2 max-md:pr-4 max-md:leading-none md:text-2xl text-white hover:text-gray-400 uppercase flex items-center gap-2"
             >
-                ← Back
+                ← {t('back')}
             </button>
 
             {/* Mobil: Titel und Video-Asset-Button nebeneinander. Desktop: Button (größer) direkt unter dem Titel,

@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { PROJECTS } from '../utils/constants';
+import { useLang } from '../utils/i18n';
 
 interface AllProjectsProps {
   onBack: () => void;
@@ -7,6 +8,7 @@ interface AllProjectsProps {
 }
 
 const AllProjects: React.FC<AllProjectsProps> = ({ onBack, onSelectProject }) => {
+  const { localizeProject } = useLang();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -88,7 +90,7 @@ const AllProjects: React.FC<AllProjectsProps> = ({ onBack, onSelectProject }) =>
                         <h3 className="font-special font-light text-xl md:text-2xl text-white uppercase group-hover:opacity-70 transition-opacity">
                             {project.title}
                         </h3>
-                        <span className="font-special font-light text-white/70 lowercase text-sm md:text-base">{project.subtitle}</span>
+                        <span className="font-special font-light text-white/70 lowercase text-sm md:text-base">{localizeProject(project).subtitle}</span>
                     </div>
                     {project.artist && <span className="font-special font-light text-white/40 lowercase text-sm md:text-base">{project.artist}</span>}
                 </div>

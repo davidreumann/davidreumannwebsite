@@ -1,5 +1,6 @@
 import React from 'react';
 import { ASSETS } from '../utils/constants';
+import { LanguageSwitch } from '../utils/i18n';
 
 interface NavbarProps {
   onHomeClick: () => void;
@@ -21,7 +22,7 @@ const Navbar: React.FC<NavbarProps> = ({ onHomeClick, onProjectsClick, onInfoCli
             className="h-3 md:h-4 w-auto object-contain opacity-90"
         />
       </button>
-      <div className="flex gap-4 md:gap-8 font-special text-xs md:text-sm lowercase font-light">
+      <div className="flex items-center gap-3 md:gap-8 font-special text-xs md:text-sm lowercase font-light whitespace-nowrap">
         <button 
             onClick={onHomeClick} 
             className={`${activeSection === 'home' ? 'text-white font-normal' : 'text-gray-400'} hover:text-white transition-colors bg-transparent border-none cursor-pointer tracking-wide`}
@@ -40,6 +41,7 @@ const Navbar: React.FC<NavbarProps> = ({ onHomeClick, onProjectsClick, onInfoCli
         >
             info
         </button>
+        <LanguageSwitch />
       </div>
     </nav>
   );

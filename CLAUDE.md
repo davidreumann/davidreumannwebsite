@@ -60,6 +60,18 @@ Oben `ProjectHeader` (Art + Titel, Rare-Humans-Stil), dann alle Medien (Videos/F
 - Mobil: Back-Button 36 px mit 8 px Polster oben/unten.
 - Mobil Filmprojekt-Box: Buttons scale 0.8 (Trailer Anker oben, Full Movie Mitte, Read More unten).
 
+## Sprache EN / DE
+- `utils/i18n.tsx`: LanguageProvider, `useLang()` (t, localizeProject, localizeRecent), Schalter in der Navbar.
+- Übersetzt: Projekt-Art + Beschreibungen, Film-Beschreibung/Rolle/BTS-Texte, „Project Details“, und nur diese Buttons:
+  Back→Zurück, Watch Full Movie→Ganzer Film, Watch Trailer→Trailer.
+- Bewusst NICHT übersetzt: Hero (filmmaker/creative director, based in munich), Info-Texte (based in munich,
+  available worldwide, still here? let's create art), Q&A (vorerst EN), sonstige Buttons, Rubriken (selected work, info).
+- Neue Projekte: deutsche Texte in PROJECT_DE (nach Projekt-ID) ergänzen.
+
+## SEO
+- index.html: Title, Meta-Description, Canonical, Open Graph, JSON-LD (Person), Favicon (fotos…/ASSETS/favicon.png).
+- Hero: unsichtbare H1 (sr-only) mit Videograf/Fotograf/Filmmaker/Creative Director aus München.
+
 ## Medien
 - Fotos/Grafiken: https://fotos.davidreumann.com/…  (Cloudflare R2)
 - Videos: https://videos.davidreumann.com/…  (Cloudflare R2)

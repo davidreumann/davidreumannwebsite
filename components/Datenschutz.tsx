@@ -1,10 +1,12 @@
 import React, { useEffect } from 'react';
+import { useLang } from '../utils/i18n';
 
 interface DatenschutzProps {
   onBack: () => void;
 }
 
 const Datenschutz: React.FC<DatenschutzProps> = ({ onBack }) => {
+  const { t } = useLang();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -16,7 +18,7 @@ const Datenschutz: React.FC<DatenschutzProps> = ({ onBack }) => {
             onClick={onBack}
             className="mb-8 font-heading text-xl text-gray-300 hover:text-white uppercase flex items-center gap-2"
         >
-            ← Back
+            ← {t('back')}
         </button>
 
         <h1 className="text-3xl font-bold mb-6 text-white">Datenschutzerklärung</h1>

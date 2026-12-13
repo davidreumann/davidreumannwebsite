@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { RECENT_PROJECT } from '../utils/constants';
+import { RECENT_PROJECT as RECENT_RAW } from '../utils/constants';
+import { useLang } from '../utils/i18n';
 import { Html5VideoPlayer, VideoPlayerHandle } from './Html5VideoPlayer';
 
 interface RecentDetailProps {
@@ -9,6 +10,8 @@ interface RecentDetailProps {
 const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
   const videoRef = useRef<VideoPlayerHandle>(null);
   const [showPosterModal, setShowPosterModal] = useState(false);
+  const { t, localizeRecent } = useLang();
+  const RECENT_PROJECT = localizeRecent(RECENT_RAW);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -42,7 +45,7 @@ const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
               onClick={onBack}
               className="font-heading text-xl md:text-2xl text-white hover:text-gray-400 uppercase flex items-center gap-2"
           >
-              ← Back
+              ← {t('back')}
           </button>
       </div>
 
@@ -62,7 +65,7 @@ const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
                               {RECENT_PROJECT.title}
                           </h1>
                           <div className="font-special font-light text-sm md:text-base text-white/70 lowercase mt-1">
-                              Role: Director / Screenwriter / DOP / Editor
+                              {t('role')}
                           </div>
                       </div>
 
@@ -74,7 +77,7 @@ const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
                               rel="noopener noreferrer"
                               className="py-4 px-8 md:py-5 md:px-10 bg-dr-red hover:bg-dr-red text-white text-base md:text-lg uppercase tracking-wider font-special rounded-2xl transition-all flex items-center gap-3 shadow-xl hover:opacity-95"
                           >
-                              <span>Watch Full Movie</span>
+                              <span>{t('watchFullMovie')}</span>
                               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                           </a>
                       </div>
@@ -119,7 +122,7 @@ const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
       {/* Behind The Scenes & Additional Materials Section */}
       <div className="w-full max-w-6xl bg-[#161616] border border-[#262626] rounded-2xl p-8 md:p-12 shadow-2xl">
           <h3 className="font-heading text-2xl md:text-3xl text-white uppercase mb-4">
-              Behind The Scenes & Materials
+              {t('btsHeading')}
           </h3>
           <p className="font-special font-light text-base md:text-lg text-white/70 leading-relaxed mb-6">
               {RECENT_PROJECT.behindTheScenesText}
@@ -127,17 +130,17 @@ const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="aspect-video bg-[#222222] rounded-xl border border-[#333333] flex items-center justify-center p-4 text-center">
                   <span className="font-special font-light text-sm text-white/40 uppercase tracking-widest">
-                      Production Stills Coming Soon
+                      {t('btsStills')}
                   </span>
               </div>
               <div className="aspect-video bg-[#222222] rounded-xl border border-[#333333] flex items-center justify-center p-4 text-center">
                   <span className="font-special font-light text-sm text-white/40 uppercase tracking-widest">
-                      Set Diaries Coming Soon
+                      {t('btsDiaries')}
                   </span>
               </div>
               <div className="aspect-video bg-[#222222] rounded-xl border border-[#333333] flex items-center justify-center p-4 text-center">
                   <span className="font-special font-light text-sm text-white/40 uppercase tracking-widest">
-                      Director's Notes Coming Soon
+                      {t('btsNotes')}
                   </span>
               </div>
           </div>

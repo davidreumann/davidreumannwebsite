@@ -1,10 +1,12 @@
 import React, { useEffect } from 'react';
+import { useLang } from '../utils/i18n';
 
 interface ImpressumProps {
   onBack: () => void;
 }
 
 const Impressum: React.FC<ImpressumProps> = ({ onBack }) => {
+  const { t } = useLang();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -16,7 +18,7 @@ const Impressum: React.FC<ImpressumProps> = ({ onBack }) => {
             onClick={onBack}
             className="mb-8 font-heading text-xl text-gray-300 hover:text-white uppercase flex items-center gap-2"
         >
-            ← Back
+            ← {t('back')}
         </button>
 
         <h1 className="text-3xl font-bold mb-6 text-white">Impressum</h1>
