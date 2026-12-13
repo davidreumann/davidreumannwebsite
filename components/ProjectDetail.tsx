@@ -181,8 +181,9 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
                 ← Back
             </button>
 
-            {/* Mobil: Titel und Video-Asset-Button nebeneinander; ab md wieder einzeln im Header-Row (md:contents) */}
-            <div className="w-full flex flex-row items-center justify-between gap-3 md:contents">
+            {/* Mobil: Titel und Video-Asset-Button nebeneinander. Desktop: Button (größer) direkt unter dem Titel,
+                absolut positioniert, damit Titel und Bilder nicht verrutschen. */}
+            <div className="w-full flex flex-row items-center justify-between gap-3 md:w-auto md:block">
             {/* Title in center/left */}
             <div className="flex flex-col min-w-0">
                 <span className="font-special font-light text-xs md:text-sm uppercase tracking-widest text-dr-red mb-1">
@@ -196,16 +197,25 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
             {/* Top Right: Video Asset Box / Button */}
             <div 
                 onClick={() => setShowVideoModal(true)}
-                className="bg-[#1a1a1a]/90 hover:bg-[#252525] border border-[#333333] hover:border-white/50 rounded-2xl p-4 max-md:p-3 max-md:gap-2 cursor-pointer shadow-xl transition-all flex items-center gap-3 group shrink-0"
+                className="bg-[#1a1a1a]/90 hover:bg-[#252525] border border-[#333333] hover:border-white/50 rounded-2xl p-4 max-md:p-3 max-md:gap-2 md:absolute md:top-full md:left-1/2 md:-translate-x-1/2 md:mt-2 md:p-4 md:gap-4 md:whitespace-nowrap cursor-pointer shadow-xl transition-all flex items-center gap-3 group shrink-0"
             >
-                <div className="w-10 h-10 rounded-xl bg-dr-red/20 group-hover:bg-dr-red flex items-center justify-center transition-colors">
+                <div className="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-dr-red/20 group-hover:bg-dr-red flex items-center justify-center transition-colors">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" className="text-dr-red group-hover:text-white transition-colors"><path d="M8 5v14l11-7z"/></svg>
                 </div>
                 <div className="flex flex-col text-left">
-                    <span className="font-special font-light text-[10px] text-white/50 uppercase tracking-wider">Campaign Media</span>
-                    <span className="font-special font-medium text-xs md:text-sm text-white uppercase tracking-wide group-hover:underline">Video Assets [2] →</span>
+                    <span className="font-special font-light text-[10px] md:text-xs text-white/50 uppercase tracking-wider">Campaign Media</span>
+                    <span className="font-special font-medium text-xs md:text-base text-white uppercase tracking-wide group-hover:underline">Video Assets [2] →</span>
                 </div>
             </div>
+            </div>
+
+            {/* Desktop-Platzhalter in alter Button-Größe: hält den Titel an seiner bisherigen Position */}
+            <div aria-hidden="true" className="hidden md:flex invisible rounded-2xl p-4 items-center gap-3 shrink-0 border border-transparent">
+                <div className="w-10 h-10" />
+                <div className="flex flex-col text-left">
+                    <span className="font-special font-light text-[10px] uppercase tracking-wider">Campaign Media</span>
+                    <span className="font-special font-medium text-xs md:text-sm uppercase tracking-wide">Video Assets [2] →</span>
+                </div>
             </div>
         </div>
 
