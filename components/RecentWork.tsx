@@ -31,24 +31,24 @@ const RecentWork: React.FC<RecentWorkProps> = ({ onReadMore }) => {
     <section id="recent" className="w-full py-6 md:py-10 px-4 md:px-16 lg:px-0 border-t border-[#222222] relative">
       
       {/* Main Container */}
-      <div style={desktopZoom ? { zoom: desktopZoom, width: BASE_WIDTH, maxWidth: 'none' } : undefined} className="w-full max-w-7xl mx-auto bg-[#141414]/80 backdrop-blur-md border border-[#262626] rounded-3xl p-4 sm:p-6 md:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.8)] relative">
+      <div style={desktopZoom ? { zoom: desktopZoom, width: BASE_WIDTH, maxWidth: 'none' } : undefined} className="w-full max-w-7xl mx-auto max-md:h-[466px] max-md:flex max-md:flex-col bg-[#141414]/80 backdrop-blur-md border border-[#262626] rounded-3xl p-4 sm:p-6 md:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.8)] relative">
         
         {/* Mobile: Side-by-side row. Laptop (lg): 3-column grid */}
-        <div className="flex flex-row lg:grid lg:grid-cols-12 gap-4 sm:gap-6 md:gap-8 items-center lg:items-stretch">
+        <div className="flex flex-row max-md:flex-1 lg:grid lg:grid-cols-12 gap-4 sm:gap-6 md:gap-8 items-center lg:items-stretch">
           
           {/* 1. Poster Cover (A4 aspect ratio, object-cover, scale 1.4x from left-middle, 10% shift right, no border box wrapper) */}
-          <div className="w-24 sm:w-32 lg:col-span-3 shrink-0 flex flex-col items-center justify-center overflow-visible">
+          <div className="w-24 sm:w-32 max-md:w-[144px] lg:col-span-3 shrink-0 flex flex-col items-center justify-center overflow-visible">
               <div className="w-full aspect-[1/1.414] overflow-visible cursor-pointer flex items-center justify-center" onClick={onReadMore}>
                   <img 
                       src={RECENT_PROJECT.poster} 
                       alt={RECENT_PROJECT.title} 
-                      className="w-full h-full object-cover bg-black origin-left scale-[1.4] translate-x-[10%] rounded-xl sm:rounded-2xl shadow-xl"
+                      className="w-full h-full object-cover bg-black origin-left scale-[1.4] translate-x-[10%] max-md:scale-100 max-md:translate-x-0 rounded-xl sm:rounded-2xl shadow-xl"
                   />
               </div>
           </div>
 
           {/* 2. Middle: Info, Buttons & Read More */}
-          <div className="flex-1 lg:col-span-6 flex flex-col justify-center py-1 min-w-0">
+          <div className="flex-1 lg:col-span-6 flex flex-col justify-center py-1 min-w-0 max-md:ml-[15px]">
               <div>
                   <span className="font-special font-light text-xs sm:text-sm uppercase tracking-widest text-dr-red block mb-1">
                       {RECENT_PROJECT.subtitle}
@@ -58,7 +58,7 @@ const RecentWork: React.FC<RecentWorkProps> = ({ onReadMore }) => {
                   </h3>
                   
                   {/* Buttons Row */}
-                  <div className="flex flex-wrap gap-2 sm:gap-4 mb-4">
+                  <div className="flex flex-wrap max-md:flex-col max-md:items-start gap-2 sm:gap-4 mb-4">
                       {/* Watch Trailer Button */}
                       <button
                           onClick={() => setIsPlayingTrailer(true)}
@@ -73,7 +73,7 @@ const RecentWork: React.FC<RecentWorkProps> = ({ onReadMore }) => {
                           href={RECENT_PROJECT.fullMovieUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="py-1.5 px-3 sm:py-2.5 sm:px-6 bg-dr-red hover:bg-dr-red text-white text-[10px] sm:text-xs uppercase tracking-wider font-special rounded-xl transition-all flex items-center gap-1.5 sm:gap-2 shadow-lg hover:opacity-95"
+                          className="py-1.5 px-3 sm:py-2.5 sm:px-6 max-md:whitespace-nowrap max-md:tracking-normal bg-dr-red hover:bg-dr-red text-white text-[10px] sm:text-xs uppercase tracking-wider font-special rounded-xl transition-all flex items-center gap-1.5 sm:gap-2 shadow-lg hover:opacity-95"
                       >
                           <span>Watch Full Movie</span>
                           <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>

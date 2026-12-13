@@ -16,6 +16,8 @@ Umsetzung: `components/Hero.tsx`, Konstanten `TV_CONTAINER_SHIFT`, `DEVICES_SHIF
   TV Container dürfen nah beieinander sein, aber nicht überlappen.
 - Danach: TV Container mobil 30 px wieder runter (netto 15 % − 30 px), Sektionsende 35 px runter.
 - Read More (Film „Auf den letzten Blick“), mobil: Poster 92 % der Bildschirmbreite, unter dem Trailer.
+- Filmprojekt-Box mobil: Höhe fest 466 px (2x vorher), Poster 144 px breit (1,5x Grundgröße) links
+  vertikal mittig, Text 15 px nach rechts, Buttons untereinander.
 - Filmprojekt-Box Desktop (ab 1024 px): ganze Box per zoom proportional skaliert, 24 px Abstand
   zum Bildschirmrand, Layout auf 1152 px Basisbreite (`components/RecentWork.tsx`).
 
