@@ -42,7 +42,7 @@ const ProjectHeader: React.FC<{ project: typeof PROJECTS[0]; onBack: () => void 
   <div className="w-full max-w-[97vw] flex flex-col md:flex-row justify-between items-start md:items-center mb-12 max-md:mb-5 md:mb-4 gap-6 max-md:gap-4 relative z-30 px-2">
       <button 
           onClick={onBack}
-          className="font-heading text-xl max-md:text-2xl md:text-2xl text-white hover:text-gray-400 uppercase flex items-center gap-2"
+          className="font-heading text-xl max-md:text-[36px] max-md:py-2 max-md:pr-4 max-md:leading-none md:text-2xl text-white hover:text-gray-400 uppercase flex items-center gap-2"
       >
           ← Back
       </button>
@@ -86,13 +86,14 @@ const ProjectDetailsBox: React.FC<{ project: typeof PROJECTS[0] }> = ({ project 
 
 // Desktop (ab 768 px): Projektvideo fast randlos (24 px Rand), aber so begrenzt, dass Titel + Video
 // zusammen auf den ersten Bildschirm passen. Liefert die Breite in px oder undefined (mobil).
+const DESKTOP_VIDEO_SCALE = 0.95; // Feinjustierung der Desktop-Videogröße
 const VIDEO_EDGE = 24;          // Rand links/rechts
 const VIDEO_TOP_SPACE = 173;    // Platz über dem Video (Navigation + Back/Titel) + 16 px unten
 const useDesktopVideoWidth = () => {
   const calc = () => {
     if (typeof window === 'undefined' || window.innerWidth < 768) return undefined;
     const cw = document.documentElement.clientWidth;
-    return Math.round(Math.min(cw - 2 * VIDEO_EDGE, (window.innerHeight - VIDEO_TOP_SPACE) * 16 / 9));
+    return Math.round(DESKTOP_VIDEO_SCALE * Math.min(cw - 2 * VIDEO_EDGE, (window.innerHeight - VIDEO_TOP_SPACE) * 16 / 9));
   };
   const [w, setW] = useState<number | undefined>(calc);
   useEffect(() => {
@@ -106,6 +107,7 @@ const useDesktopVideoWidth = () => {
 
 const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
   const desktopVideoWidth = useDesktopVideoWidth();
+  const isSingleLandscapeVideo = !!(project as any).videoUrl && !(project as any).reels && !(project.images && project.images.length > 0);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [viewMode, setViewMode] = useState<'video' | 'photo'>('video');
   // Default active reel is index 1 (the middle one)
@@ -160,7 +162,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
   // Special layout for Melancholiewerke (id: 3), Pepe Culture Club (id: 9) and Gasthof Sonnenheim (id: 11) with optional video on top, description below, and responsive 3:2/2:3 editorial gallery underneath
   if ((project.id === 3 || project.id === 9 || project.id === 11) && project.images && project.images.length > 0) {
     return (
-      <div className="min-h-screen pattern-dark pt-24 max-md:pt-4 md:pt-8 pb-20 px-4 md:px-8 flex flex-col items-center animate-fadeIn relative">
+      <div className="min-h-screen max-md:min-h-0 max-md:flex-1 pattern-dark pt-24 max-md:pt-4 md:pt-8 pb-20 max-md:pb-6 px-4 md:px-8 flex flex-col items-center animate-fadeIn relative">
         
         <ProjectHeader project={project} onBack={onBack} />
 
@@ -203,13 +205,13 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
   // Special layout for Rare Humans Shoe Campaign (id: 14) with editorial staggered grid, object-cover, row order 1 to 18
   if (project.id === 14 && project.images && project.images.length > 0) {
     return (
-      <div className="min-h-screen pattern-dark pt-24 max-md:pt-4 pb-20 px-2 md:px-8 flex flex-col items-center animate-fadeIn relative">
+      <div className="min-h-screen max-md:min-h-0 max-md:flex-1 pattern-dark pt-24 max-md:pt-4 pb-20 max-md:pb-6 px-2 md:px-8 flex flex-col items-center animate-fadeIn relative">
         
         {/* Top Header & Navigation & Video Asset Box top right */}
         <div className="w-full max-w-[97vw] flex flex-col md:flex-row justify-between items-start md:items-center mb-12 max-md:mb-6 gap-6 max-md:gap-4 relative z-30 px-2">
             <button 
                 onClick={onBack}
-                className="font-heading text-xl max-md:text-2xl md:text-2xl text-white hover:text-gray-400 uppercase flex items-center gap-2"
+                className="font-heading text-xl max-md:text-[36px] max-md:py-2 max-md:pr-4 max-md:leading-none md:text-2xl text-white hover:text-gray-400 uppercase flex items-center gap-2"
             >
                 ← Back
             </button>
@@ -320,12 +322,15 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
   }
 
   return (
-    <div className="min-h-screen pattern-dark pt-24 max-md:pt-4 md:pt-8 pb-12 px-4 md:px-8 flex flex-col items-center animate-fadeIn">
+    <div className="min-h-screen max-md:min-h-0 max-md:flex-1 pattern-dark pt-24 max-md:pt-4 md:pt-8 pb-12 max-md:pb-4 px-4 md:px-8 flex flex-col items-center animate-fadeIn">
       
-      <ProjectHeader project={project} onBack={onBack} />
+      {/* Mobil, nur ein Querformat-Video: Kopf oben, Details unten, Video exakt mittig dazwischen */}
+      <div className={`w-full flex flex-col items-center ${isSingleLandscapeVideo ? 'max-md:flex-[1_1_0px]' : ''}`}>
+        <ProjectHeader project={project} onBack={onBack} />
+      </div>
 
       {/* Media Container (Video or Gallery) */}
-      <div className="w-full mb-16 max-md:mb-5 md:mb-20 relative flex flex-col md:flex-row gap-4 items-center justify-center max-w-6xl">
+      <div className={`w-full mb-16 ${isSingleLandscapeVideo ? 'max-md:mb-0' : 'max-md:mb-5'} md:mb-20 relative flex flex-col md:flex-row gap-4 items-center justify-center max-w-6xl`}>
           {(project as any).reels ? (
               <>
               {/* Mobil: Mini-Katalog (3 Standbilder) + immer nur das ausgewählte Reel, randlos */}
@@ -354,14 +359,14 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
               </div>
 
               {/* Desktop: feste Höhe (= Höhe des großen Reels inkl. scale-105), damit beim Wechsel nichts nach oben/unten springt */}
-              <div className="hidden w-full md:flex flex-col md:flex-row gap-8 items-center justify-center md:aspect-[1/0.84] lg:aspect-[1/0.756]">
+              <div className="hidden w-full md:flex flex-col md:flex-row gap-8 items-center justify-center md:aspect-[1/0.924] lg:aspect-[1/0.832]">
                   {((project as any).reels).map((reelUrl: string, idx: number) => {
                       const isCenter = activeReelIndex === idx;
                       // Order array to render side reels then center reel, or map normally with proper z-index/order
                       return (
                           <div 
                             key={idx}
-                            className={`relative rounded-xl overflow-hidden shadow-[20px_20px_60px_rgba(0,0,0,0.6)] transition-all duration-700 ease-in-out bg-black aspect-[9/16] ${isCenter ? 'w-[90%] md:w-[45%] lg:w-[40.5%] h-auto cursor-default z-20 scale-105 order-2' : idx < activeReelIndex ? 'w-[60%] md:w-[28%] lg:w-[24%] h-auto cursor-pointer group opacity-60 hover:opacity-100 z-10 order-1' : 'w-[60%] md:w-[28%] lg:w-[24%] h-auto cursor-pointer group opacity-60 hover:opacity-100 z-10 order-3'}`}
+                            className={`relative rounded-xl overflow-hidden shadow-[20px_20px_60px_rgba(0,0,0,0.6)] transition-all duration-700 ease-in-out bg-black aspect-[9/16] ${isCenter ? 'w-[90%] md:w-[49.5%] lg:w-[44.55%] h-auto cursor-default z-20 scale-105 order-2' : idx < activeReelIndex ? 'w-[60%] md:w-[28%] lg:w-[24%] h-auto cursor-pointer group opacity-60 hover:opacity-100 z-10 order-1' : 'w-[60%] md:w-[28%] lg:w-[24%] h-auto cursor-pointer group opacity-60 hover:opacity-100 z-10 order-3'}`}
                             onClick={() => {
                                 if (activeReelIndex !== idx) {
                                     // Pause previous video
@@ -451,7 +456,9 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
       </div>
 
       {/* Project Details */}
-      <ProjectDetailsBox project={project} />
+      <div className={`w-full flex flex-col items-center ${isSingleLandscapeVideo ? 'max-md:flex-[1_1_0px] max-md:justify-end' : ''}`}>
+        <ProjectDetailsBox project={project} />
+      </div>
 
     </div>
   );

@@ -54,6 +54,12 @@ Oben `ProjectHeader` (Art + Titel, Rare-Humans-Stil), dann alle Medien (Videos/F
 - Mobil Projektseiten: Back 16 px unter der Navigation, 16 px bis zur Art-Zeile; Titel→Video→Project Details je 20 px;
   Project-Details-Box kompakter; Reels 90vw (nicht randlos).
 
+- Desktop: Querformat-Videos zusätzlich 0,95x (DESKTOP_VIDEO_SCALE); großes Reel 1,1x (lg 44,55 % / md 49,5 %).
+- Mobil: Projektseiten füllen genau den Platz zwischen Navigation und Footer (kein Leer-Scrollen). Projekte mit nur
+  einem Querformat-Video: Video exakt vertikal mittig (Kopf- und Details-Bereich flex 1 1 0px).
+- Mobil: Back-Button 36 px mit 8 px Polster oben/unten.
+- Mobil Filmprojekt-Box: Buttons scale 0.8 (Trailer Anker oben, Full Movie Mitte, Read More unten).
+
 ## Medien
 - Fotos/Grafiken: https://fotos.davidreumann.com/…  (Cloudflare R2)
 - Videos: https://videos.davidreumann.com/…  (Cloudflare R2)
