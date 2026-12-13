@@ -35,7 +35,10 @@ Oben `ProjectHeader` (Art + Titel, Rare-Humans-Stil), dann alle Medien (Videos/F
 - Filmprojekt-Box Desktop: Box-Ränder links/rechts = Abstand Poster unten (POSTER_EDGE_GAP), Poster fix.
 - Film-Detailseite: Trailer mit Liquid-Glass-Label „Trailer“ (Html5VideoPlayer `label`); mobil Reihenfolge
   Titel/Rolle → Beschreibung → Watch Full Movie → Trailer, Poster 73,6vw; Desktop Poster scale 1.95.
-- Info: Portrait 1,3x (Desktop).
+- Info: Portrait 1,3x (Desktop). Mobil: Abstände Q&A/Portrait/Skills/Based in Munich/Still here halbiert.
+- Filmprojekt-Box mobil: Read More als 3. Button rechts neben dem Poster (Füllung #2a2a2a), kein Leerraum unter dem Poster.
+- Watch-Trailer-Button (beide Versionen) spielt das R2-Video (trailerVideoUrl), nicht mehr YouTube.
+- Film-Detailseite mobil: Abstände Full Movie→Trailer→Poster→Behind the Scenes je 24 px, Poster 66,24vw.
 - Rare Humans Desktop: Video-Assets-Button größer, zentriert über dem mittleren Bild unter dem Titel.
 
 ## Medien

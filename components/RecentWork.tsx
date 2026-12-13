@@ -91,6 +91,15 @@ const RecentWork: React.FC<RecentWorkProps> = ({ onReadMore }) => {
                           <span className="whitespace-nowrap">Watch Full</span>
                           <span className="flex items-center gap-1.5 sm:gap-2 md:pl-[0.3em]"><span>Movie</span><svg className="max-md:w-[13px] max-md:h-[13px]" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></span>
                       </a>
+
+                      {/* Read More – nur mobil, rechts neben dem Poster, gleiche Optik, etwas hellere Füllung */}
+                      <button
+                          onClick={onReadMore}
+                          className="md:hidden px-1.5 py-3.5 min-h-[64px] justify-center bg-[#2a2a2a] hover:bg-white hover:text-black text-white text-[12px] uppercase tracking-normal leading-tight font-special rounded-2xl transition-all flex flex-col gap-0.5 items-center border border-[#3a3a3a]"
+                      >
+                          <span>Read</span>
+                          <span className="flex items-center gap-1.5"><span>More</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></span>
+                      </button>
                   </div>
 
                   {/* Read More Button moved up here in the middle column */}
@@ -127,7 +136,7 @@ const RecentWork: React.FC<RecentWorkProps> = ({ onReadMore }) => {
         </div>
 
         {/* Read More Button for Mobile */}
-        <div className="w-full flex lg:hidden justify-center mt-3 pt-3 max-md:mt-2 border-t border-[#222222]">
+        <div className="w-full flex max-md:hidden lg:hidden justify-center mt-3 pt-3 border-t border-[#222222]">
             <button
                 onClick={onReadMore}
                 className="py-1.5 px-3 max-md:py-3 max-md:px-6 max-md:text-[20px] max-md:rounded-3xl max-md:gap-3 bg-[#1f1f1f] hover:bg-white hover:text-black text-white text-[10px] uppercase tracking-wider font-special rounded-xl transition-all border border-[#333333] flex items-center gap-1.5"
@@ -150,14 +159,14 @@ const RecentWork: React.FC<RecentWorkProps> = ({ onReadMore }) => {
                   >
                       ✕
                   </button>
-                  <iframe 
-                      src={`https://www.youtube.com/embed/${RECENT_PROJECT.trailerYoutubeId}?autoplay=1&controls=1&modestbranding=1&rel=0`} 
+                  <video
+                      src={RECENT_PROJECT.trailerVideoUrl}
                       title="Auf den letzten Blick - Trailer"
-                      frameBorder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="w-full h-full"
-                  ></iframe>
+                      controls
+                      autoPlay
+                      playsInline
+                      className="w-full h-full bg-black"
+                  />
               </div>
           </div>
       )}

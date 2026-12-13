@@ -143,7 +143,7 @@ const Info: React.FC = () => {
         <div className="w-full flex max-md:flex-col max-md:items-center max-md:gap-8 max-md:px-4 md:block items-center relative">
         {/* Q&A Section */}
         <div 
-            className="w-full max-w-3xl md:max-w-none px-0 md:px-6 mb-4 z-[60] animate-fadeIn max-md:mt-0 max-md:w-full md:absolute md:right-[10%] md:top-[10%] md:w-[40vw] lg:w-[35vw] group/qa md:-translate-y-[3%]"
+            className="w-full max-w-3xl md:max-w-none px-0 md:px-6 mb-4 max-md:mb-0 z-[60] animate-fadeIn max-md:mt-0 max-md:w-full md:absolute md:right-[10%] md:top-[10%] md:w-[40vw] lg:w-[35vw] group/qa md:-translate-y-[3%]"
             onMouseMove={(e) => {
                 const rect = e.currentTarget.getBoundingClientRect();
                 const x = e.clientX - rect.left;
@@ -215,7 +215,7 @@ const Info: React.FC = () => {
         </div>
 
         {/* Portrait Container */}
-        <div className="w-full max-w-6xl relative flex flex-col px-4 md:px-6 max-md:gap-2 max-md:mt-4 max-md:w-full md:mt-24 md:items-start md:ml-[10%] items-center">
+        <div className="w-full max-w-6xl relative flex flex-col px-4 md:px-6 max-md:gap-2 max-md:mt-0 max-md:w-full md:mt-24 md:items-start md:ml-[10%] items-center">
             
             {/* Portrait Image */}
             <div ref={portraitRef} className="relative w-[75%] sm:w-[55%] max-w-sm md:max-w-none md:w-[39%] lg:w-[32.5vw] shrink-0 mx-auto md:mx-0">
@@ -227,7 +227,7 @@ const Info: React.FC = () => {
                 />
 
                 {/* Software Skills */}
-                <div className="w-full flex justify-center md:justify-start mt-6 md:mt-8">
+                <div className="w-full flex justify-center md:justify-start mt-6 max-md:mt-3 md:mt-8">
                     <img 
                         src={ASSETS.softwareSkills} 
                         alt="Software Skills" 
@@ -240,10 +240,10 @@ const Info: React.FC = () => {
         </div>
 
         {/* Centered Info Text */}
-        <div className="w-full flex flex-col items-center text-center px-6 pb-4 z-20 mt-16 md:mt-0 relative">
+        <div className="w-full flex flex-col items-center text-center px-6 pb-4 z-20 mt-16 max-md:mt-8 md:mt-0 relative">
             
             {/* Location & Availability */}
-            <div className="mb-8 md:mb-10 flex flex-col items-center gap-2">
+            <div className="mb-8 max-md:mb-0 md:mb-10 flex flex-col items-center gap-2">
                 <p className="font-special font-light text-white/60 text-xl md:text-2xl uppercase tracking-[0.2em] md:tracking-[0.25em] fragmented-headline">
                     BASED IN MUNICH
                 </p>
@@ -253,7 +253,7 @@ const Info: React.FC = () => {
             </div>
 
             {/* Let's get in contact */}
-            <div className="mb-12 flex flex-col items-center translate-y-[6vh]">
+            <div className="mb-12 flex flex-col items-center translate-y-[6vh] max-md:translate-y-[5vh]">
                 <p className="font-special font-light text-[#D53454] text-base md:text-xl lowercase tracking-wide opacity-90">
                     still here?
                 </p>
@@ -263,7 +263,7 @@ const Info: React.FC = () => {
             </div>
 
             {/* Icons */}
-            <div className="flex justify-center gap-6 md:gap-8 w-full mb-8 mt-12 md:mt-20">
+            <div className="flex justify-center gap-6 md:gap-8 w-full mb-8 mt-12 max-md:mt-10 md:mt-20">
                 <a href="mailto:info@davidreumann.com" aria-label="Email" className="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center border border-white/30 rounded-[50%] hover:scale-[1.05] hover:border-white transition-all duration-300 text-white bg-transparent">
                     <MailIcon />
                 </a>
