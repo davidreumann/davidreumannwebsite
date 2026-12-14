@@ -72,7 +72,7 @@ Oben `ProjectHeader` (Art + Titel, Rare-Humans-Stil), dann alle Medien (Videos/F
 - Rechts neben dem Namen: „contact“ (mailto:info@davidreumann.com) – Desktop als Text, mobil als Mail-Symbol.
 
 ## Offen / nächste Schritte (Stand 14.12.)
-- Ladezeit erledigt: devicesscreen_16fps.webp (animiertes WebP, 1920×1006 wie devicestransparent.png), cutouttv.webp (63 KB).
+- Ladezeit erledigt: devicesscreen_12fps.webp (animiertes WebP, 1920×1006 wie devicestransparent.png), cutouttv.webp (63 KB).
 - Kontakt an weiteren Stellen (z. B. unter Project Details).
 - Erledigt: Cloudflare Web Analytics (index.html, vor </body>) + Abschnitt in Datenschutzerklärung (Punkt 4).
 
