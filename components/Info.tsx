@@ -90,7 +90,7 @@ const Info: React.FC = () => {
         My name is David — I'm a videographer, photographer, and creative director based in Munich.<br/>
         My family had enough academics already, so at 15 I grabbed a camera instead (good call).<br/><br/>
         I like jumping between very different projects: music videos, brand campaigns, events, short films …<br/><br/>
-        Whatever the project, I want my own touch to make it look like you – and still like me, too.
+        Whatever the project, I want it to look like you and still carry my signature.
         <div className="w-full h-px bg-[#333333] mt-4"></div>
       </>
     },
