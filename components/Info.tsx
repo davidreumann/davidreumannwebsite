@@ -82,12 +82,13 @@ const Info: React.FC = () => {
 
   const qaData = [
     {
-      question: "who i am",
+      question: "and you are?",
+      title: "c'est moi.",
       answer: <>
-        My name is David — i'm a videographer, photographer, and creative director based near Munich.<br/>
+        My name is David — I'm a videographer, photographer, and creative director based in Munich.<br/>
         I picked up my first camera in 2021, since then I have been telling stories through moving images.<br/>
-        I work with people who care about how their story looks, feels and comes across.<br/>
-        I want to work on a wide variety of creative projects and create art that leaves the viewer wanting more
+        I like jumping between very different projects: music videos, brand campaigns, events, even a zero-budget feature film.<br/>
+        Whatever it is, I want it to be something you actually feel, not just another video.
         <div className="w-full h-px bg-[#333333] mt-4"></div>
       </>
     },
@@ -97,15 +98,10 @@ const Info: React.FC = () => {
         I support you from concept to final delivery.<br/>
         Creative direction, cinematography, editing, effects and color grading all aligned to your visual identity and message.
         <br/><br/>
-        With multiple years of experience and a name to make for myself in the industry, i have the know how and the motivation to turn your idea into a movie.
-      </>
-    },
-    {
-      question: "how i do it",
-      answer: <>
         my services include:
         <br/><br/>
         <ul className="list-none pl-0 space-y-1">
+            <li>- photo and video campaigns</li>
             <li>- event coverage & aftermovies</li>
             <li>- imagefilms & social media content</li>
             <li>- portrait, product and event photography</li>
@@ -113,9 +109,11 @@ const Info: React.FC = () => {
             <li>- shortfilm and documentary projects</li>
         </ul>
         <br/>
-        I’m not limited to one niche.<br/>
         I’m interested in strong ideas, regardless of format.<br/>
-        Contact me for further information.
+        It usually starts with a quick call about your idea, from there I take care of concept, shoot and edit.<br/>
+        Budget, gear, travel – it all depends on the project, so just{' '}
+        <a href="mailto:info@davidreumann.com" className="text-white underline underline-offset-4 decoration-1 hover:opacity-70 transition-opacity">write me</a>{' '}
+        what you have in mind.
       </>
     }
   ];
@@ -171,7 +169,7 @@ const Info: React.FC = () => {
                 </div>
                 
                 <h4 className="text-white text-base md:text-2xl mb-2 md:mb-3 hover:underline cursor-pointer font-normal transition-all">
-                    {qaData[activeQA].question}
+                    {qaData[activeQA].title ?? qaData[activeQA].question}
                 </h4>
                 
                 <div className="min-h-[60px] md:min-h-[80px]">
