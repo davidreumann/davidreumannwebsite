@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ASSETS, HERO_VIDEOS } from '../utils/constants';
+import { useDesktopVideoWidth } from '../utils/videoSize';
 
 interface HeroProps {
   onOpenAll: () => void;
@@ -26,6 +27,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenAll }) => {
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' ? window.innerWidth < 768 : false);
   const [isVideoReady, setIsVideoReady] = useState(false);
   const previewVideoRef = useRef<HTMLVideoElement>(null);
+  const desktopVideoWidth = useDesktopVideoWidth(); // Showreel-Vollbild auf Desktop so groß wie die Projektvideos
 
   // Bouncing Logo State
   // Using percentages for position (0-100) to ensure scaling consistency
@@ -177,7 +179,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenAll }) => {
               >
                   CLOSE [X]
               </button>
-              <div className="w-full max-w-7xl aspect-video bg-black shadow-2xl relative">
+              <div style={desktopVideoWidth ? { width: Math.max(desktopVideoWidth, Math.min(1280, document.documentElement.clientWidth - 96)), maxWidth: 'none' } : undefined} className="w-full max-w-7xl aspect-video bg-black shadow-2xl relative shrink-0">
                  <video
                     src={SHOWREEL_URL}
                     title="Showreel"
@@ -290,13 +292,13 @@ const Hero: React.FC<HeroProps> = ({ onOpenAll }) => {
           {/* 1. Background Collage Image (Middle Layer) - Moved up on mobile */}
           <div className={`absolute inset-0 z-20 pointer-events-none max-md:-translate-y-[33%] ${DEVICES_SHIFT}`}>
             <img 
-              src={ASSETS.heroCollageBackground} 
+              src={isMobile ? ASSETS.heroCollageBackgroundMobile : ASSETS.heroCollageBackground} 
               alt="Retro Tech Collage Background" 
               className="absolute inset-0 w-full h-full object-contain block pointer-events-none max-md:scale-[0.478] max-md:origin-center"
             />
             <img 
               ref={desktopCollageRef}
-              src={ASSETS.heroCollage} 
+              src={isMobile ? ASSETS.heroCollageMobile : ASSETS.heroCollage} 
               alt="Retro Tech Collage" 
               onClick={handleDesktopCollageClick}
               className="absolute inset-0 w-full h-full object-contain block pointer-events-auto cursor-pointer z-10 max-md:scale-[0.478] max-md:origin-center"

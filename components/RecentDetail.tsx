@@ -18,7 +18,7 @@ const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
   }, []);
 
   return (
-    <div className="min-h-screen pattern-dark pt-24 pb-16 px-4 md:px-12 flex flex-col items-center animate-fadeIn relative">
+    <div className="min-h-screen pattern-dark pt-24 max-md:pt-4 pb-16 px-4 md:px-12 flex flex-col items-center animate-fadeIn relative">
       
       {/* Poster Modal Overlay */}
       {showPosterModal && (

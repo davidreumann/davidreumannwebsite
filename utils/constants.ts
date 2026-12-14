@@ -10,7 +10,9 @@ export const ASSETS = {
   // Hero Collage (New)
   heroCollage: "https://fotos.davidreumann.com/ASSETS/devicestransparent.png",
   heroCollageBackground: "https://fotos.davidreumann.com/ASSETS/devicesscreen_12fps.webp",
-  mobileDevices: "https://fotos.davidreumann.com/ASSETS/devicesscreen_12fps.webp",
+  // Mobil (eigenes, kompakteres Arrangement – Desktop bleibt unberührt)
+  heroCollageMobile: "https://fotos.davidreumann.com/ASSETS/devicesmobile.png",
+  heroCollageBackgroundMobile: "https://fotos.davidreumann.com/ASSETS/devicesmobilescreen_12fps.webp",
 
   // TV Device (New)
   tvDevice: "https://fotos.davidreumann.com/ASSETS/cutouttv.webp",

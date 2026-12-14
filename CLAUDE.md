@@ -68,6 +68,12 @@ Oben `ProjectHeader` (Art + Titel, Rare-Humans-Stil), dann alle Medien (Videos/F
   available worldwide, still here? let's create art), Q&A (vorerst EN), sonstige Buttons, Rubriken (selected work, info).
 - Neue Projekte: deutsche Texte in PROJECT_DE (nach Projekt-ID) ergänzen.
 
+## Hero-Devices mobil
+- Mobil eigene Dateien: devicesmobile.png (Rahmen) + devicesmobilescreen_12fps.webp (Bildschirme, 1280×720, 12 fps),
+  beide 16:9 – gleiche Position/Skalierung wie Desktop-Devices. Desktop unverändert (devicestransparent.png + devicesscreen_12fps.webp).
+- Showreel-Vollbild Desktop: so groß wie Projektvideos (utils/videoSize.ts), mindestens 1280 px bzw. Bildschirm − 96 px.
+- Film-Detailseite mobil: Back 16 px unter der Navigation.
+
 ## Navigation
 - Rechts neben dem Namen: „contact“ (mailto:info@davidreumann.com) – Desktop als Text, mobil als Mail-Symbol.
 

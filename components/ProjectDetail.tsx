@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { PROJECTS } from '../utils/constants';
 import { Html5VideoPlayer, VideoPlayerHandle } from './Html5VideoPlayer';
 import { useLang } from '../utils/i18n';
+import { useDesktopVideoWidth } from '../utils/videoSize';
 
 interface ProjectDetailProps {
   project: typeof PROJECTS[0];
@@ -87,27 +88,6 @@ const ProjectDetailsBox: React.FC<{ project: typeof PROJECTS[0] }> = ({ project 
         </p>
     </div>
   );
-};
-
-// Desktop (ab 768 px): Projektvideo fast randlos (24 px Rand), aber so begrenzt, dass Titel + Video
-// zusammen auf den ersten Bildschirm passen. Liefert die Breite in px oder undefined (mobil).
-const DESKTOP_VIDEO_SCALE = 0.95; // Feinjustierung der Desktop-Videogröße
-const VIDEO_EDGE = 24;          // Rand links/rechts
-const VIDEO_TOP_SPACE = 173;    // Platz über dem Video (Navigation + Back/Titel) + 16 px unten
-const useDesktopVideoWidth = () => {
-  const calc = () => {
-    if (typeof window === 'undefined' || window.innerWidth < 768) return undefined;
-    const cw = document.documentElement.clientWidth;
-    return Math.round(DESKTOP_VIDEO_SCALE * Math.min(cw - 2 * VIDEO_EDGE, (window.innerHeight - VIDEO_TOP_SPACE) * 16 / 9));
-  };
-  const [w, setW] = useState<number | undefined>(calc);
-  useEffect(() => {
-    const update = () => setW(calc());
-    update();
-    window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
-  }, []);
-  return w;
 };
 
 const ProjectDetail: React.FC<ProjectDetailProps> = ({ project: rawProject, onBack }) => {
