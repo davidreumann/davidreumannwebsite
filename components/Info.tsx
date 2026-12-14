@@ -13,6 +13,9 @@ const LinkedinIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
 );
 
+const INFO_BTS_VIDEO = 'https://videos.davidreumann.com/infopagebtsdavid.mp4'; // 4:5, Loop
+const INFO_BTS_CLASS = 'aspect-[4/5] object-cover rounded-lg border border-[#333333] bg-black shadow-lg rotate-[3deg] pointer-events-none';
+
 const Info: React.FC = () => {
   const { lang } = useLang();
   const [isMobile, setIsMobile] = useState(false);
@@ -281,12 +284,19 @@ const Info: React.FC = () => {
                 />
 
                 {/* Software Skills */}
-                <div className="w-full flex justify-center md:justify-start mt-6 max-md:mt-3 md:mt-8">
+                <div className="w-full flex justify-center md:justify-start max-md:justify-between max-md:items-center max-md:px-[4%] mt-6 max-md:mt-5 md:mt-8">
                     <img 
                         src={ASSETS.softwareSkills} 
                         alt="Software Skills" 
-                        className="w-[75%] max-w-[150px] md:max-w-[225px] h-auto object-contain opacity-90 transition-all duration-300 origin-center mx-auto md:mx-0"
+                        className="w-[75%] max-md:w-[48%] max-w-[150px] md:max-w-[225px] h-auto object-contain opacity-90 transition-all duration-300 origin-center mx-auto md:mx-0 max-md:mx-0"
                     />
+                    {/* BTS-Loop (nur Mobile, rechts neben Software Skills) */}
+                    {isMobile && <video
+                        src={INFO_BTS_VIDEO}
+                        autoPlay muted loop playsInline
+                        aria-hidden="true"
+                        className={`md:hidden w-[30vw] max-w-[140px] ${INFO_BTS_CLASS}`}
+                    />}
                 </div>
             </div>
         </div>
@@ -297,7 +307,14 @@ const Info: React.FC = () => {
         <div className="w-full flex flex-col items-center text-center px-6 pb-4 z-20 mt-16 max-md:mt-8 md:mt-0 relative">
             
             {/* Location & Availability */}
-            <div className="mb-8 max-md:mb-0 md:mb-10 flex flex-col items-center gap-2">
+            <div className="relative mb-8 max-md:mb-0 md:mb-10 flex flex-col items-center gap-2">
+                {/* BTS-Loop (nur Desktop, rechts neben based in munich / happy to travel) */}
+                {!isMobile && <video
+                    src={INFO_BTS_VIDEO}
+                    autoPlay muted loop playsInline
+                    aria-hidden="true"
+                    className={`hidden md:block absolute left-full top-1/2 -translate-y-1/2 ml-8 lg:ml-12 w-[120px] lg:w-[170px] ${INFO_BTS_CLASS}`}
+                />}
                 <p className="font-special font-light text-white/60 text-xl md:text-2xl uppercase tracking-[0.2em] md:tracking-[0.25em] fragmented-headline">
                     BASED IN MUNICH
                 </p>

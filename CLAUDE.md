@@ -103,3 +103,5 @@ Oben `ProjectHeader` (Art + Titel, Rare-Humans-Stil), dann alle Medien (Videos/F
 - Premiere-Fotos: RECENT_PROJECT.premierePhotos (animiertes WebP, 12 Querformat-Fotos 3:2, 1200x800, 1,2 s/Bild). Desktop: linke Spalte Behind the Scenes (Fotos neben Movie Stills, B-Roll neben Premiere), Trennlinie, rechts Movie Stills + Premiere. Mobile: Movie Stills → Premiere → Behind the Scenes. Movie Stills + Premiere per Klick vergroessert (zoomSrc).
 
 - Standardsprache ist Deutsch (readStoredLang-Fallback 'de', html lang="de"); EN per Schalter.
+
+- Info-Page BTS-Loop: infopagebtsdavid.mp4 (4:5, 3deg gedreht). Desktop rechts neben BASED IN MUNICH/HAPPY TO TRAVEL (absolut, 120/170px), Mobile rechts neben Software Skills (30vw, max 140px). Nur ein video-Element je nach isMobile.
