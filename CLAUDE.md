@@ -69,7 +69,7 @@ Oben `ProjectHeader` (Art + Titel, Rare-Humans-Stil), dann alle Medien (Videos/F
 - Neue Projekte: deutsche Texte in PROJECT_DE (nach Projekt-ID) ergänzen.
 
 ## Navigation
-- Links neben dem Namen: „contact“ (mailto:info@davidreumann.com) – Desktop als Text, mobil als Mail-Symbol.
+- Rechts neben dem Namen: „contact“ (mailto:info@davidreumann.com) – Desktop als Text, mobil als Mail-Symbol.
 
 ## Offen / nächste Schritte (Stand 14.12.)
 - Ladezeit: devicesscreen.gif (3,1 MB) als MP4-Loop, cutouttv.png (4961×3141) verkleinern.
