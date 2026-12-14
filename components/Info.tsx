@@ -89,8 +89,8 @@ const Info: React.FC = () => {
       answer: <>
         My name is David — I'm a videographer, photographer, and creative director based in Munich.<br/>
         I picked up my first camera in 2021 and haven't put it down since.<br/>
-        I like jumping between very different projects: music videos, brand campaigns, events, even a zero-budget feature film.<br/>
-        Whatever it is, I want it to be something you actually feel, not just another video.
+        I like jumping between very different projects: music videos, brand campaigns, events, short films …<br/>
+        Whatever the project, I want my own touch to be the difference between “nice” and “wait, who made this?”.
         <div className="w-full h-px bg-[#333333] mt-4"></div>
       </>
     },
@@ -117,6 +117,13 @@ const Info: React.FC = () => {
         <a href="mailto:info@davidreumann.com" className="text-white underline underline-offset-4 decoration-1 hover:opacity-70 transition-opacity">tell me</a>{' '}
         what you have in mind.
       </>
+    },
+    {
+      label: "and what if I have this really cool idea …",
+      question: "and what if I have this really cool idea and I need really good videos and photos for it and I have so many ideas in my head and I really want to make it happen, is that even possible, like, theoretically, that we do this together and it all turns out cool, and can I just send you an email and then everything will be fine?",
+      answer: <>
+        <a href="mailto:info@davidreumann.com" className="text-white underline underline-offset-4 decoration-1 hover:opacity-70 transition-opacity">yessir.</a>
+      </>
     }
   ];
 
@@ -126,9 +133,9 @@ const Info: React.FC = () => {
       title: "c'est moi.",
       answer: <>
         Ich bin David – Videograf, Fotograf und Creative Director aus München.<br/>
-        Akademiker gab's in meiner Familie schon genug, also hab ich mir mit 15 die Kamera geschnappt. Ein Jahr später kam schon der erste Auftrag.<br/>
-        Ich springe gern zwischen ganz unterschiedlichen Projekten: Musikvideos, Kampagnen für Brands, Events, sogar ein Spielfilm mit null Budget.<br/>
-        Egal was es ist, es soll sich nach etwas anfühlen und nicht nach irgendeinem Video.
+        Akademiker gab's in meiner Familie schon genug, also hab ich mir mit 15 eine Kamera geschnappt (gute Entscheidung).<br/>
+        Ich springe gern zwischen ganz unterschiedlichen Projekten: Musikvideos, Kampagnen für Brands, Events, Kurzfilme …<br/>
+        Egal, um welches Projekt es sich handelt: Ich will, dass meine Handschrift den Unterschied macht zwischen „ganz nett“ und „Moment, wer hat das gemacht?“.
         <div className="w-full h-px bg-[#333333] mt-4"></div>
       </>
     },
@@ -136,7 +143,7 @@ const Info: React.FC = () => {
       question: "und du machst?",
       answer: <>
         Ich begleite dich von der Idee bis zum fertigen Ergebnis.<br/>
-        Kreative Leitung, Kamera, Schnitt, Effekte und Color Grading, alles aus einer Hand.
+        Creative Direction, Kamera, Schnitt, Effekte und Color Grading, alles aus einer Hand.
         <br/><br/>
         meine Leistungen:
         <br/><br/>
@@ -154,6 +161,13 @@ const Info: React.FC = () => {
         Budget, Equipment, Reisen – das hängt alles vom Projekt ab, also{' '}
         <a href="mailto:info@davidreumann.com" className="text-white underline underline-offset-4 decoration-1 hover:opacity-70 transition-opacity">erzähl mir einfach</a>,{' '}
         was du vorhast.
+      </>
+    },
+    {
+      label: "und wenn ich jetzt 'ne richtig coole Idee hab …",
+      question: "und wenn ich jetzt 'ne richtig coole Idee hab und dafür richtig gute Videos und Fotos brauche und so viele Ideen im Kopf hab und das unbedingt umsetzen will, geht das dann überhaupt, also rein theoretisch, dass wir das zusammen machen und das alles cool wird, und kann ich dir dann einfach 'ne Mail schreiben und dann wird alles gut?",
+      answer: <>
+        <a href="mailto:info@davidreumann.com" className="text-white underline underline-offset-4 decoration-1 hover:opacity-70 transition-opacity">ja, genau.</a>
       </>
     }
   ];
@@ -245,7 +259,7 @@ const Info: React.FC = () => {
                                     }}
                                     className={`p-2 md:p-3 rounded-lg cursor-pointer transition-all border ${idx === activeQA ? 'bg-[#333333] border-white text-white' : 'bg-transparent border-[#333333] text-white/50 hover:bg-[#333333]'}`}
                                 >
-                                    <p className="text-xs md:text-base text-left">{item.question}</p>
+                                    <p className="text-xs md:text-base text-left">{item.label ?? item.question}</p>
                                 </div>
                             ))}
                         </div>
