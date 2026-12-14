@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ASSETS } from '../utils/constants';
+import { useLang } from '../utils/i18n';
 
 // Simple Icon Components
 const MailIcon = () => (
@@ -13,6 +14,7 @@ const LinkedinIcon = () => (
 );
 
 const Info: React.FC = () => {
+  const { lang } = useLang();
   const [isMobile, setIsMobile] = useState(false);
   const [activeQA, setActiveQA] = useState(0);
   const [showQAList, setShowQAList] = useState(false);
@@ -80,13 +82,13 @@ const Info: React.FC = () => {
     };
   }, []);
 
-  const qaData = [
+  const qaDataEn = [
     {
       question: "and you are?",
       title: "c'est moi.",
       answer: <>
         My name is David — I'm a videographer, photographer, and creative director based in Munich.<br/>
-        I picked up my first camera in 2021, since then I have been telling stories through moving images.<br/>
+        I picked up my first camera in 2021 and haven't put it down since.<br/>
         I like jumping between very different projects: music videos, brand campaigns, events, even a zero-budget feature film.<br/>
         Whatever it is, I want it to be something you actually feel, not just another video.
         <div className="w-full h-px bg-[#333333] mt-4"></div>
@@ -117,6 +119,46 @@ const Info: React.FC = () => {
       </>
     }
   ];
+
+  const qaDataDe = [
+    {
+      question: "und du bist?",
+      title: "c'est moi.",
+      answer: <>
+        Ich bin David – Videograf, Fotograf und Creative Director aus München.<br/>
+        Akademiker gab's in meiner Familie schon genug, also hab ich mir mit 15 die Kamera geschnappt. Ein Jahr später kam schon der erste Auftrag.<br/>
+        Ich springe gern zwischen ganz unterschiedlichen Projekten: Musikvideos, Kampagnen für Brands, Events, sogar ein Spielfilm mit null Budget.<br/>
+        Egal was es ist, es soll sich nach etwas anfühlen und nicht nach irgendeinem Video.
+        <div className="w-full h-px bg-[#333333] mt-4"></div>
+      </>
+    },
+    {
+      question: "und du machst?",
+      answer: <>
+        Ich begleite dich von der Idee bis zum fertigen Ergebnis.<br/>
+        Kreative Leitung, Kamera, Schnitt, Effekte und Color Grading, alles aus einer Hand.
+        <br/><br/>
+        meine Leistungen:
+        <br/><br/>
+        <ul className="list-none pl-0 space-y-1">
+            <li>- Foto- und Videokampagnen</li>
+            <li>- Eventbegleitung & Aftermovies</li>
+            <li>- Imagefilme & Social-Media-Content</li>
+            <li>- Porträt-, Produkt- und Eventfotografie</li>
+            <li>- Musikvideos</li>
+            <li>- Kurzfilm- und Dokumentarprojekte</li>
+        </ul>
+        <br/>
+        Mich interessieren starke Ideen, egal in welchem Format.<br/>
+        Meistens fängt's mit einem kurzen Call zu deiner Idee an, danach kümmere ich mich um Konzept, Dreh und Schnitt.<br/>
+        Budget, Equipment, Reisen – das hängt alles vom Projekt ab, also{' '}
+        <a href="mailto:info@davidreumann.com" className="text-white underline underline-offset-4 decoration-1 hover:opacity-70 transition-opacity">erzähl mir einfach</a>,{' '}
+        was du vorhast.
+      </>
+    }
+  ];
+
+  const qaData = lang === 'de' ? qaDataDe : qaDataEn;
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
@@ -246,7 +288,7 @@ const Info: React.FC = () => {
                     BASED IN MUNICH
                 </p>
                 <p className="font-special font-light text-white/60 text-xl md:text-2xl uppercase tracking-[0.2em] md:tracking-[0.25em] fragmented-headline">
-                    AVAILABLE WORLDWIDE
+                    HAPPY TO TRAVEL
                 </p>
             </div>
 
