@@ -75,7 +75,7 @@ Oben `ProjectHeader` (Art + Titel, Rare-Humans-Stil), dann alle Medien (Videos/F
 - Film-Detailseite mobil: Back 16 px unter der Navigation.
 
 ## Auf den letzten Blick – Behind the Scenes
-- RECENT_PROJECT.btsPhotos (animiertes WebP, 9 BTS-Fotos hochkant, 3:4, 1,2 s/Bild), btsVideo (B-Roll MP4, 3:4),
+- RECENT_PROJECT.btsPhotos (animiertes WebP, 7 BTS-Fotos hochkant, 3:4, 1,2 s/Bild), btsVideo (B-Roll MP4, 3:4),
   movieStills (animiertes WebP, 47 Stills, 16:9, 1920×1080, Qualität 86, 1,2 s/Bild; Klick = vergrößerte Ansicht). Quelldateien: ~/Documents/website/videos/BTS_Website/aufdenletztenblick.
 - Detailseite: Abschnitte „Behind the Scenes“ (Fotos + B-Roll nebeneinander) und „Movie Stills“; kein „coming soon“-Text mehr.
 - Startseiten-Box (Desktop): BTS-Karte zeigt nur die BTS-Fotos; Zeile lg:min-h-[238px] hält die Boxhöhe.
