@@ -206,7 +206,7 @@ export const PROJECTS = [
       const num = String(i + 1).padStart(2, '0');
       return `https://fotos.davidreumann.com/gasthofsonnenheim/gasthofsonnenheim-${num}.jpg`;
     }),
-    description: "Highlight Photos and Videos for Gasthof Sonnenheim"
+    description: "Photos and videos for Gasthof Sonnenheim"
   },
   {
     id: 7,
@@ -216,7 +216,7 @@ export const PROJECTS = [
     year: "2025",
     videoUrl: "https://videos.davidreumann.com/HerovideoNiceCheckIn.mp4",
     thumbnail: "https://fotos.davidreumann.com/THUMBNAILS/NICECHECKIN.jpg",
-    description: "Herovideo for NiceCheckIn"
+    description: "3D hero video for NiceCheckIn, made with Blender and Unreal Engine"
   },
   {
     id: 8,
