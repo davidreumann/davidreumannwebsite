@@ -13,7 +13,7 @@ export const ASSETS = {
   mobileDevices: "https://fotos.davidreumann.com/ASSETS/devicesscreen.gif",
 
   // TV Device (New)
-  tvDevice: "https://fotos.davidreumann.com/ASSETS/cutouttv.png",
+  tvDevice: "https://fotos.davidreumann.com/ASSETS/cutouttv.webp",
   
 
   // Play Icon
