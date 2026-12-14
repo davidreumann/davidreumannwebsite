@@ -119,31 +119,39 @@ const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
 
       </div>
 
-      {/* Behind The Scenes & Additional Materials Section */}
-      <div className="w-full max-w-6xl bg-[#161616] border border-[#262626] rounded-2xl p-8 md:p-12 shadow-2xl">
-          <h3 className="font-heading text-2xl md:text-3xl text-white uppercase mb-4">
-              {t('btsHeading')}
+      {/* Behind the Scenes & Movie Stills */}
+      <div className="w-full max-w-6xl bg-[#161616] border border-[#262626] rounded-2xl p-6 md:p-12 shadow-2xl">
+          <h3 className="font-heading text-2xl md:text-3xl text-white uppercase mb-4 md:mb-6">
+              Behind the Scenes
           </h3>
-          <p className="font-special font-light text-base md:text-lg text-white/70 leading-relaxed mb-6">
-              {RECENT_PROJECT.behindTheScenesText}
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="aspect-video bg-[#222222] rounded-xl border border-[#333333] flex items-center justify-center p-4 text-center">
-                  <span className="font-special font-light text-sm text-white/40 uppercase tracking-widest">
-                      {t('btsStills')}
-                  </span>
-              </div>
-              <div className="aspect-video bg-[#222222] rounded-xl border border-[#333333] flex items-center justify-center p-4 text-center">
-                  <span className="font-special font-light text-sm text-white/40 uppercase tracking-widest">
-                      {t('btsDiaries')}
-                  </span>
-              </div>
-              <div className="aspect-video bg-[#222222] rounded-xl border border-[#333333] flex items-center justify-center p-4 text-center">
-                  <span className="font-special font-light text-sm text-white/40 uppercase tracking-widest">
-                      {t('btsNotes')}
-                  </span>
-              </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mb-8 md:mb-12">
+              {/* BTS-Fotos (3:4, animiert) */}
+              <img
+                  src={RECENT_PROJECT.btsPhotos}
+                  alt="Behind the Scenes – Fotos vom Set"
+                  className="w-full aspect-[3/4] object-cover rounded-xl border border-[#333333] bg-black"
+              />
+              {/* B-Roll (3:4) */}
+              <video
+                  src={RECENT_PROJECT.btsVideo}
+                  title="Behind the Scenes – B-Roll"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="w-full aspect-[3/4] object-cover rounded-xl border border-[#333333] bg-black"
+              />
           </div>
+
+          <h3 className="font-heading text-2xl md:text-3xl text-white uppercase mb-4 md:mb-6">
+              Movie Stills
+          </h3>
+          {/* Movie Stills (16:9, animiert) */}
+          <img
+              src={RECENT_PROJECT.movieStills}
+              alt="Movie Stills – Auf den letzten Blick"
+              className="w-full aspect-video object-cover rounded-xl border border-[#333333] bg-black"
+          />
       </div>
 
     </div>

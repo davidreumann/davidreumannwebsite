@@ -74,6 +74,12 @@ Oben `ProjectHeader` (Art + Titel, Rare-Humans-Stil), dann alle Medien (Videos/F
 - Showreel-Vollbild Desktop: so groß wie Projektvideos (utils/videoSize.ts), mindestens 1280 px bzw. Bildschirm − 96 px.
 - Film-Detailseite mobil: Back 16 px unter der Navigation.
 
+## Auf den letzten Blick – Behind the Scenes
+- RECENT_PROJECT.btsPhotos (animiertes WebP, 10 BTS-Fotos, 3:4, 1,2 s/Bild), btsVideo (B-Roll MP4, 3:4),
+  movieStills (animiertes WebP, 47 Stills, 16:9, 1,2 s/Bild). Quelldateien: ~/Documents/website/videos/BTS_Website/aufdenletztenblick.
+- Detailseite: Abschnitte „Behind the Scenes“ (Fotos + B-Roll nebeneinander) und „Movie Stills“; kein „coming soon“-Text mehr.
+- Startseiten-Box (Desktop): BTS-Karte zeigt nur die BTS-Fotos; Zeile lg:min-h-[238px] hält die Boxhöhe.
+
 ## Navigation
 - Rechts neben dem Namen: „contact“ (mailto:info@davidreumann.com) – Desktop als Text, mobil als Mail-Symbol.
 

@@ -51,7 +51,7 @@ const RecentWork: React.FC<RecentWorkProps> = ({ onReadMore }) => {
         </div>
 
         {/* Mobile: Side-by-side row. Laptop (lg): 3 Spalten – Poster | Text (flexibel) | Behind the Scenes */}
-        <div className="flex flex-row max-md:gap-3 max-md:items-stretch lg:grid lg:grid-cols-[244px_minmax(0,1fr)_244px] gap-4 sm:gap-6 md:gap-8 items-center lg:items-stretch">
+        <div className="flex flex-row max-md:gap-3 max-md:items-stretch lg:grid lg:grid-cols-[244px_minmax(0,1fr)_244px] lg:min-h-[238px] gap-4 sm:gap-6 md:gap-8 items-center lg:items-stretch">
           
           {/* 1. Poster Cover (A4 aspect ratio, object-cover, scale 1.4x from left-middle, 10% shift right, no border box wrapper) */}
           <div className="w-24 sm:w-32 max-md:w-[min(172.8px,46.08vw)] lg:col-span-1 shrink-0 flex flex-col items-center justify-center overflow-visible">
@@ -120,21 +120,20 @@ const RecentWork: React.FC<RecentWorkProps> = ({ onReadMore }) => {
               </div>
           </div>
 
-          {/* 3. Right: Smaller Behind the Scenes space (lg:col-span-3) */}
-          <div className="hidden lg:flex lg:col-span-1 flex-col justify-between bg-[#161616]/90 border border-[#262626] rounded-2xl p-5">
-              <div>
-                  <h4 className="font-special font-light text-base text-white uppercase mb-1.5 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-dr-red animate-pulse"></span>
-                      Behind the Scenes
-                  </h4>
-                  <p className="font-special font-light text-xs text-white/60 leading-relaxed mb-3">
-                      {RECENT_PROJECT.behindTheScenesText}
-                  </p>
-              </div>
-              <div className="w-full aspect-video rounded-xl bg-[#222222] border border-[#333333] flex items-center justify-center overflow-hidden relative group cursor-pointer" onClick={onReadMore}>
-                  <span className="font-special font-light text-[10px] text-white/40 tracking-wider uppercase group-hover:text-white transition-colors">
-                      Explore Gallery & BTS →
-                  </span>
+          {/* 3. Right: Behind the Scenes – animierte BTS-Fotos (3:4) */}
+          <div className="hidden lg:flex lg:col-span-1 flex-col bg-[#161616]/90 border border-[#262626] rounded-2xl p-5 min-h-0 relative">
+              <h4 className="font-special font-light text-base text-white uppercase mb-3 flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-dr-red animate-pulse"></span>
+                  Behind the Scenes
+              </h4>
+              {/* absolut positioniert: das Bild passt sich der Kartenhöhe an, statt die Box höher zu machen */}
+              <div className="absolute left-5 right-5 bottom-5 top-[52px] flex justify-center">
+                  <img
+                      src={RECENT_PROJECT.btsPhotos}
+                      alt="Behind the Scenes – Auf den letzten Blick"
+                      onClick={onReadMore}
+                      className="h-full aspect-[3/4] object-cover rounded-xl border border-[#333333] cursor-pointer hover:opacity-90 transition-opacity"
+                  />
               </div>
           </div>
 

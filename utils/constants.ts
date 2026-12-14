@@ -88,7 +88,11 @@ export const RECENT_PROJECT = {
   trailerVideoUrl: "https://videos.davidreumann.com/TrailerAufdenletztenBlick.mp4",
   fullMovieUrl: "https://youtu.be/PgNlDv_ZEk4",
   description: "a passion projekt of mine, filmed over the course of the year 2026 with zero budget. We wanted to show that passion, creativity and time is all it takes to shoot a memorable film. The film is heavy on cliches and inspired by the 2000s highschool movies.",
-  behindTheScenesText: "Behind the scenes material and photos coming soon..."
+  behindTheScenesText: "",
+  // Behind the Scenes & Movie Stills (je eine Datei statt vieler Einzelbilder)
+  btsPhotos: "https://fotos.davidreumann.com/ASSETS/bts_fotos_aufdenletztenblick.webp",       // 3:4, animiert
+  btsVideo: "https://videos.davidreumann.com/broll_moviewebsite.mp4",                          // 3:4, B-Roll
+  movieStills: "https://fotos.davidreumann.com/ASSETS/moviestills_aufdenletztenblick.webp"     // 16:9, animiert
 };
 
 export const PROJECTS = [
