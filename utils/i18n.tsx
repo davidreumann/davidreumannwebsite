@@ -43,7 +43,7 @@ const PROJECT_DE: Record<number, { subtitle?: string; description?: string }> = 
 };
 
 const RECENT_DE = {
-  description: 'Ein Herzensprojekt von mir, gedreht im Laufe des Jahres 2026 ohne Budget. Wir wollten zeigen, dass Leidenschaft, Kreativität und Zeit alles sind, was man für einen unvergesslichen Film braucht. Der Film spielt bewusst mit Klischees und ist von den Highschool-Filmen der 2000er inspiriert.',
+  description: 'Ein Herzensprojekt von mir, gedreht im Laufe des Jahres 2026 ohne Budget.\nWir wollten zeigen, dass Leidenschaft, Kreativität und Zeit alles sind, was man für einen unvergesslichen Film braucht.\nDer Film spielt bewusst mit Klischees und ist von den Highschool-Filmen der 2000er inspiriert.',
   behindTheScenesText: 'Behind-the-Scenes-Material und Fotos folgen bald …',
 };
 

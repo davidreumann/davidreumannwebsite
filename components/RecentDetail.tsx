@@ -99,7 +99,7 @@ const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
                   </div>
 
                   {/* Description below */}
-                  <p className="font-special font-light text-base md:text-lg leading-relaxed text-white/80 mb-3 max-md:order-2 max-md:mt-4 max-md:mb-5">
+                  <p className="whitespace-pre-line font-special font-light text-base md:text-lg leading-relaxed text-white/80 mb-3 max-md:order-2 max-md:mt-4 max-md:mb-5">
                       {RECENT_PROJECT.description}
                   </p>
               </div>
