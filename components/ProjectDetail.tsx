@@ -94,7 +94,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project: rawProject, onBa
   const { t, localizeProject } = useLang();
   const project = localizeProject(rawProject);
   const desktopVideoWidth = useDesktopVideoWidth();
-  const isSingleLandscapeVideo = !!(project as any).videoUrl && !(project as any).reels && !(project.images && project.images.length > 0);
+  const isSingleLandscapeVideo = !!(project as any).videoUrl && !(project as any).portrait && !(project as any).reels && !(project.images && project.images.length > 0);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [viewMode, setViewMode] = useState<'video' | 'photo'>('video');
   // Default active reel is index 1 (the middle one)
@@ -383,6 +383,19 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project: rawProject, onBa
                   })}
               </div>
               </>
+          ) : (project as any).videoUrl && (project as any).portrait ? (
+              /* Einzelnes Hochformat-Video: gleiche Größe wie das große Reel bei Keshia (Mobile 90vw, Desktop 49,5 % / 44,55 % · 1,05) */
+              <div className="w-full flex justify-center">
+                  <div className="relative w-[90vw] md:w-[51.98%] lg:w-[46.78%] aspect-[9/16] rounded-xl overflow-hidden bg-black shadow-[20px_20px_60px_rgba(0,0,0,0.6)]">
+                      <Html5VideoPlayer 
+                        src={(project as any).videoUrl} 
+                        title={project.title} 
+                        isActive={true}
+                        onPlay={() => {}}
+                        ref={el => { videoRefs.current[0] = el; }}
+                      />
+                  </div>
+              </div>
           ) : (project as any).videoUrl ? (
               <div style={desktopVideoWidth ? { width: desktopVideoWidth, maxWidth: 'none', marginLeft: 0, marginRight: 0 } : undefined} className="shrink-0 w-full max-md:w-screen max-md:max-w-none max-md:mx-[calc(50%-50vw)] max-w-6xl lg:max-w-7xl aspect-video mx-auto my-6 max-md:my-0 md:mt-0">
                   <Html5VideoPlayer 

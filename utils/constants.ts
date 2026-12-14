@@ -225,6 +225,7 @@ export const PROJECTS = [
     artist: "Dotan",
     year: "2025",
     videoUrl: "https://videos.davidreumann.com/DotanElbphilharmonie.mp4",
+    portrait: true, // Hochformat (9:16) – gleiche Größe wie die Reels bei Keshia
     thumbnail: "https://fotos.davidreumann.com/THUMBNAILS/DOTAN2.jpg",
     description: "Reel Aftermovie for Dotan at Elbphilharmonie"
   },

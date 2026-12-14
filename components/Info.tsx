@@ -176,7 +176,7 @@ const Info: React.FC = () => {
       label: "und wenn ich jetzt 'ne richtig coole Idee hab …",
       question: "und wenn ich jetzt 'ne richtig coole Idee hab und dafür richtig gute Videos und Fotos brauche und so viele Ideen im Kopf hab und das unbedingt umsetzen will, geht das dann überhaupt, also rein theoretisch, dass wir das zusammen machen und das alles cool wird, und kann ich dir dann einfach 'ne Mail schreiben?",
       answer: <>
-        <a href="mailto:info@davidreumann.com" className="text-white underline underline-offset-4 decoration-1 hover:opacity-70 transition-opacity">ja, genau.</a>
+        <a href="mailto:info@davidreumann.com" className="text-white underline underline-offset-4 decoration-1 hover:opacity-70 transition-opacity">ja.</a>
       </>
     }
   ];
