@@ -104,4 +104,4 @@ Oben `ProjectHeader` (Art + Titel, Rare-Humans-Stil), dann alle Medien (Videos/F
 
 - Standardsprache ist Deutsch (readStoredLang-Fallback 'de', html lang="de"); EN per Schalter.
 
-- Info-Page BTS-Loop: infopagebtsdavid.mp4 (4:5, 3deg gedreht). Desktop rechts neben BASED IN MUNICH/HAPPY TO TRAVEL (absolut, 120/170px), Mobile rechts neben Software Skills (30vw, max 140px). Nur ein video-Element je nach isMobile.
+- Info-Page BTS-Loop: infopagebtsdavid.mp4 (4:5, 3deg gedreht). Desktop: Position per JS (Info.tsx place()): horizontal mittig zwischen Location-Text und rechter Bildschirmkante, vertikal 24px unter der Q&A-Box bei der laengsten Antwort (unsichtbare Messkopie), Breite 289px (lg)/204px, verkleinert bis min 150px wenn die Section sonst >120px laenger wuerde; Section bekommt bei Bedarf paddingBottom, Mobile rechts neben Software Skills (30vw, max 140px). Nur ein video-Element je nach isMobile.

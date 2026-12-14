@@ -24,6 +24,12 @@ const Info: React.FC = () => {
   const portraitRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const overlayRef = useRef<HTMLImageElement>(null);
+  // Desktop-BTS-Loop: liegt direkt unter der Q&A-Box, so tief wie nötig, damit es auch bei der längsten Antwort nicht überlappt
+  const qaBoxRef = useRef<HTMLDivElement>(null);
+  const qaContentRef = useRef<HTMLDivElement>(null);
+  const qaMeasureRef = useRef<HTMLDivElement>(null);
+  const locationRef = useRef<HTMLDivElement>(null);
+  const btsVideoRef = useRef<HTMLVideoElement>(null);
   const [showOverlay, setShowOverlay] = useState(false);
 
   useEffect(() => {
@@ -178,6 +184,48 @@ const Info: React.FC = () => {
   const qaData = lang === 'de' ? qaDataDe : qaDataEn;
 
   useEffect(() => {
+    const GAP = 24;
+    const place = () => {
+      const box = qaBoxRef.current, content = qaContentRef.current, measure = qaMeasureRef.current;
+      const loc = locationRef.current, vid = btsVideoRef.current;
+      const sec = sectionRef.current;
+      if (!box || !content || !measure || !loc || !vid || !sec) { if (sec) sec.style.paddingBottom = ''; return; }
+      const tallest = Math.max(...Array.from(measure.children).map(c => (c as HTMLElement).offsetHeight));
+      const extra = Math.max(0, tallest - content.offsetHeight);
+      const maxBoxBottom = box.getBoundingClientRect().bottom + extra;
+      const locRect = loc.getBoundingClientRect();
+      let top = maxBoxBottom + GAP - locRect.top;
+      // nicht weiter hoch als nötig: Unterkante bleibt mindestens auf Höhe der Mitte von „based in munich / happy to travel“
+      top = Math.max(top, locRect.height / 2 - vid.offsetHeight);
+      vid.style.top = `${Math.round(top)}px`;
+      // horizontal: mittig zwischen rechter Textkante und rechter Bildschirmkante
+      const vw = document.documentElement.clientWidth;
+      const left = locRect.width + (vw - locRect.right) / 2 - vid.offsetWidth / 2;
+      vid.style.left = `${Math.round(left)}px`;
+      // Größe: Standard 1,7x (lg 289px / md 204px). Nur wenn das Video die Section sonst um mehr als
+      // 120px verlängern würde (schmale Desktop-Fenster), wird es verkleinert (min. 150px).
+      const curPad = parseFloat(sec.style.paddingBottom || '0') || 0;
+      const naturalBottom = sec.getBoundingClientRect().bottom - curPad;
+      const desiredW = window.innerWidth >= 1024 ? 289 : 204;
+      const allowedH = naturalBottom - 40 - (locRect.top + top) + 120;
+      const w = Math.round(Math.max(150, Math.min(desiredW, allowedH * 0.8)));
+      vid.style.width = `${w}px`;
+      const vidH = w * 1.25;
+      const left2 = locRect.width + (vw - locRect.right) / 2 - w / 2;
+      vid.style.left = `${Math.round(left2)}px`;
+      // Section nach unten verlängern, falls das Video sonst abgeschnitten würde
+      const vidBottom = locRect.top + top + vidH + 40;
+      const need = Math.max(0, Math.round(vidBottom - naturalBottom));
+      if (Math.abs(need - curPad) > 1) sec.style.paddingBottom = need ? `${need}px` : '';
+    };
+    const ro = new ResizeObserver(place);
+    [qaBoxRef.current, qaContentRef.current, qaMeasureRef.current, locationRef.current, btsVideoRef.current].forEach(el => el && ro.observe(el));
+    window.addEventListener('resize', place);
+    const t = setTimeout(place, 150);
+    return () => { ro.disconnect(); window.removeEventListener('resize', place); clearTimeout(t); };
+  }, [isMobile, activeQA, lang]);
+
+  useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
     checkMobile();
     window.addEventListener('resize', checkMobile);
@@ -209,7 +257,7 @@ const Info: React.FC = () => {
                 e.currentTarget.style.setProperty('--mouse-y', `${y}px`);
             }}
         >
-            <div className="bg-[#222222]/80 backdrop-blur border border-[#333333] rounded-xl md:rounded-2xl p-3 sm:p-5 md:p-8 shadow-md font-sans text-left relative overflow-hidden md:overflow-visible h-fit">
+            <div ref={qaBoxRef} className="bg-[#222222]/80 backdrop-blur border border-[#333333] rounded-xl md:rounded-2xl p-3 sm:p-5 md:p-8 shadow-md font-sans text-left relative overflow-hidden md:overflow-visible h-fit">
                 {/* Spotlight Effect Layer */}
                 <div 
                     className="absolute inset-0 pointer-events-none opacity-0 group-hover/qa:opacity-100 transition-opacity duration-300"
@@ -227,6 +275,7 @@ const Info: React.FC = () => {
                     <span className="text-[#D53454] text-xs md:text-sm tracking-wide">Q&A</span>
                 </div>
                 
+                <div ref={qaContentRef} className="relative">
                 <h4 className="text-white text-base md:text-2xl mb-2 md:mb-3 hover:underline cursor-pointer font-normal transition-all">
                     {qaData[activeQA].title ?? qaData[activeQA].question}
                 </h4>
@@ -235,6 +284,19 @@ const Info: React.FC = () => {
                     <div className="text-white/70 text-xs sm:text-sm md:text-lg leading-relaxed animate-fadeIn">
                         {qaData[activeQA].answer}
                     </div>
+                </div>
+
+                {/* Unsichtbare Messkopie aller Antworten (nur Desktop) – für die Position des BTS-Loops */}
+                <div ref={qaMeasureRef} aria-hidden="true" className="hidden md:block absolute inset-x-0 top-0 invisible pointer-events-none">
+                    {qaData.map((item, idx) => (
+                        <div key={idx}>
+                            <h4 className="text-white text-base md:text-2xl mb-2 md:mb-3 font-normal">{item.title ?? item.question}</h4>
+                            <div className="min-h-[60px] md:min-h-[80px]">
+                                <div className="text-white/70 text-xs sm:text-sm md:text-lg leading-relaxed">{item.answer}</div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
                 </div>
 
                 <div className="mt-4 md:mt-6 pt-3 md:pt-4 border-t border-[#333333] flex flex-col gap-4 relative">
@@ -307,13 +369,14 @@ const Info: React.FC = () => {
         <div className="w-full flex flex-col items-center text-center px-6 pb-4 z-20 mt-16 max-md:mt-8 md:mt-0 relative">
             
             {/* Location & Availability */}
-            <div className="relative mb-8 max-md:mb-0 md:mb-10 flex flex-col items-center gap-2">
+            <div ref={locationRef} className="relative mb-8 max-md:mb-0 md:mb-10 flex flex-col items-center gap-2">
                 {/* BTS-Loop (nur Desktop, rechts neben based in munich / happy to travel) */}
                 {!isMobile && <video
+                    ref={btsVideoRef}
                     src={INFO_BTS_VIDEO}
                     autoPlay muted loop playsInline
                     aria-hidden="true"
-                    className={`hidden md:block absolute left-full top-1/2 -translate-y-1/2 ml-8 lg:ml-12 w-[120px] lg:w-[170px] ${INFO_BTS_CLASS}`}
+                    className={`hidden md:block absolute left-full top-0 w-[204px] lg:w-[289px] ${INFO_BTS_CLASS}`}
                 />}
                 <p className="font-special font-light text-white/60 text-xl md:text-2xl uppercase tracking-[0.2em] md:tracking-[0.25em] fragmented-headline">
                     BASED IN MUNICH
