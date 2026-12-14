@@ -41,6 +41,19 @@
       ]
     }
     </script>
+    <!-- Instagram-In-App-Browser (Android): Seite einmalig in Chrome öffnen. iOS lässt das nicht zu. -->
+    <script>
+      (function () {
+        try {
+          var ua = navigator.userAgent || '';
+          if (!/Instagram/i.test(ua) || !/Android/i.test(ua)) return;
+          if (sessionStorage.getItem('dr-escape-tried')) return;
+          sessionStorage.setItem('dr-escape-tried', '1');
+          var target = location.host + location.pathname + location.search + location.hash;
+          location.href = 'intent://' + target + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
+        } catch (e) {}
+      })();
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
