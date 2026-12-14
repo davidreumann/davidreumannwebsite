@@ -10,6 +10,7 @@ interface RecentDetailProps {
 const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
   const videoRef = useRef<VideoPlayerHandle>(null);
   const [showPosterModal, setShowPosterModal] = useState(false);
+  const [showStillsModal, setShowStillsModal] = useState(false);
   const { t, localizeRecent } = useLang();
   const RECENT_PROJECT = localizeRecent(RECENT_RAW);
 
@@ -36,6 +37,20 @@ const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
                       className="w-full h-full object-contain"
                   />
               </div>
+          </div>
+      )}
+
+      {/* Movie Stills vergrößert (Klick auf die Stills) */}
+      {showStillsModal && (
+          <div
+              onClick={() => setShowStillsModal(false)}
+              className="fixed inset-0 z-[200] bg-black/90 backdrop-blur-md flex items-center justify-center p-3 md:p-6 cursor-zoom-out animate-fadeIn"
+          >
+              <img
+                  src={RECENT_PROJECT.movieStills}
+                  alt="Movie Stills – Auf den letzten Blick"
+                  className="w-[min(96vw,calc(92vh*16/9))] aspect-video object-cover rounded-xl border border-[#333333] shadow-2xl bg-black"
+              />
           </div>
       )}
 
@@ -150,7 +165,9 @@ const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
           <img
               src={RECENT_PROJECT.movieStills}
               alt="Movie Stills – Auf den letzten Blick"
-              className="w-full aspect-video object-cover rounded-xl border border-[#333333] bg-black"
+              loading="lazy"
+              onClick={() => setShowStillsModal(true)}
+              className="w-full aspect-video object-cover rounded-xl border border-[#333333] bg-black cursor-zoom-in hover:opacity-95 transition-opacity"
           />
       </div>
 
