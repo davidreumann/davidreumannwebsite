@@ -88,9 +88,9 @@ const Info: React.FC = () => {
       title: "c'est moi.",
       answer: <>
         My name is David — I'm a videographer, photographer, and creative director based in Munich.<br/>
-        I picked up my first camera in 2021 and haven't put it down since.<br/>
-        I like jumping between very different projects: music videos, brand campaigns, events, short films …<br/>
-        Whatever the project, I want my own touch to be the difference between “nice” and “wait, who made this?”.
+        My family had enough academics already, so at 15 I grabbed a camera instead (good call).<br/><br/>
+        I like jumping between very different projects: music videos, brand campaigns, events, short films …<br/><br/>
+        Whatever the project, I want my own touch to make it look like you – and still like me, too.
         <div className="w-full h-px bg-[#333333] mt-4"></div>
       </>
     },
@@ -122,7 +122,7 @@ const Info: React.FC = () => {
       label: "and what if I have this really cool idea …",
       question: "and what if I have this really cool idea and I need really good videos and photos for it and I have so many ideas in my head and I really want to make it happen, is that even possible, like, theoretically, that we do this together and it all turns out cool, and can I just send you an email and then everything will be fine?",
       answer: <>
-        <a href="mailto:info@davidreumann.com" className="text-white underline underline-offset-4 decoration-1 hover:opacity-70 transition-opacity">yessir.</a>
+        <a href="mailto:info@davidreumann.com" className="text-white underline underline-offset-4 decoration-1 hover:opacity-70 transition-opacity">yess</a>
       </>
     }
   ];
@@ -133,9 +133,9 @@ const Info: React.FC = () => {
       title: "c'est moi.",
       answer: <>
         Ich bin David – Videograf, Fotograf und Creative Director aus München.<br/>
-        Akademiker gab's in meiner Familie schon genug, also hab ich mir mit 15 eine Kamera geschnappt (gute Entscheidung).<br/>
-        Ich springe gern zwischen ganz unterschiedlichen Projekten: Musikvideos, Kampagnen für Brands, Events, Kurzfilme …<br/>
-        Egal, um welches Projekt es sich handelt: Ich will, dass meine Handschrift den Unterschied macht zwischen „ganz nett“ und „Moment, wer hat das gemacht?“.
+        Akademiker gab's in meiner Familie schon genug, also hab ich mir mit 15 eine Kamera geschnappt (gute Entscheidung).<br/><br/>
+        Ich springe gern zwischen ganz unterschiedlichen Projekten: Musikvideos, Kampagnen für Brands, Events, Kurzfilme …<br/><br/>
+        Egal, um welches Projekt es sich handelt: Ich will mit meiner Handschrift dafür sorgen, dass es nach euch aussieht und trotzdem auch nach mir.
         <div className="w-full h-px bg-[#333333] mt-4"></div>
       </>
     },
