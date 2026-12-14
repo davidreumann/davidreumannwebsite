@@ -92,6 +92,7 @@ export const RECENT_PROJECT = {
   // Behind the Scenes & Movie Stills (je eine Datei statt vieler Einzelbilder)
   btsPhotos: "https://videos.davidreumann.com/bts_fotos_aufdenletztenblick.webp",       // 3:4, animiert
   btsVideo: "https://videos.davidreumann.com/broll_moviewebsite.mp4",                          // 3:4, B-Roll
+  premierePhotos: "https://videos.davidreumann.com/premiere_aufdenletztenblick.webp", // 3:2, animiert
   movieStills: "https://videos.davidreumann.com/moviestills_aufdenletztenblick.webp"     // 16:9, animiert
 };
 

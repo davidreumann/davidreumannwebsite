@@ -10,7 +10,7 @@ interface RecentDetailProps {
 const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
   const videoRef = useRef<VideoPlayerHandle>(null);
   const [showPosterModal, setShowPosterModal] = useState(false);
-  const [showStillsModal, setShowStillsModal] = useState(false);
+  const [zoomSrc, setZoomSrc] = useState<string | null>(null);
   const { t, localizeRecent } = useLang();
   const RECENT_PROJECT = localizeRecent(RECENT_RAW);
 
@@ -41,15 +41,15 @@ const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
       )}
 
       {/* Movie Stills vergrößert (Klick auf die Stills) */}
-      {showStillsModal && (
+      {zoomSrc && (
           <div
-              onClick={() => setShowStillsModal(false)}
+              onClick={() => setZoomSrc(null)}
               className="fixed inset-0 z-[200] bg-black/90 backdrop-blur-md flex items-center justify-center p-3 md:p-6 cursor-zoom-out animate-fadeIn"
           >
               <img
-                  src={RECENT_PROJECT.movieStills}
-                  alt="Movie Stills – Auf den letzten Blick"
-                  className="w-[min(96vw,calc(92vh*16/9))] aspect-video object-cover rounded-xl border border-[#333333] shadow-2xl bg-black"
+                  src={zoomSrc}
+                  alt="Auf den letzten Blick"
+                  className="w-auto h-auto max-w-[96vw] max-h-[92vh] rounded-xl border border-[#333333] shadow-2xl"
               />
           </div>
       )}
@@ -144,14 +144,14 @@ const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
               src={RECENT_PROJECT.movieStills}
               alt="Movie Stills – Auf den letzten Blick"
               loading="lazy"
-              onClick={() => setShowStillsModal(true)}
+              onClick={() => setZoomSrc(RECENT_PROJECT.movieStills)}
               className="w-full aspect-video mb-8 md:mb-12 object-cover rounded-xl border border-[#333333] bg-black cursor-zoom-in hover:opacity-95 transition-opacity"
           />
 
           <h3 className="font-heading text-2xl md:text-3xl text-white uppercase mb-4 md:mb-6">
               Behind the Scenes
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[1fr_1fr_2fr] gap-4 md:gap-6">
               {/* BTS-Fotos (3:4, animiert) */}
               <img
                   src={RECENT_PROJECT.btsPhotos}
@@ -167,6 +167,14 @@ const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
                   loop
                   playsInline
                   className="w-full aspect-[3/4] object-cover rounded-xl border border-[#333333] bg-black"
+              />
+              {/* Premiere-Fotos (3:2, animiert) – Desktop rechts daneben, Mobile darunter */}
+              <img
+                  src={RECENT_PROJECT.premierePhotos}
+                  alt="Premiere – Auf den letzten Blick"
+                  loading="lazy"
+                  onClick={() => setZoomSrc(RECENT_PROJECT.premierePhotos)}
+                  className="w-full aspect-[3/2] sm:col-span-2 md:col-span-1 object-cover rounded-xl border border-[#333333] bg-black cursor-zoom-in hover:opacity-95 transition-opacity"
               />
           </div>
       </div>
