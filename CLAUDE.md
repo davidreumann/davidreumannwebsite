@@ -74,7 +74,7 @@ Oben `ProjectHeader` (Art + Titel, Rare-Humans-Stil), dann alle Medien (Videos/F
 ## Offen / nächste Schritte (Stand 14.12.)
 - Ladezeit: devicesscreen.gif (3,1 MB) als MP4-Loop, cutouttv.png (4961×3141) verkleinern.
 - Kontakt an weiteren Stellen (z. B. unter Project Details).
-- Cloudflare Web Analytics (cookielos) einbinden + Satz in Datenschutzerklärung.
+- Erledigt: Cloudflare Web Analytics (index.html, vor </body>) + Abschnitt in Datenschutzerklärung (Punkt 4).
 
 ## SEO
 - index.html: Title, Meta-Description, Canonical, Open Graph, JSON-LD (Person), Favicon (fotos…/ASSETS/favicon.png).
