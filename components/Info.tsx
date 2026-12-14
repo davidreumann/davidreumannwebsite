@@ -154,7 +154,7 @@ const Info: React.FC = () => {
         Ich begleite dich von der Idee bis zum fertigen Ergebnis.<br/>
         Creative Direction, Kamera, Schnitt, Effekte und Color Grading, alles aus einer Hand.
         <br/><br/>
-        meine Leistungen beinhalten:
+        Meine Leistungen beinhalten:
         <br/><br/>
         <ul className="list-none pl-0 space-y-1">
             <li>- Foto- und Videokampagnen</li>
