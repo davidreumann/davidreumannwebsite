@@ -134,31 +134,21 @@ const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
 
       </div>
 
-      {/* Movie Stills & Behind the Scenes */}
+      {/* Movie Stills, Premiere & Behind the Scenes
+          Mobile: Movie Stills → Premiere → Behind the Scenes (untereinander, per order)
+          Desktop: links eigene Spalte Behind the Scenes (Fotos neben Stills, B-Roll neben Premiere),
+                   Trennlinie, rechts Movie Stills und darunter Premiere */}
       <div className="w-full max-w-6xl bg-[#161616] border border-[#262626] rounded-2xl p-6 md:p-12 shadow-2xl">
-          <h3 className="font-heading text-2xl md:text-3xl text-white uppercase mb-4 md:mb-6">
-              Movie Stills
-          </h3>
-          {/* Movie Stills (16:9, animiert) */}
-          <img
-              src={RECENT_PROJECT.movieStills}
-              alt="Movie Stills – Auf den letzten Blick"
-              loading="lazy"
-              onClick={() => setZoomSrc(RECENT_PROJECT.movieStills)}
-              className="w-full aspect-video mb-8 md:mb-12 object-cover rounded-xl border border-[#333333] bg-black cursor-zoom-in hover:opacity-95 transition-opacity"
-          />
-
-          <h3 className="font-heading text-2xl md:text-3xl text-white uppercase mb-4 md:mb-6">
-              Behind the Scenes
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[1fr_1fr_2fr] gap-4 md:gap-6">
-              {/* BTS-Fotos (3:4, animiert) */}
+          <div className="grid grid-cols-1 md:grid-cols-[minmax(0,0.45fr)_1px_minmax(0,1fr)] md:gap-x-8">
+              {/* Behind the Scenes (links) */}
+              <h3 className="font-heading text-2xl md:text-3xl text-white uppercase mb-4 md:mb-6 order-5 md:order-none md:col-start-1 md:row-start-1">
+                  Behind the Scenes
+              </h3>
               <img
                   src={RECENT_PROJECT.btsPhotos}
                   alt="Behind the Scenes – Fotos vom Set"
-                  className="w-full aspect-[3/4] object-cover rounded-xl border border-[#333333] bg-black"
+                  className="w-full aspect-[3/4] md:aspect-auto md:h-0 md:min-h-full object-cover rounded-xl border border-[#333333] bg-black mb-4 md:mb-0 order-6 md:order-none md:col-start-1 md:row-start-2"
               />
-              {/* B-Roll (3:4) */}
               <video
                   src={RECENT_PROJECT.btsVideo}
                   title="Behind the Scenes – B-Roll"
@@ -166,15 +156,34 @@ const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
                   muted
                   loop
                   playsInline
-                  className="w-full aspect-[3/4] object-cover rounded-xl border border-[#333333] bg-black"
+                  className="w-full aspect-[3/4] md:aspect-auto md:h-0 md:min-h-full object-cover rounded-xl border border-[#333333] bg-black order-7 md:order-none md:col-start-1 md:row-start-4"
               />
-              {/* Premiere-Fotos (3:2, animiert) – Desktop rechts daneben, Mobile darunter */}
+
+              {/* Trennlinie (nur Desktop) */}
+              <div className="hidden md:block w-px bg-[#333333] md:col-start-2 md:row-start-1 md:row-span-4" />
+
+              {/* Movie Stills (rechts oben) */}
+              <h3 className="font-heading text-2xl md:text-3xl text-white uppercase mb-4 md:mb-6 order-1 md:order-none md:col-start-3 md:row-start-1">
+                  Movie Stills
+              </h3>
+              <img
+                  src={RECENT_PROJECT.movieStills}
+                  alt="Movie Stills – Auf den letzten Blick"
+                  loading="lazy"
+                  onClick={() => setZoomSrc(RECENT_PROJECT.movieStills)}
+                  className="w-full aspect-video object-cover rounded-xl border border-[#333333] bg-black cursor-zoom-in hover:opacity-95 transition-opacity mb-8 md:mb-0 order-2 md:order-none md:col-start-3 md:row-start-2"
+              />
+
+              {/* Premiere (rechts unten) */}
+              <h3 className="font-heading text-2xl md:text-3xl text-white uppercase mb-4 md:mb-6 md:mt-10 order-3 md:order-none md:col-start-3 md:row-start-3">
+                  Premiere
+              </h3>
               <img
                   src={RECENT_PROJECT.premierePhotos}
                   alt="Premiere – Auf den letzten Blick"
                   loading="lazy"
                   onClick={() => setZoomSrc(RECENT_PROJECT.premierePhotos)}
-                  className="w-full aspect-[3/2] sm:col-span-2 md:col-span-1 object-cover rounded-xl border border-[#333333] bg-black cursor-zoom-in hover:opacity-95 transition-opacity"
+                  className="w-full aspect-[3/2] object-cover rounded-xl border border-[#333333] bg-black cursor-zoom-in hover:opacity-95 transition-opacity mb-8 md:mb-0 order-4 md:order-none md:col-start-3 md:row-start-4"
               />
           </div>
       </div>

@@ -100,4 +100,6 @@ Oben `ProjectHeader` (Art + Titel, Rare-Humans-Stil), dann alle Medien (Videos/F
 ## Vorschau
 `npm run dev` → http://localhost:3000 (am Handy: Network-Adresse aus dem Terminal)
 
-- Premiere-Fotos: RECENT_PROJECT.premierePhotos (animiertes WebP, 12 Querformat-Fotos 3:2, 1200x800, 1,2 s/Bild). Desktop: Reihe BTS-Fotos | B-Roll | Premiere (1fr 1fr 2fr), Mobile: darunter. Movie Stills + Premiere per Klick vergroessert (zoomSrc).
+- Premiere-Fotos: RECENT_PROJECT.premierePhotos (animiertes WebP, 12 Querformat-Fotos 3:2, 1200x800, 1,2 s/Bild). Desktop: linke Spalte Behind the Scenes (Fotos neben Movie Stills, B-Roll neben Premiere), Trennlinie, rechts Movie Stills + Premiere. Mobile: Movie Stills → Premiere → Behind the Scenes. Movie Stills + Premiere per Klick vergroessert (zoomSrc).
+
+- Standardsprache ist Deutsch (readStoredLang-Fallback 'de', html lang="de"); EN per Schalter.

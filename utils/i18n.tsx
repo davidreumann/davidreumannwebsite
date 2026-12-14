@@ -64,7 +64,7 @@ const readStoredLang = (): Lang => {
     const v = window.localStorage.getItem(STORAGE_KEY);
     if (v === 'en' || v === 'de') return v;
   } catch { /* Speicher nicht verfügbar */ }
-  return 'en';
+  return 'de'; // Standard: Deutsch
 };
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
