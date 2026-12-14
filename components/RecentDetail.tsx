@@ -134,12 +134,24 @@ const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
 
       </div>
 
-      {/* Behind the Scenes & Movie Stills */}
+      {/* Movie Stills & Behind the Scenes */}
       <div className="w-full max-w-6xl bg-[#161616] border border-[#262626] rounded-2xl p-6 md:p-12 shadow-2xl">
+          <h3 className="font-heading text-2xl md:text-3xl text-white uppercase mb-4 md:mb-6">
+              Movie Stills
+          </h3>
+          {/* Movie Stills (16:9, animiert) */}
+          <img
+              src={RECENT_PROJECT.movieStills}
+              alt="Movie Stills – Auf den letzten Blick"
+              loading="lazy"
+              onClick={() => setShowStillsModal(true)}
+              className="w-full aspect-video mb-8 md:mb-12 object-cover rounded-xl border border-[#333333] bg-black cursor-zoom-in hover:opacity-95 transition-opacity"
+          />
+
           <h3 className="font-heading text-2xl md:text-3xl text-white uppercase mb-4 md:mb-6">
               Behind the Scenes
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mb-8 md:mb-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
               {/* BTS-Fotos (3:4, animiert) */}
               <img
                   src={RECENT_PROJECT.btsPhotos}
@@ -157,18 +169,6 @@ const RecentDetail: React.FC<RecentDetailProps> = ({ onBack }) => {
                   className="w-full aspect-[3/4] object-cover rounded-xl border border-[#333333] bg-black"
               />
           </div>
-
-          <h3 className="font-heading text-2xl md:text-3xl text-white uppercase mb-4 md:mb-6">
-              Movie Stills
-          </h3>
-          {/* Movie Stills (16:9, animiert) */}
-          <img
-              src={RECENT_PROJECT.movieStills}
-              alt="Movie Stills – Auf den letzten Blick"
-              loading="lazy"
-              onClick={() => setShowStillsModal(true)}
-              className="w-full aspect-video object-cover rounded-xl border border-[#333333] bg-black cursor-zoom-in hover:opacity-95 transition-opacity"
-          />
       </div>
 
     </div>
