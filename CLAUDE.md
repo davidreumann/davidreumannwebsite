@@ -107,3 +107,5 @@ Oben `ProjectHeader` (Art + Titel, Rare-Humans-Stil), dann alle Medien (Videos/F
 - Info-Page BTS-Loop: infopagebtsdavid.mp4 (4:5, 3deg gedreht). Desktop: Position per JS (Info.tsx place()): horizontal mittig zwischen Location-Text und rechter Bildschirmkante, vertikal 24px unter der Q&A-Box bei der laengsten Antwort (unsichtbare Messkopie), Breite 289px (lg)/204px, verkleinert bis min 150px wenn die Section sonst >120px laenger wuerde; Section bekommt bei Bedarf paddingBottom, Mobile rechts neben Software Skills (30vw, max 140px). Nur ein video-Element je nach isMobile.
 
 - Projekte mit portrait: true (z. B. Dotan, id 8) zeigen ein einzelnes Hochformat-Video in Reel-Groesse wie Keshia (Mobile 90vw, Desktop 51.98%/46.78%).
+
+- YouTube-Projekte (youtubeId, poserboi: intoxicated, blaue stunde v11) laufen als youtube-nocookie-iframe in derselben Groesse wie die Querformat-Videos.

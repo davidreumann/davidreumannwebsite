@@ -94,7 +94,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project: rawProject, onBa
   const { t, localizeProject } = useLang();
   const project = localizeProject(rawProject);
   const desktopVideoWidth = useDesktopVideoWidth();
-  const isSingleLandscapeVideo = !!(project as any).videoUrl && !(project as any).portrait && !(project as any).reels && !(project.images && project.images.length > 0);
+  const isSingleLandscapeVideo = !!((project as any).videoUrl || (project as any).youtubeId) && !(project as any).portrait && !(project as any).reels && !(project.images && project.images.length > 0);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [viewMode, setViewMode] = useState<'video' | 'photo'>('video');
   // Default active reel is index 1 (the middle one)
@@ -405,6 +405,18 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project: rawProject, onBa
                     isActive={true}
                     onPlay={() => {}}
                     ref={el => { videoRefs.current[0] = el; }}
+                  />
+              </div>
+          ) : (project as any).youtubeId ? (
+              /* YouTube-Video (poserboi): gleiche Größe/Position wie die anderen Querformat-Videos */
+              <div style={desktopVideoWidth ? { width: desktopVideoWidth, maxWidth: 'none', marginLeft: 0, marginRight: 0 } : undefined} className="shrink-0 w-full max-md:w-screen max-md:max-w-none max-md:mx-[calc(50%-50vw)] max-w-6xl lg:max-w-7xl aspect-video mx-auto my-6 max-md:my-0 md:mt-0 bg-black rounded-xl max-md:rounded-none overflow-hidden border border-[#333333] max-md:border-x-0">
+                  <iframe
+                    src={`https://www.youtube-nocookie.com/embed/${(project as any).youtubeId}?rel=0&modestbranding=1&playsinline=1`}
+                    title={project.title}
+                    className="w-full h-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
                   />
               </div>
           ) : project.images && project.images.length > 0 ? (
