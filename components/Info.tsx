@@ -93,17 +93,17 @@ const Info: React.FC = () => {
       </>
     },
     {
-      question: "what i do",
+      question: "and you do?",
       answer: <>
         I support you from concept to final delivery.<br/>
-        Creative direction, cinematography, editing, effects and color grading all aligned to your visual identity and message.
+        Creative direction, cinematography, editing, effects and color grading, all from one person.
         <br/><br/>
         my services include:
         <br/><br/>
         <ul className="list-none pl-0 space-y-1">
             <li>- photo and video campaigns</li>
             <li>- event coverage & aftermovies</li>
-            <li>- imagefilms & social media content</li>
+            <li>- brand films & social media content</li>
             <li>- portrait, product and event photography</li>
             <li>- music videos</li>
             <li>- shortfilm and documentary projects</li>
@@ -112,7 +112,7 @@ const Info: React.FC = () => {
         I’m interested in strong ideas, regardless of format.<br/>
         It usually starts with a quick call about your idea, from there I take care of concept, shoot and edit.<br/>
         Budget, gear, travel – it all depends on the project, so just{' '}
-        <a href="mailto:info@davidreumann.com" className="text-white underline underline-offset-4 decoration-1 hover:opacity-70 transition-opacity">write me</a>{' '}
+        <a href="mailto:info@davidreumann.com" className="text-white underline underline-offset-4 decoration-1 hover:opacity-70 transition-opacity">tell me</a>{' '}
         what you have in mind.
       </>
     }
