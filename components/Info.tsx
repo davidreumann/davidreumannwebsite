@@ -129,7 +129,7 @@ const Info: React.FC = () => {
     },
     {
       label: "and what if I have this really cool idea …",
-      question: "and what if I have this really cool idea and I need really good videos and photos for it and I have so many ideas in my head and I really want to make it happen, is that even possible, like, theoretically, that we do this together and it all turns out cool, and can I just send you an email and then everything will be fine?",
+      question: "and what if I have this really cool idea and I need really good videos and photos for it and I have so many ideas in my head and I really want to make it happen, is that even possible, like, theoretically, that we do this together and it all turns out cool, and can I just send you an email?",
       answer: <>
         <a href="mailto:info@davidreumann.com" className="text-white underline underline-offset-4 decoration-1 hover:opacity-70 transition-opacity">yess</a>
       </>
@@ -154,7 +154,7 @@ const Info: React.FC = () => {
         Ich begleite dich von der Idee bis zum fertigen Ergebnis.<br/>
         Creative Direction, Kamera, Schnitt, Effekte und Color Grading, alles aus einer Hand.
         <br/><br/>
-        meine Leistungen:
+        meine Leistungen beinhalten:
         <br/><br/>
         <ul className="list-none pl-0 space-y-1">
             <li>- Foto- und Videokampagnen</li>
@@ -174,7 +174,7 @@ const Info: React.FC = () => {
     },
     {
       label: "und wenn ich jetzt 'ne richtig coole Idee hab …",
-      question: "und wenn ich jetzt 'ne richtig coole Idee hab und dafür richtig gute Videos und Fotos brauche und so viele Ideen im Kopf hab und das unbedingt umsetzen will, geht das dann überhaupt, also rein theoretisch, dass wir das zusammen machen und das alles cool wird, und kann ich dir dann einfach 'ne Mail schreiben und dann wird alles gut?",
+      question: "und wenn ich jetzt 'ne richtig coole Idee hab und dafür richtig gute Videos und Fotos brauche und so viele Ideen im Kopf hab und das unbedingt umsetzen will, geht das dann überhaupt, also rein theoretisch, dass wir das zusammen machen und das alles cool wird, und kann ich dir dann einfach 'ne Mail schreiben?",
       answer: <>
         <a href="mailto:info@davidreumann.com" className="text-white underline underline-offset-4 decoration-1 hover:opacity-70 transition-opacity">ja, genau.</a>
       </>
