@@ -97,8 +97,7 @@ const Info: React.FC = () => {
       title: "c'est moi.",
       answer: <>
         My name is David — I'm a videographer, photographer, and creative director based in Munich.<br/>
-        My family had enough academics already, so at 15 I grabbed a camera instead (good call).<br/><br/>
-        I like jumping between very different projects: music videos, brand campaigns, events, short films …<br/><br/>
+        Films, videos, photos – they've fascinated me since I was a kid, and at 15 I thought: why not make them myself? And since I can't pick just one, I like jumping between very different projects: music videos, brand campaigns, events, short films …<br/><br/>
         Whatever the project, I want it to look like you and still carry my signature.
         <div className="w-full h-px bg-[#333333] mt-4"></div>
       </>
@@ -142,8 +141,7 @@ const Info: React.FC = () => {
       title: "c'est moi.",
       answer: <>
         Ich bin David – Videograf, Fotograf und Creative Director aus München.<br/>
-        Akademiker gab's in meiner Familie schon genug, also hab ich mir mit 15 eine Kamera geschnappt (gute Entscheidung).<br/><br/>
-        Ich springe gern zwischen ganz unterschiedlichen Projekten: Musikvideos, Kampagnen für Brands, Events, Kurzfilme …<br/><br/>
+        Filme, Videos, Fotos – das hat mich schon als Kind fasziniert, und mit 15 dachte ich mir: Warum nicht selbst machen? Und weil mich nicht nur eins davon packt, springe ich gern zwischen ganz unterschiedlichen Projekten: Musikvideos, Kampagnen für Brands, Events, Kurzfilme …<br/><br/>
         Egal, um welches Projekt es sich handelt: Ich will mit meiner Handschrift dafür sorgen, dass es nach euch aussieht und trotzdem auch nach mir.
         <div className="w-full h-px bg-[#333333] mt-4"></div>
       </>
