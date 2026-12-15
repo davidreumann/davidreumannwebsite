@@ -27,17 +27,34 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "David Reumann",
-      "url": "https://davidreumann.com/",
-      "image": "https://fotos.davidreumann.com/ASSETS/portrait-web.jpg",
-      "jobTitle": ["Videograf", "Fotograf", "Filmmaker", "Creative Director"],
-      "email": "mailto:info@davidreumann.com",
-      "address": { "@type": "PostalAddress", "addressLocality": "München", "addressCountry": "DE" },
-      "knowsAbout": ["Videografie", "Fotografie", "Musikvideos", "Imagefilm", "Eventfilm", "Aftermovie", "Social-Media-Content", "Color Grading", "Schnitt"],
-      "sameAs": [
-        "https://www.instagram.com/reumannn/",
-        "https://www.linkedin.com/in/david-reumann-16a55436a"
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://davidreumann.com/#webpage",
+          "url": "https://davidreumann.com/",
+          "name": "David Reumann – Videograf & Fotograf in München | Filmmaker",
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://fotos.davidreumann.com/ASSETS/portrait-web.jpg"
+          },
+          "mainEntity": { "@id": "https://davidreumann.com/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://davidreumann.com/#person",
+          "name": "David Reumann",
+          "url": "https://davidreumann.com/",
+          "image": "https://fotos.davidreumann.com/ASSETS/portrait-web.jpg",
+          "jobTitle": ["Videograf", "Fotograf", "Filmmaker", "Creative Director"],
+          "email": "mailto:info@davidreumann.com",
+          "address": { "@type": "PostalAddress", "addressLocality": "München", "addressCountry": "DE" },
+          "knowsAbout": ["Videografie", "Fotografie", "Musikvideos", "Imagefilm", "Eventfilm", "Aftermovie", "Social-Media-Content", "Color Grading", "Schnitt"],
+          "sameAs": [
+            "https://www.instagram.com/reumannn/",
+            "https://www.instagram.com/davidreumann/",
+            "https://www.linkedin.com/in/david-reumann-16a55436a"
+          ]
+        }
       ]
     }
     </script>
