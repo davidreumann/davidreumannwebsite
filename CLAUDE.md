@@ -110,5 +110,5 @@ Oben `ProjectHeader` (Art + Titel, Rare-Humans-Stil), dann alle Medien (Videos/F
 
 - YouTube-Projekte (youtubeId, poserboi: intoxicated, blaue stunde v11) laufen als youtube-nocookie-iframe in derselben Groesse wie die Querformat-Videos.
 
-- Info-Portrait besteht aus zwei Dateien: portraitPaper (Papierrahmen, hinten) + portraitPhoto (Foto, davor; left 2.85%, top 1.64%, w 93.96%, h 92.34%). portrait-web.jpg bleibt nur noch fuer og:image/Google-Vorschau.
+- Info-Portrait besteht aus zwei Dateien: portraitPaper (Papierrahmen, hinten) + portraitPhoto (Foto, davor; left 2.85%, top 1.64%, w 93.96%, h 92.34%). og:image und Google-Vorschau nutzen portraitnew.jpg; portrait-web.jpg wird nicht mehr verwendet.
 - Projekt-Thumbnails auf der Startseite: 5:4 (vorher 4:3). "See all"-Seite weiterhin 16:9.
