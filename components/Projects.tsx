@@ -226,7 +226,7 @@ const Projects: React.FC<ProjectsProps> = ({ onOpenAll, onSelectProject }) => {
             >
               {/* Thumbnail */}
               <div 
-                className={`w-full aspect-[4/3] bg-[#1A1A1A] rounded-3xl mb-3 border border-[#333333] group-hover:border-white transition-all shadow-[0_20px_60px_rgba(0,0,0,1)] overflow-hidden relative z-0`}
+                className={`w-full aspect-[5/4] bg-[#1A1A1A] rounded-3xl mb-3 border border-[#333333] group-hover:border-white transition-all shadow-[0_20px_60px_rgba(0,0,0,1)] overflow-hidden relative z-0`}
               >
                   {/* Video Preview on Hover */}
                   {hoveredProject === project.id && (project as any).youtubeId ? (
@@ -321,7 +321,7 @@ const Projects: React.FC<ProjectsProps> = ({ onOpenAll, onSelectProject }) => {
             onClick={() => !wasDrag && onOpenAll()}
             className="flex flex-col w-[300px] md:w-[420px] lg:w-[480px] group transition-transform duration-300 hover:scale-105 cursor-pointer"
           >
-             <div className="w-full aspect-[4/3] rounded-3xl mb-3 border border-[#333333] shadow-[0_20px_60px_rgba(0,0,0,1)] overflow-hidden relative">
+             <div className="w-full aspect-[5/4] rounded-3xl mb-3 border border-[#333333] shadow-[0_20px_60px_rgba(0,0,0,1)] overflow-hidden relative">
                  {/* Background Image (First Project NOT shown - Index 7) */}
                  {PROJECTS[7] && (
                     PROJECTS[7].thumbnail ? (

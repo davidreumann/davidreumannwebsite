@@ -25,7 +25,8 @@ export const ASSETS = {
   bouncingLogo: "https://fotos.davidreumann.com/ASSETS/icondvd.png",
 
   // Portrait (Updated link)
-  portrait: "https://fotos.davidreumann.com/ASSETS/portrait-web.jpg", 
+  portraitPhoto: "https://fotos.davidreumann.com/ASSETS/portraitnew.jpg", // Foto ohne Rahmen
+  portraitPaper: "https://fotos.davidreumann.com/ASSETS/portraitpaperbg.jpg", // Papierrahmen dahinter
 
   // Software Skills
   softwareSkills: "https://fotos.davidreumann.com/ASSETS/softwareskills.png",

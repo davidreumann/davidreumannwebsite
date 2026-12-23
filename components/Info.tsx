@@ -339,11 +339,20 @@ const Info: React.FC = () => {
             {/* Portrait Image */}
             <div ref={portraitRef} className="relative w-[75%] sm:w-[55%] max-md:w-[90%] sm:max-md:w-[66%] max-w-sm max-md:max-w-[460px] md:max-w-none md:w-[39%] lg:w-[32.5vw] shrink-0 mx-auto md:mx-0">
 
-                <img 
-                    src={ASSETS.portrait} 
-                    alt="David Reumann" 
-                    className="w-full h-auto object-contain origin-center"
-                />
+                {/* Zwei Dateien: Papierrahmen hinten, Foto davor (Position in % aus dem alten Komplettbild portrait-web.jpg gemessen) */}
+                <div className="relative w-full aspect-[2384/2989]">
+                    <img
+                        src={ASSETS.portraitPaper}
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 w-full h-full object-cover"
+                    />
+                    <img
+                        src={ASSETS.portraitPhoto}
+                        alt="David Reumann"
+                        className="absolute left-[2.85%] top-[1.64%] w-[93.96%] h-[92.34%] object-cover"
+                    />
+                </div>
 
                 {/* Software Skills */}
                 <div className="w-full flex justify-center md:justify-start max-md:justify-between max-md:items-center max-md:px-[4%] mt-6 max-md:mt-5 md:mt-8">

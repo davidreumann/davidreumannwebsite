@@ -109,3 +109,6 @@ Oben `ProjectHeader` (Art + Titel, Rare-Humans-Stil), dann alle Medien (Videos/F
 - Projekte mit portrait: true (z. B. Dotan, id 8) zeigen ein einzelnes Hochformat-Video in Reel-Groesse wie Keshia (Mobile 90vw, Desktop 51.98%/46.78%).
 
 - YouTube-Projekte (youtubeId, poserboi: intoxicated, blaue stunde v11) laufen als youtube-nocookie-iframe in derselben Groesse wie die Querformat-Videos.
+
+- Info-Portrait besteht aus zwei Dateien: portraitPaper (Papierrahmen, hinten) + portraitPhoto (Foto, davor; left 2.85%, top 1.64%, w 93.96%, h 92.34%). portrait-web.jpg bleibt nur noch fuer og:image/Google-Vorschau.
+- Projekt-Thumbnails auf der Startseite: 5:4 (vorher 4:3). "See all"-Seite weiterhin 16:9.
